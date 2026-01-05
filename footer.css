@@ -1,0 +1,187 @@
+#servicio-cliente {
+    background: linear-gradient(to right, #000000 0%, #a00000 50%, #000000 100%);
+    padding: 50px 0;
+    color: #ffffff;
+    font-family: 'Nunito', sans-serif;
+}
+
+.servicio-content {
+    display: flex;
+    justify-content: space-between;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+.footer-title, .footer-title-center {
+    font-size: 16px;
+    font-weight: 700;
+    margin-bottom: 15px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.footer-title-center {
+    text-align: center;
+}
+
+.separator-line {
+    height: 1px;
+    background-color: #ffffff;
+    width: 100%;
+    margin-bottom: 20px;
+    opacity: 0.3;
+}
+
+.col-izquierda {
+    flex: 1;
+    padding-right: 40px;
+}
+
+.footer-logo {
+    max-width: 180px;
+    margin-bottom: 25px;
+}
+
+.footer-email {
+    margin-bottom: 15px;
+}
+
+.footer-links {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 20px 0;
+}
+
+.footer-links li {
+    margin-bottom: 8px;
+}
+
+.footer-links a {
+    color: #ffffff;
+    text-decoration: none;
+    transition: opacity 0.2s;
+}
+
+.footer-links a:hover {
+    opacity: 0.8;
+}
+
+.footer-contact {
+    line-height: 1.6;
+    font-size: 14px;
+}
+
+.footer-contact i {
+    margin-right: 5px;
+}
+
+.col-centro {
+    flex: 1;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 0 20px;
+}
+
+.payment-badges img {
+    max-width: 120px;
+    background-color: #fff;
+    padding: 10px;
+    border-radius: 8px;
+    margin-bottom: 15px;
+}
+
+.payment-text {
+    font-size: 14px;
+    max-width: 150px;
+}
+
+.col-derecha {
+    flex: 1;
+    text-align: right;
+    padding-left: 40px;
+}
+
+.footer-address {
+    margin-bottom: 30px;
+    font-size: 14px;
+}
+
+.follow-us {
+    margin-bottom: 15px;
+}
+
+.social-icon.facebook {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    width: 40px;
+    height: 40px;
+    background-color: #3b5998;
+    color: #ffffff;
+    border-radius: 50%;
+    text-decoration: none;
+    font-size: 20px;
+    transition: background-color 0.2s;
+}
+
+.social-icon.facebook:hover {
+    background-color: #2d4373;
+}
+
+.copyright-bar {
+    background-color: #000000;
+    color: #ffffff;
+    text-align: center;
+    padding: 20px 0;
+    font-size: 14px;
+}
+
+.copyright-bar p {
+    margin: 0;
+}
+
+.whatsapp-float {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background-color: #25d366;
+    color: #ffffff;
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 35px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+    z-index: 1000;
+    transition: transform 0.3s;
+}
+
+.whatsapp-float:hover {
+    transform: scale(1.1);
+}
+@media (max-width: 768px) {
+    .servicio-content {
+        flex-direction: column;
+        text-align: center;
+        gap: 40px;
+    }
+
+    .col-izquierda, .col-centro, .col-derecha {
+        padding: 0;
+        text-align: center;
+    }
+
+    .col-centro {
+        order: -1; 
+    }
+
+    .separator-line {
+        margin-left: auto;
+        margin-right: auto;
+    }
+}

@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nosotros - Raymundo Motos</title>
+    <link rel="icon" href="favicon.ico" type="image/x-icon">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="checkout.css">
+    <style>
+        .nosotros-main {
+            max-width: 800px; /* Ancho ajustado para lectura cómoda en una columna */
+            margin: 40px auto;
+            padding: 0 20px;
+            font-family: 'Nunito', sans-serif;
+            color: #333;
+        }
+
+        .nosotros-section {
+            margin-bottom: 40px;
+            text-align: left; /* Todo alineado a la izquierda */
+            margin-bottom: 100px;
+        }
+
+        .nosotros-section h2 {
+            color: #000000;
+            font-size: 1.2rem;
+            border-bottom: 2px solid #979696d2;
+            display: inline-block;
+            margin-bottom: 15px;
+            margin-left: 0;
+            padding-bottom: 5px;
+        }
+
+        .nosotros-section p {
+            line-height: 1.6;
+            font-size: 1.1rem;
+            margin-bottom: 15px;
+            text-align: justify; /* Párrafos justificados para orden visual */
+            margin-left: 0;
+        }
+
+        /* Estilo para listas una debajo de otra */
+        .nosotros-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            text-align: left;
+        }
+
+        .nosotros-list li {
+            position: relative;
+            padding-left: 20px;
+            margin-bottom: 8px;
+            font-size: 1.05rem;
+        }
+
+        .nosotros-list li::before {
+            content: "•";
+            color: #585757;
+            font-weight: bold;
+            position: absolute;
+            left: 0;
+        }
+
+        .highlight-text {
+            color: #000000;
+            font-weight: 700;
+        }
+        /* Estilos para las imágenes de la tienda */
+        .tienda-galeria {
+            display: flex;
+            justify-content: center; /* Centra las imágenes horizontalmente */
+            gap: 20px; /* Espacio entre las imágenes */
+            margin-top: 80px;
+            margin-bottom: 50px;
+            flex-wrap: wrap; /* Permite que se bajen en pantallas muy pequeñas */
+        }
+
+        .tienda-galeria img {
+            width: 48%; /* Ocupan casi la mitad cada una */
+            max-width: 380px;
+            height: 250px; /* Altura fija para que se vean iguales */
+            object-fit: cover; /* Ajusta la imagen sin deformarla */
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+
+        @media (max-width: 600px) {
+            .tienda-galeria img {
+                width: 100%; /* En celulares se ponen una debajo de otra */
+            }
+        }
+
+    </style>
+</head>
+<body>
+    <header>
+        <div id="logo-container">
+            <a href="index.html">
+                <img id="logo" src="imagenes/logo.jpg" alt="Logo Raymundo Motos">
+            </a>
+        </div>
+    </header>
+
+    <main class="nosotros-main">
+        <section class="nosotros-section">
+            
+            <h2>Nuestro camino</h2>
+            <p>
+                Todo comenzó en <span class="highlight-text">1990</span>, con un sueño familiar y una pequeña puerta abierta al público en Jauja. En aquel entonces, no solo vendíamos vehículos; compartíamos la ilusión de cada peruano por progresar. Así nació <span class="highlight-text">Tiendas Raymundo</span>, bajo la convicción de que el esfuerzo compartido es el motor que mueve al país.
+            </p>
+
+            <div class="highlight-box" style="background-color: #f9f9f9; padding: 20px; border-left: 4px solid #ff0101; margin: 25px 0; font-style: italic;">
+                "Entendemos que una moto no es solo un medio de transporte; es la herramienta con la que muchos sostienen a sus familias y el camino hacia la libertad de otros."
+            </div>
+
+            <p>
+                A lo largo de estas tres décadas, hemos crecido junto a nuestros clientes, adaptándonos a los retos tecnológicos sin perder nunca nuestra esencia: el trato directo, honesto y humano que nos caracteriza desde el primer día.
+            </p>
+
+            <h2>El propósito que nos mueve</h2>
+            <p>
+                Nuestra misión va más allá de ofrecer los mejores precios. Nos esforzamos por ser el aliado en el que puedes confiar cuando decides dar el siguiente paso en tu vida o en tu negocio, garantizando que cada producto que sale de nuestro almacén sea sinónimo de calidad y seguridad.
+            </p>
+
+            <h2>Hacia dónde vamos</h2>
+            <p>
+                Queremos seguir siendo el referente de las familias peruanas, consolidando a <span class="highlight-text">Tiendas Raymundo</span> como una cadena que no solo entrega tecnología, sino que construye relaciones de confianza para toda la vida. Nuestra visión es un futuro donde cada hogar cuente con un compañero de ruta confiable adquirido en nuestras tiendas.
+            </p>
+
+            <div class="tienda-galeria">
+                <img src="imagenes/tienda1.jpg" alt="Interior Tienda Raymundo Motos">
+                <img src="imagenes/tienda2.jpg" alt="Fachada Tienda Raymundo Motos">
+            </div>
+        </section>
+    </main>
+
+    <section id="servicio-cliente">
+        <div class="servicio-content">
+            <div class="logo-info">
+                <img src="imagenes/logo_footer.jpg" alt="Logo Raymundo Motos" class="logo">
+                <p class="servicio-text">SERVICIO AL CLIENTE</p>
+                <p class="contact-email">richardraymundoperu@gmail.com</p>
+                <ul>
+                    <li><a href="como-comprar.html">¿Cómo comprar?</a></li>
+                    <li><a href="politicas.html">Política de privacidad</a></li>
+                    <li><a href="nosotros.html">Nosotros</a></li>
+                </ul>
+                <p class="whatsapp">✆ WhatsApp: 900 805 307</p>
+                <p class="horarios">Lunes a Domingos de 09:00 am - 10:00 pm</p>
+            </div>
+
+            <div class="pago-seguro">
+                <h3>PAGO 100% SEGURO</h3>
+                <div class="pago-tarjeta">
+                    <img src="imagenes/tarjetas.png" alt="Izipay Medios de Pago" class="medios-pago">
+                </div>
+                <p>Aceptamos todas las tarjetas</p>
+            </div>
+
+            <div class="nuestras-sedes-container">
+                <div class="nuestras-sedes">
+                    <h3>NUESTRAS SEDES Y ALMACENES</h3>
+                    <p>Av. Héroes de la Breña 391, Jauja 12601</p>
+                </div>
+                <div class="siguenos">
+                    <p>SÍGUENOS EN</p>
+                    <a href="https://www.facebook.com/share/1M8bxJRZtQ/" target="_blank" class="facebook-icon">
+                        <i class="fab fa-facebook-f"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 Raymundo Motos Diseñado por AbigailR.</p>
+    </footer>
+</body>
+</html>

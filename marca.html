@@ -1,0 +1,3925 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Productos - Marca</title>
+    <link rel="icon" href="favicon.ico" type="image/x-icon"> 
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600&display=swap" rel="stylesheet">
+</a>    
+    <link rel="stylesheet" href="marca.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <header>
+        <div id="menu">
+            <button id="menu-btn">
+            <i class="fas fa-bars"></i> <span class="menu-text">Menú</span>
+            </button>
+        </div>
+
+        <div id="logo-container">
+            <a href="index.html">
+            <img id="logo" src="imagenes/logo.jpg" alt="Logo Raymundo Motos">
+            </a>
+        </div>
+    </header>
+
+    <div id="overlay" class="overlay"></div>
+
+<nav id="nav-menu">
+    <ul>
+        <li class="dropdown">
+            <a href="#">Marcas <span class="arrow">&#8250;</span></a>
+            <ul class="dropdown-content">
+                <li><a href="marca.html?marca=ADVANCE">ADVANCE</a></li>
+                <li><a href="marca.html?marca=ASYA">ASYA</a></li>
+                <li><a href="marca.html?marca=B52">B52</a></li>
+                <li><a href="marca.html?marca=BAJAJ">BAJAJ</a></li>
+                <li><a href="marca.html?marca=DAVEST">DAVEST</a></li>
+                <li><a href="marca.html?marca=FENCO">FENCO</a></li>
+                <li><a href="marca.html?marca=GREENLINE">GREENLINE</a></li>
+                <li><a href="marca.html?marca=HONDA">HONDA</a></li>
+                <li><a href="marca.html?marca=KAMAX">KAMAX</a></li>
+                <li><a href="marca.html?marca=NEXUS">NEXUS</a></li>
+                <li><a href="marca.html?marca=RONCO">RONCO</a></li>
+                <li><a href="marca.html?marca=SUZUKI">SUZUKI</a></li>
+                <li><a href="marca.html?marca=YAMAHA">YAMAHA</a></li>
+                <li><a href="marca.html?marca=YANG-ZU">YANG ZU</a></li>
+                <li><a href="marca.html?marca=ZONGSHEN">ZONGSHEN</a></li>
+                <li><a href="marca.html?marca=ZONTES">ZONTES</a></li>
+            </ul>
+        </li>
+        <li><a href="index.html?#servicios">Tienda Principal</a></li>
+        <li><a href="index.html?#acerca-de-tienda">Acerca de</a></li>
+    </ul>
+</nav>
+
+    <div class="marca-banner">
+        <img id="marca-logo" src="" alt="Logo Marca" class="logo-marca">
+    </div>
+
+<div class="searchbar-container">
+  <form id="search-form" class="searchbar" onsubmit="return false;">
+    <input id="search-input" type="search" placeholder="Buscar..." aria-label="Buscar">
+    <button id="search-btn" type="button" title="Buscar">
+      <i class="fas fa-search"></i>
+    </button>
+
+    <button id="btn-carrito" class="cart-btn" title="Carrito">
+      <img src="imagenes/carrito.png" alt="Carrito">
+      <span id="contador-carrito" class="badge">0</span>
+    </button>
+  </form>
+</div>    
+
+  </form>
+</div>
+
+
+<div id="mensaje-deslizable-contenedor">
+    <div id="mensaje-deslizable" class="mensaje-deslizable">
+        <p id="mensaje-marcas">¡Hace poco adquirieron el modelo PROMAX 420 en color negro, llévatelo tú también!</p>
+    </div>
+</div>
+
+    <div class="catalogo-container">
+        
+    <aside class="filtros" style="width:280px;background:#f5f5f5;border-radius:12px;padding:16px;">
+      <h3>FILTRO POR PRECIO</h3>
+      <div class="barra-precio">
+        <div class="rango-precio">
+          <p style="margin:8px 0;">Precio: S/<span id="precio-min-label">0</span> — S/<span id="precio-max-label">0</span></p>
+          <input type="range" id="precio-max-range" min="0" max="0" step="10">
+          <button id="btn-aplicar-precio" style="margin-top:10px;">Filtrar</button>
+        </div>
+      </div>
+
+      <hr>
+      <h4>MODELOS DE MOTOS</h4>
+      <ul id="lista-modelos" class="lista-filtro"></ul>
+
+      <hr>
+      <h4>COLOR</h4>
+      <div id="filtro-colores" class="filtro-colores"></div>
+    </aside>
+
+    <section class="productos" style="flex:1;">
+      <div id="productos-container" class="grid-productos"></div>
+    </section>
+  </div>
+
+
+<div id="contador-productos" class="contador-productos">
+    Mostrando 0 de 0 productos
+</div>
+
+<div id="paginacion"></div> 
+  
+<div id="asistente-virtual" class="asistente-virtual">
+    <div class="asistente-header">
+        <div class="avatar">
+            <img src="imagenes/avatar.png" alt="Asistente Virtual">
+        </div>
+        <span>Bienvenido a Raymundo motos, ¿Cómo puedo ayudarte?</span>
+        <button id="cerrar-asistente" class="cerrar-asistente">X</button>
+    </div>
+    <div class="asistente-body">
+        <p>¡Hola!, ¿cómo puedo ayudarte? 😊🙌🏻</p>
+    </div>
+    <div class="asistente-footer">
+        <input type="text" id="mensaje" placeholder="Escribe tu mensaje...">
+        <button id="enviar-mensaje" onclick="redirigirWhatsapp()">Enviar</button>
+    </div>
+</div>
+
+
+<a href="https://wa.me/51900805307?text=Hola,%20vengo%20de%20la%20página%20web%20de%20Raymundo%20motos,%20tengo%20una%20consulta." id="whatsapp-btn" target="_blank">
+    <img src="imagenes/whatsapp-icon.png" alt="WhatsApp" id="whatsapp-img">
+</a>
+
+<div id="modal-producto" class="modal">
+  <div class="modal-contenido">
+
+    <span id="cerrar-modal">&times;</span>
+    
+    <div class="modal-columna-izq">
+      <div id="modal-img-extra" class="miniaturas"></div>
+    </div>
+
+    <div class="modal-columna-centro">
+        <div class="img-wrapper">
+    <img id="modal-img-principal" src="" alt="Imagen producto">
+
+    <span class="icono-ampliar" id="ampliar-img">
+      <img src="imagenes/expandir.svg" alt="Ampliar" class="svg-expandir">
+    </span>
+  </div>
+</div>
+
+<div id="lightbox" class="lightbox">
+  <span class="cerrar-lightbox">&times;</span>
+  <img class="lightbox-img" id="lightbox-img">
+</div>
+
+
+    <div class="modal-columna-der">
+      <h2 id="modal-nombre"></h2>
+      <p id="modal-precio" class="precio"></p>
+      <div id="modal-colores"></div>
+      <div class="acciones">
+      <div class="cantidad-carrito">
+      <button id="menos" class="btn-cantidad">-</button>
+      <input type="number" id="cantidad" value="1" min="1">
+      <button id="mas" class="btn-cantidad">+</button>
+
+    <button id="btn-agregar-carrito">Añadir al carrito</button>
+  </div>
+
+  <a id="btn-whatsapp" href="#" target="_blank">
+  <img src="imagenes/whatsapp-icon2.png" alt="WhatsApp" class="icono-whatsapp">
+  Consultar por WhatsApp
+</a>
+</div>
+
+<h3>Detalles técnicos</h3>
+<div id="modal-detalles"></div>
+
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<section id="servicio-cliente">
+    <div class="servicio-content">
+        <div class="logo-info">
+            <img src="imagenes/logo_footer.jpg" alt="Logo Raymundo Motos" class="logo" style="cursor: pointer;">
+            <p class="servicio-text">SERVICIO AL CLIENTE</p>
+            <p class="contact-email">richardraymundoperu@gmail.com</p>
+            <ul>
+                <li><a href="como-comprar.html">¿Cómo comprar?</a></li>
+                <li><a href="politicas.html">Política de privacidad</a></li>
+                <li><a href="nosotros.html">Nosotros</a></li>
+            </ul>
+            <p class="whatsapp">✆ WhatsApp: 900 805 307</p>
+            <p class="horarios">Lunes a Domingos de 09:00 am - 10:00 pm</p>
+        </div>
+
+        <div class="pago-seguro">
+            <h3>PAGO 100% SEGURO</h3>
+            <div class="pago-tarjeta">
+                <img src="imagenes/tarjetas.png" alt="Medios de pago" class="medios-pago">
+            </div>
+            <p>Aceptamos todas las tarjetas</p>
+        </div>
+
+<div class="nuestras-sedes-container">
+    <div class="nuestras-sedes">
+        <h3>NUESTRAS SEDES Y ALMACENES</h3>
+        <p>Av. Héroes de la Breña 391, Jauja 12601</p>
+    </div>
+
+    <div class="siguenos">
+        <p>SÍGUENOS EN</p>
+        <a href="https://www.facebook.com/share/1M8bxJRZtQ/?mibextid=wwXIfr" target="_blank" class="facebook-icon">
+            <i class="fab fa-facebook-f"></i>
+        </a>
+    </div>
+    </div>
+</section>
+
+<footer>
+    <p>&copy; 2026 Raymundo Motos Diseñado por AbigailR.</p>
+</footer>
+
+    <script>
+        
+        const params = new URLSearchParams(window.location.search);
+        const marca = params.get('marca'); // Ejemplo: 'ADVANCE'          const productoBuscado = params.get('producto'); // Obtener el producto buscado
+
+
+        console.log('Marca seleccionada:', marca);  // Verifica en la consola el valor de la marca
+
+            // Mensajes dinámicos para cada marca
+            const mensajesMarca = {
+                ADVANCE: "¡Hace poco adquirieron el modelo JAGUAR 200 en color rojo, llévatelo tú también!",
+                ASYA: "¡Aprovecha y lleva el modelo PROMAX 420 en color negro, solo por tiempo limitado!",
+                B52: "¡Este mes, el modelo CAMPERA 250 en color rojo está disponible, no te lo pierdas!",
+                BAJAJ: "¡La moto DOMINAR 250 en color rojo acaba de llegar, llévatela ahora!",
+                DAVEST: "¡El modelo CRUISE 150 en color negro acaba de ser adquirido por nuestros clientes, adquiere el tuyo!",
+                FENCO: "¡Este mes, el nuevo modelo FC-350 TA en color rojo esta en Raymundo Motos, no dejes pasar esta oportunidad!",
+                GREENLINE: "¡El modelo GreenLine X6 en color gris está disponible, no te lo puedes perder!",
+                HONDA: "¡La moto Honda CBR está disponible ahora en Raymundo Motos, consíguela antes que se acabe!",
+                KAMAX: "¡Aprovecha el modelo de moto KAMAX, ahora disponible en todos los colores!",
+                NEXUS: "¡Nuevo modelo Nexus X1 disponible en todos los colores, adquiere el tuyo!",
+                RONCO: "¡El modelo de moto RONCO está disponible, llévatelo ahora!",
+                SUZUKI: "¡Nuevo modelo Suzuki, consíguelo ahora con precios increíbles!",
+                YAMAHA: "¡La moto Yamaha más vendida ahora en Raymundo Motos, aprovecha esta promoción especial!",
+                "YANG-ZU": "¡El nuevo modelo Yang-Zu X está disponible, no te lo puedes perder!",
+                ZONGSHEN: "¡Nuevas motos Zongshen disponibles, ven y llévate la tuya!",
+                ZONTES: "¡El modelo Zontes está aquí, ven y adquiere el tuyo con precio especial!"
+            };
+
+            // Establecer el mensaje para la marca actual
+            const mensajeElement = document.getElementById('mensaje-marcas');
+            
+            // Si se encontró la marca, asignamos el mensaje correspondiente
+            if (marca && mensajesMarca[marca]) {
+                mensajeElement.textContent = mensajesMarca[marca];
+            } else {
+                // Si no se encuentra la marca, se muestra un mensaje por defecto
+                mensajeElement.textContent = "¡Explora nuestros productos de motos y encuentra la tuya hoy!";
+            }
+
+            console.log('Mensaje del producto:', mensajeElement.textContent);  // Verifica el mensaje final
+        
+            
+// Datos de las marcas y productos
+        const marcasData = {
+            ADVANCE: {
+                logo: 'imagenes/advance.svg',
+                productos: [
+    {
+        id: 1,
+       //descuento:  // Descuento agregado
+        nombre: "JAGUAR 200",
+        detallesTecnicos: [
+  { k: "Marca", v: "ADVANCE" },
+  { k: "Modelo", v: "JAGUAR 200" },
+  { k: "Motor", v: "Monocilíndro / 4 Tiempos / refrigerado por aire con balanceador" },
+  { k: "Cilindrada", v: "200cc" },
+  { k: "Potencia", v: "15.7HP / 7500RPM" },
+  { k: "Sistema de combustible", v: "Carburado" },
+  { k: "Transmisión", v: "Cadena" },
+  { k: "Frenos", v: "Disco / Tambor" },
+  { k: "Arranque", v: "Eléctrico" },
+  { k: "Sistema Eléctrico", v: "12V CDI" },
+  { k: "Transmisión", v: "6 velocidades" },
+  { k: "Peso neto / Carga útil / Peso", v: "135kg / 150kg" },
+  { k: "Capacidad de tanque", v: "14 litros" },
+  { k: "Suspensión delantera", v: "Barras telescópicas" },
+  { k: "Suspensión posterior", v: "Monoshock" },
+  { k: "Llantas delanteras", v: "80/90-R17" },
+  { k: "Llantas posterior", v: "120/80-R17" }
+],
+        imagenesPorColor: {
+            '#ff0202ff': 'imagenes/greenline-j200-rojoo.png',
+        },
+        coloresDisponibles: ['#ff0202ff'], 
+        precio: "5,199", 
+        fotosExtra: [
+      "imagenes/greenline-j200-rojo.jpg",
+      "imagenes/greenline-j200-rojo.jpg"
+       ]
+    },
+    {
+        id: 2,
+        //descuento: "15%",
+        nombre: "NINDIA 200S",
+        detallesTecnicos: [
+  { k: "Marca", v: "ADVANCE" },
+  { k: "Modelo", v: "NINDIA 200S" },
+  { k: "Motor", v: "Monocilíndro / 4 Tiempos / refrigerado por aire con balanceador" },
+  { k: "Cilindrada", v: "200cc" },
+  { k: "Potencia", v: "17.20HP / 7500RPM" },
+  { k: "Sistema de combustible", v: "Carburado" },
+  { k: "Transmisión", v: "Cadena" },
+  { k: "Frenos", v: "Disco / Tambor" },
+  { k: "Arranque", v: "Eléctrico" },
+  { k: "Sistema Eléctrico", v: "12V CDI" },
+  { k: "Transmisión", v: "6 velocidades" },
+  { k: "Peso neto / Carga útil / Peso", v: "135kg / 150kg" },
+  { k: "Capacidad de tanque", v: "14 litros" },
+  { k: "Suspensión delantera", v: "Barras telescopicas" },
+  { k: "Suspensión posterior", v: "Monoshock" },
+  { k: "Llantas delanteras", v: "100/90-R17" },
+  { k: "Llantas posterior", v: "130/80-R17" },
+  { k: "Tablero", v: "Digital" }
+],
+        imagenesPorColor: {
+            '#00c91bff': 'imagenes/greenline-N200S-verde.jpg',
+        },
+        coloresDisponibles: ['#00c91bff'],
+        precio: "5,599",
+    },
+    {
+        id: 3,
+        //descuento: "25%",
+        nombre: "OPTIMOS 200R",
+        detallesTecnicos: [
+  { k: "Marca", v: "ADVANCE" },
+  { k: "Modelo", v: "OPTIMUS 200R" },
+  { k: "Motor", v: "Monocilíndro / 4 Tiempos / refrigerado por aire con balanceador" },
+  { k: "Cilindrada", v: "200cc" },
+  { k: "Potencia", v: "16HP / 7500RPM" },
+  { k: "Sistema de combustible", v: "Carburado" },
+  { k: "Transmisión", v: "Cadena" },
+  { k: "Frenos", v: "Disco / Disco" },
+  { k: "Arranque", v: "Eléctrico" },
+  { k: "Sistema Eléctrico", v: "12V CDI" },
+  { k: "Transmisión", v: "6 velocidades" },
+  { k: "Peso neto / Carga útil / Peso", v: "135kg / 150kg" },
+  { k: "Capacidad de tanque", v: "12.5 litros" },
+  { k: "Suspensión delantera", v: "Barras telescopicas" },
+  { k: "Suspensión posterior", v: "Monoshock" },
+  { k: "Llantas delanteras", v: "110/70-R17" },
+  { k: "Llantas posterior", v: "140/70-R17" },
+  { k: "Tablero", v: "Digital" }
+],
+        imagenesPorColor: {
+            '#000000ff': 'imagenes/O200R-negro.jpg',
+        },
+        coloresDisponibles: ['#000000ff'],
+        precio: "6,999",
+    },
+    {
+        id: 4,
+        //descuento: "20%",
+        nombre: "ADVENGER 200Z",
+        detallesTecnicos: [
+  { k: "Marca", v: "ADVANCE" },
+  { k: "Modelo", v: "ADVENGER 200Z" },
+  { k: "Motor", v: "Monocilíndro / 4 Tiempos / refrigerado por aire" },
+  { k: "Cilindrada", v: "198cc" },
+  { k: "Potencia", v: "14HP / 7500RPM" },
+  { k: "Sistema de combustible", v: "Carburado" },
+  { k: "Transmisión", v: "Cadena" },
+  { k: "Frenos", v: "Disco / Tambor" },
+  { k: "Arranque", v: "Eléctrico" },
+  { k: "Sistema Eléctrico", v: "12V CDI" },
+  { k: "Transmisión", v: "5 velocidades" },
+  { k: "Peso neto / Carga útil / Peso", v: "138kg / 150kg" },
+  { k: "Capacidad de tanque", v: "14 litros" },
+  { k: "Suspensión delantera", v: "Barras telescópicas" },
+  { k: "Suspensión posterior", v: "Monoshock" },
+  { k: "Llantas delanteras", v: "3.50-R17" },
+  { k: "Llantas posterior", v: "4.60-R17" },
+  { k: "Velocidad máxima", v: "120km/h" }
+],
+        imagenesPorColor: {
+            '#ff0202ff': 'imagenes/A200Z-rojo.jpg',
+        },
+        coloresDisponibles: ['#ff0202ff'],
+        precio: "4,799",
+    },
+    {
+        id: 5,
+        //descuento: "20%",
+        nombre: "ENDURO 200X",
+        detallesTecnicos: [
+  { k: "Marca", v: "ADVANCE" },
+  { k: "Modelo", v: "ENDURO 200X" },
+  { k: "Motor", v: "Monocilíndro / 4 Tiempos / refrigerado por aire" },
+  { k: "Cilindrada", v: "200cc" },
+  { k: "Potencia", v: "16.7HP / 7500RPM" },
+  { k: "Sistema de combustible", v: "Carburado" },
+  { k: "Transmisión", v: "Cadena" },
+  { k: "Frenos", v: "Disco / Tambor" },
+  { k: "Arranque", v: "Eléctrico" },
+  { k: "Sistema Eléctrico", v: "12V CDI" },
+  { k: "Transmisión", v: "5 velocidades" },
+  { k: "Peso neto / Carga útil / Peso", v: "138kg / 150kg" },
+  { k: "Capacidad de tanque", v: "14 litros" },
+  { k: "Suspensión delantera", v: "Barras telescópicas" },
+  { k: "Suspensión posterior", v: "Monoshock" },
+  { k: "Llantas delanteras", v: "3.50-R17" },
+  { k: "Llantas posterior", v: "4.60-R17" },
+  { k: "Velocidad máxima", v: "120km/h" }
+],
+        imagenesPorColor: {
+            '#000000ff': 'imagenes/E200X-negro.jpg',
+        },
+        coloresDisponibles: ['#000000ff'],
+        precio: "5,299",
+    },
+    {
+        id: 6,
+        //descuento: "20%",
+        nombre: "BULTACO 250",
+        detallesTecnicos: [
+  { k: "Marca", v: "ADVANCE" },
+  { k: "Modelo", v: "BULTACO 250" },
+  { k: "Motor", v: "Monocilíndro / 4 Tiempos / refrigerado por aire" },
+  { k: "Cilindrada", v: "250cc" },
+  { k: "Potencia", v: "16HP / 7500RPM" },
+  { k: "Sistema de combustible", v: "Carburado" },
+  { k: "Transmisión", v: "Cadena" },
+  { k: "Frenos", v: "Disco / Disco" },
+  { k: "Arranque", v: "Eléctrico" },
+  { k: "Sistema Eléctrico", v: "12V CDI" },
+  { k: "Transmisión", v: "6 velocidades" },
+  { k: "Peso neto / Carga útil / Peso", v: "138kg / 150kg" },
+  { k: "Largo / Ancho / Alto", v: "2100mm / 800mm / 1380mm" },
+  { k: "Capacidad de tanque", v: "14 litros" },
+  { k: "Suspensión delantera", v: "Barras invertidas" },
+  { k: "Suspensión posterior", v: "Monoshock" },
+  { k: "Llantas delanteras", v: "80/90-R17" },
+  { k: "Llantas posterior", v: "120/90-R17" },
+  { k: "Velocidad máxima", v: "115km/h" }
+],
+        imagenesPorColor: {
+            '#000000ff': 'imagenes/B250-negro.jpg',
+        },
+        coloresDisponibles: ['#000000ff'],
+        precio: "8,499",
+    },
+    {
+        id: 7,
+        nombre: "TEKKEN 250R",
+        detallesTecnicos: [
+  { k: "Marca", v: "ADVANCE" },
+  { k: "Modelo", v: "TEKKEN 250R" },
+  { k: "Motor", v: "Monocilíndro / 4 Tiempos / refrigerado por aire" },
+  { k: "Cilindrada", v: "249cc" },
+  { k: "Potencia", v: "20HP / 7500RPM" },
+  { k: "Torque", v: "17Nm / 6000RPM" },
+  { k: "Diámetro por carrera", v: "69 x 62.2" },
+  { k: "Embrague", v: "Multidisco húmedo" },
+  { k: "Sistema de combustible", v: "Carburado" },
+  { k: "Transmisión", v: "Cadena" },
+  { k: "Sistema de enfriamiento", v: "Radiador de aceite" },
+  { k: "Frenos", v: "Disco / Disco" },
+  { k: "Arranque", v: "Eléctrico" },
+  { k: "Sistema Eléctrico", v: "12V CDI" },
+  { k: "Transmisión", v: "6 velocidades" },
+  { k: "Peso neto / Carga útil / Peso", v: "135kg / 150kg" },
+  { k: "Largo / Ancho / Alto", v: "2100mm / 800mm / 1380mm" },
+  { k: "Capacidad de tanque", v: "12.5 litros" },
+  { k: "Suspensión delantera", v: "Barras invertidas" },
+  { k: "Suspensión posterior", v: "Monoshock" },
+  { k: "Llantas delanteras", v: "110/90-R17" },
+  { k: "Llantas posterior", v: "130/80-R17" },
+  { k: "Velocidad máxima", v: "120km/h" }
+    ],
+        imagenesPorColor: {
+            '#fff700ff': 'imagenes/T250R-amarillo.jpg',
+            '#ff9d00ff': 'imagenes/T250R-naranja.jpg',
+        },
+        coloresDisponibles: ['#fff700ff', '#ff9d00ff'],
+        precio: "7,499",
+    },
+                ]
+            },
+            ASYA: {
+                logo: 'imagenes/asya.svg',
+                productos: [
+                    {
+        id: 1,
+        //descuento: "20%", // Descuento agregado
+        nombre: "PROMAX 420",
+        detallesTecnicos: [
+  { k: "Marca", v: "ASYA" },
+  { k: "Modelo", v: "PROMAX 420" },
+  { k: "Motor", v: "Monocilindro SOHC 4T" },
+  { k: "Cilindrada", v: "400cc" },
+  { k: "Diámetro por carrera", v: "80 x 70mm" },
+  { k: "Par", v: "30Nm / 5500RPM" },
+  { k: "Encendido", v: "EFI" },
+  { k: "Refrigeración", v: "Líquida y ventilador eléctrico" },
+  { k: "Arranque", v: "Eléctrico" },
+  { k: "Transmisión", v: "Variador automático CVT H/L/N/R, diferencial delantero con bloqueo eléctrico" },
+  { k: "Tracción", v: "4X4" },
+  { k: "Transmisión final", v: "Cardan" },
+  { k: "Suspensión delantera", v: "2 amortiguadores independientes tipo Mac Pherson" },
+  { k: "Suspensión trasera", v: "Amortiguadores hidráulicos con ajuste de 5 posiciones" },
+  { k: "Frenos delanteros", v: "2 discos hidráulicos" },
+  { k: "Freno trasero", v: "1 disco hidráulico" },
+  { k: "Freno de parking", v: "Por cable independiente sobre disco" },
+  { k: "Largo / Ancho / Alto", v: "2150mm / 1160mm / 1270mm" },
+  { k: "Altura del asiento", v: "915mm" },
+  { k: "Distancia entre ejes", v: "1270mm" },
+  { k: "Neumáticos delanteros", v: "AT 25×8-12" },
+  { k: "Neumáticos traseros", v: "AT 25×10-12" },
+  { k: "Peso en vacío", v: "371kg" },
+  { k: "Depósito de gasolina", v: "12.5 litros" },
+  { k: "Tablero", v: "TFT digital" },
+  { k: "Adicionales", v: "Protector de manos, protector de parrilla, respaldo de asiento y faros LED" }
+],
+
+        imagenesPorColor: {
+            '#000000ff': 'imagenes/P420-negro.jpg',
+            '#ff0202ff': 'imagenes/P420-rojo.jpg',
+        },
+        coloresDisponibles: ['#000000ff','#ff0202ff'], 
+        precio: "20,999", 
+    },
+    {
+        id: 2,
+        //descuento: "15%",
+        nombre: "DYNAMIC 150",
+        detallesTecnicos: [
+  { k: "Marca", v: "ASYA" },
+  { k: "Modelo", v: "DYNAMIC 150" },
+  { k: "Motor", v: "Monocilindro, 4 tiempos, radiador de agua" },
+  { k: "Cilindrada", v: "150cc" },
+  { k: "Arrancador", v: "Eléctrico" },
+  { k: "Transmisión", v: "F, N, R Automático" },
+  { k: "Tracción", v: "Cadena" },
+  { k: "Torque máximo", v: "11.2Nm / 5000RPM" },
+  { k: "Potencia máxima", v: "9.0kW / 6500RPM" },
+  { k: "Suspensión delantera", v: "Doble basculante independiente" },
+  { k: "Suspensión posterior", v: "Simple basculante" },
+  { k: "Freno delantero", v: "Disco hidráulico" },
+  { k: "Freno posterior", v: "Disco hidráulico" },
+  { k: "Llanta delantera", v: "23×7-10 radial" },
+  { k: "Llanta posterior", v: "22×10-10 radial" },
+  { k: "Largo / Ancho / Alto", v: "1860mm / 1100mm / 1140mm" },
+  { k: "Altura del asiento", v: "820mm" },
+  { k: "Distancia entre ejes", v: "1220mm" },
+  { k: "Altura del piso", v: "130mm" },
+  { k: "Batería", v: "12V / 9Ah" },
+  { k: "Capacidad de tanque", v: "5 litros" },
+  { k: "Peso seco", v: "175kg" },
+  { k: "Capacidad de carga", v: "150kg" },
+  { k: "Velocidad máxima", v: "65km/h" },
+  { k: "Tablero", v: "Digital" },
+  { k: "Adicionales", v: "Protector de manos, protector frontal y faro LED" }
+],
+        imagenesPorColor: {
+            '#ff0202ff': 'imagenes/D150-rojo.jpg',
+            '#000000ff': 'imagenes/D150-negro.jpg',
+            '#001dfcff': 'imagenes/D150-azul.jpg',
+
+        },
+        coloresDisponibles: ['#ff0202ff','#000000ff','#001dfcff'],
+        precio: "8,699",
+    },
+    {
+        id: 3,
+        //descuento: "25%",
+        nombre: "DOCKER 150 BIG",
+        detallesTecnicos: [
+  { k: "Marca", v: "ASYA" },
+  { k: "Modelo", v: "DOCKER 150 BIG" },
+  { k: "Motor", v: "Monocilindro, 4 tiempos" },
+  { k: "Cilindrada", v: "150cc" },
+  { k: "Arrancador", v: "Eléctrico" },
+  { k: "Transmisión", v: "Automático" },
+  { k: "Torque máximo", v: "23Nm / 5500RPM" },
+  { k: "Potencia máxima", v: "21.8kW / 6500RPM" },
+  { k: "Suspensión delantera", v: "Doble basculante independiente" },
+  { k: "Suspensión posterior", v: "Simple basculante" },
+  { k: "Freno delantero", v: "Doble disco hidráulico" },
+  { k: "Freno posterior", v: "Disco hidráulico" },
+  { k: "Llanta delantera", v: "24×8-12" },
+  { k: "Llanta posterior", v: "24×11-10" },
+  { k: "Largo / Ancho / Alto", v: "2160mm / 1140mm / 1270mm" },
+  { k: "Batería", v: "12V / 9Ah" },
+  { k: "Capacidad de tanque", v: "2.5 litros" },
+  { k: "Peso seco", v: "387kg" },
+  { k: "Capacidad de carga", v: "130kg" },
+  { k: "Velocidad máxima", v: "80km/h" },
+  { k: "Tablero", v: "Digital" },
+  { k: "Adicionales", v: "Protector de manos, protector frontal y faro LED" }
+],
+        imagenesPorColor: {
+            '#ff0202ff': 'imagenes/D150B-rojo.jpg',
+        },
+        coloresDisponibles: ['#ff0202ff'],
+        precio: "7,999",
+    },
+    {
+        id: 4,
+        //descuento: "20%",
+        nombre: "DOCKER 125",
+        detallesTecnicos: [
+  { k: "Marca", v: "ASYA" },
+  { k: "Modelo", v: "DOCKER 125" },
+  { k: "Motor", v: "Monocilindro, 4 tiempos" },
+  { k: "Cilindrada", v: "125cc" },
+  { k: "Arrancador", v: "Eléctrico" },
+  { k: "Transmisión", v: "F-N-R Automático" },
+  { k: "Tracción", v: "Cadena" },
+  { k: "Torque máximo", v: "9Nm / 5000RPM" },
+  { k: "Potencia máxima", v: "8.0kW / 6500RPM" },
+  { k: "Suspensión delantera", v: "Doble basculante independiente" },
+  { k: "Suspensión posterior", v: "Simple basculante" },
+  { k: "Freno delantero", v: "Disco hidráulico" },
+  { k: "Freno posterior", v: "Disco hidráulico" },
+  { k: "Llanta delantera", v: "19×7-8 radial" },
+  { k: "Llanta posterior", v: "18×9.5-8 radial" },
+  { k: "Largo / Ancho / Alto", v: "1525mm / 930mm / 950mm" },
+  { k: "Altura del asiento", v: "820mm" },
+  { k: "Distancia entre ejes", v: "1220mm" },
+  { k: "Altura desde el piso", v: "130mm" },
+  { k: "Batería", v: "12V / 9Ah" },
+  { k: "Capacidad de tanque", v: "2.5 litros" },
+  { k: "Peso seco", v: "118kg" },
+  { k: "Capacidad de carga", v: "130kg" },
+  { k: "Velocidad máxima", v: "50km/h" },
+  { k: "Consumo de combustible", v: "3.5L/100km" },
+  { k: "Tablero", v: "Digital" },
+  { k: "Adicionales", v: "Protector de manos, protector frontal, faro LED y doble tubo de escape" }
+],
+        imagenesPorColor: {
+            '#ff0202ff': 'imagenes/D125-rojo.jpg',
+            '#fff700ff': 'imagenes/D125-amarillo.jpg',
+            '#67dc23ff': 'imagenes/D125-verde.jpg',
+        },
+        coloresDisponibles: ['#ff0202ff', '#fff700ff', '#67dc23ff'],
+        precio: "5,499",
+    },
+]
+            },
+            B52: {
+                logo: 'imagenes/b52.svg',
+                productos: [
+                    {
+        id: 1,
+        //descuento: "20%", // Descuento agregado
+        nombre: "CAMPERA 250",
+        detallesTecnicos: [
+  { k: "Marca", v: "B52" },
+  { k: "Modelo", v: "CAMPERA 250" },
+  { k: "Motor", v: "OHC a cadenilla, 4 tiempos" },
+  { k: "Cilindrada", v: "250cc" },
+  { k: "Potencia", v: "17HP" },
+  { k: "Torque", v: "17Nm / 6000RPM" },
+  { k: "Encendido", v: "Eléctrico y pedal" },
+  { k: "Enfriamiento", v: "Aire" },
+  { k: "Transmisión", v: "Mecánica, 5 velocidades" },
+  { k: "Freno delantero / posterior", v: "Disco / Disco" },
+  { k: "Suspensión delantera / posterior", v: "Telescópicas invertidas / Amortiguador central" },
+  { k: "Llanta delantera", v: "80/100-21" },
+  { k: "Llanta posterior", v: "100/90-18" },
+  { k: "Peso", v: "118kg" },
+  { k: "Largo / Ancho / Alto", v: "2000mm / 790mm / 1220mm" }
+],
+        imagenesPorColor: {
+            '#ff0202ff': 'imagenes/C250-rojo.jpg',
+        },
+        coloresDisponibles: ['#ff0202ff'], 
+        precio: "7,999", 
+    },
+    {
+        id: 2,
+        //descuento: "15%",
+        nombre: "SPLIT RR 110",
+        detallesTecnicos: [
+  { k: "Marca", v: "B52" },
+  { k: "Modelo", v: "SPLIT RR 110" },
+  { k: "Motor", v: "110cc" },
+  { k: "Tipo de motor", v: "4 tiempos OHC a cadenilla" },
+  { k: "Potencia", v: "6.96HP" },
+  { k: "Transmisión", v: "Semiautomática, 4 velocidades" },
+  { k: "Tanque de combustible", v: "0.92 galones" },
+  { k: "Llanta delantera", v: "80/90-17" },
+  { k: "Llanta posterior", v: "80/90-17" },
+  { k: "Arranque", v: "Eléctrico y pedal" },
+  { k: "Freno delantero / posterior", v: "Disco / Tambor" },
+  { k: "Suspensión delantera / posterior", v: "Barras telescópicas / Amortiguadores laterales" },
+  { k: "Sistema de enfriamiento", v: "Por aire" }
+],
+        imagenesPorColor: {
+            '#f1f1f1ff': 'imagenes/SRR110-gris.jpg',
+            '#000000ff': 'imagenes/SRR110-negro.jpg',
+        },
+        coloresDisponibles: ['#f1f1f1ff', '#000000ff'],
+        precio: "3,899",
+    },
+    {
+        id: 3,
+        //descuento: "25%",
+        nombre: "APOLONIA 180",
+        detallesTecnicos: [
+  { k: "Marca", v: "B52" },
+  { k: "Modelo", v: "APOLONIA 180" },
+  { k: "Cilindrada", v: "180cc" },
+  { k: "Motor", v: "Monocilíndrico, OHC 4 tiempos" },
+  { k: "Potencia", v: "14.48HP @ 8500RPM" },
+  { k: "Refrigeración", v: "Aire" },
+  { k: "Encendido", v: "CDI" },
+  { k: "Arranque", v: "Eléctrico / Pedal" },
+  { k: "Capacidad del tanque", v: "5 litros" },
+  { k: "Transmisión", v: "Mecánica, 5 velocidades" },
+  { k: "Freno delantero", v: "Disco" },
+  { k: "Freno posterior", v: "Tambor" },
+  { k: "Neumático delantero", v: "90/90-17" },
+  { k: "Neumático posterior", v: "110/80-17" },
+  { k: "Tipo de aros", v: "Rayos helicoidales" },
+  { k: "Faro delantero", v: "LED" }
+],
+        imagenesPorColor: {
+            '#000000ff': 'imagenes/A180-negro.jpg',
+            '#4b5c4bff': 'imagenes/A180-verde.jpg',
+        },
+        coloresDisponibles: ['#000000ff', '#4b5c4bff'],
+        precio: "5,899",
+    },
+    {
+        id: 4,
+        //descuento: "20%",
+        nombre: "TEXAS 250",
+        detallesTecnicos: [
+  { k: "Marca", v: "B52" },
+  { k: "Modelo", v: "Texas 250" },
+  { k: "Cilindrada", v: "250cc" },
+  { k: "Motor", v: "Monocilíndrico, OHC 4 tiempos" },
+  { k: "Potencia", v: "16.8HP @ 5000RPM" },
+  { k: "Refrigeración", v: "Aceite" },
+  { k: "Encendido", v: "CDI" },
+  { k: "Arranque", v: "Eléctrico" },
+  { k: "Capacidad del tanque", v: "2.5 galones" },
+  { k: "Transmisión", v: "Mecánica, 6 velocidades" },
+  { k: "Freno delantero", v: "Disco" },
+  { k: "Freno posterior", v: "Disco" },
+  { k: "Neumático delantero", v: "100/90-16" },
+  { k: "Neumático posterior", v: "130/90-15" },
+  { k: "Tablero", v: "Digital" }
+],
+        imagenesPorColor: {
+            '#ff0202ff': 'imagenes/T250-rojo.jpg',
+            '#000000ff': 'imagenes/T250-negro.jpg',
+        },
+        coloresDisponibles: ['#ff0202ff', '#000000ff'],
+        precio: "9,699",
+    },
+    {
+        id: 5,
+        //descuento: "20%",
+        nombre: "AUGUSTA 200",
+        detallesTecnicos: [
+  { k: "Marca", v: "B52" },
+  { k: "Modelo", v: "Augusta 200" },
+  { k: "Motor", v: "SOHC 200cc 4T" },
+  { k: "Potencia", v: "16HP" },
+  { k: "Torque", v: "16Nm" },
+  { k: "Refrigeración", v: "Aire" },
+  { k: "Arranque", v: "Eléctrico" },
+  { k: "Transmisión", v: "Mecánica, 6 velocidades" },
+  { k: "Capacidad del tanque", v: "5L / 3.3GL" },
+  { k: "Autonomía", v: "330km*" },
+  { k: "Neumático delantero", v: "100/90-17" },
+  { k: "Neumático posterior", v: "130/80-17" },
+  { k: "Freno delantero/posterior", v: "Disco / Disco" },
+  { k: "Amortiguación", v: "Monoshock regulable en dureza" },
+  { k: "Suspensión", v: "Telescópicas hidráulicas" },
+  { k: "Consideraciones", v: "*Valores aproximados en condiciones óptimas de conducción*" }
+],
+        imagenesPorColor: {
+            '#000000ff': 'imagenes/AU200-negro.jpg',
+            '#4b5c4bff': 'imagenes/AU200-verde.jpg',
+        },
+        coloresDisponibles: ['#000000ff', '#4b5c4bff'],
+        precio: "6,999",
+    },
+    {
+        id: 6,
+        //descuento: "20%",
+        nombre: "MONTESA 200",
+        detallesTecnicos: [
+  { k: "Marca", v: "B52" },
+  { k: "Modelo", v: "Montesa 200" },
+  { k: "Motor", v: "4 Tiempos, OHV" },
+  { k: "Desplazamiento", v: "200cc" },
+  { k: "Potencia máxima", v: "16HP" },
+  { k: "Arranque", v: "Eléctrico y Pedal" },
+  { k: "Peso", v: "126kg" },
+  { k: "Suspensión delantera", v: "Horquillas telescópicas" },
+  { k: "Suspensión trasera", v: "Amortiguador central" },
+  { k: "Refrigeración", v: "Aire" },
+  { k: "Capacidad del tanque", v: "12 litros" },
+  { k: "Freno delantero", v: "Disco" },
+  { k: "Freno trasero", v: "Tambor" },
+  { k: "Llanta delantera", v: "110/100-17" },
+  { k: "Llanta trasera", v: "120/100-17" },
+  { k: "Tablero", v: "Analógico" },
+  { k: "Adicionales", v: "Protector de piernas" },
+  { k: "Transmisión", v: "5 velocidades" }
+],
+        imagenesPorColor: {
+            '#000000ff': 'imagenes/M200-negro.jpg',
+            '#001dfcff': 'imagenes/M200-azul.jpg',
+        },
+        coloresDisponibles: ['#000000ff', '#001dfcff'],
+        precio: "5,499",
+    },
+    {
+        id: 7,
+        nombre: "MOTOX 200",
+        detallesTecnicos: [
+  { k: "Marca", v: "B52" },
+  { k: "Modelo", v: "Motox 200" },
+  { k: "Motor", v: "4 Tiempos, OHV, enfriado por aire" },
+  { k: "Desplazamiento", v: "200cc" },
+  { k: "Potencia máxima", v: "16HP" },
+  { k: "Ignición", v: "CDI Electrónica / Pedal de arranque" },
+  { k: "Capacidad de combustible", v: "12 litros" },
+  { k: "Transmisión", v: "Manual, 5 velocidades" },
+  { k: "Suspensión delantera", v: "Barras telescópicas" },
+  { k: "Suspensión trasera", v: "Monoshock" },
+  { k: "Freno delantero", v: "Disco" },
+  { k: "Freno trasero", v: "Tambor" },
+  { k: "Rueda delantera", v: "80/100-21" },
+  { k: "Rueda trasera", v: "110/100-18" }
+],
+        imagenesPorColor: {
+            '#ff0202ff': 'imagenes/MO200-rojo.jpg',
+            '#b7e8ffff': 'imagenes/MO200-celeste.jpg',
+        },
+        coloresDisponibles: ['#ff0202ff', '#b7e8ffff'],
+        precio: "5,599",
+    },
+    {
+        id: 8,
+        nombre: "NITROX T3 250",
+        detallesTecnicos: [
+  { k: "Marca", v: "B52" },
+  { k: "Modelo", v: "Nitrox T3 250" },
+  { k: "Motor", v: "OHC 250cc 4T" },
+  { k: "Potencia", v: "18HP" },
+  { k: "Torque", v: "19Nm" },
+  { k: "Refrigeración", v: "Aire" },
+  { k: "Arranque", v: "Eléctrico / Pedal" },
+  { k: "Transmisión", v: "Mecánica, 5 velocidades" },
+  { k: "Capacidad de tanque", v: "4L / 3.5GL" },
+  { k: "Autonomía", v: "335km*" },
+  { k: "Neumático delantero", v: "110/80-17" },
+  { k: "Neumático posterior", v: "140/70-17" },
+  { k: "Suspensión delantera", v: "Barras telescópicas" },
+  { k: "Suspensión trasera", v: "Monoshock" },
+  { k: "Freno delantero/posterior", v: "Disco / Disco" },
+  { k: "Iluminación", v: "LED" }
+],
+        imagenesPorColor: {
+            '#fff700ff': 'imagenes/NT3250-amarillo.jpg',
+        },
+        coloresDisponibles: ['#fff700ff'],
+        precio: "7,099",
+    },
+]
+            },
+            BAJAJ: {
+                logo: 'imagenes/bajaj.svg',
+                productos: [
+    { 
+        id: 1,
+        //descuento: "20%", // Descuento agregado
+        nombre: "BOXER CARGO 150X UG",
+        detallesTecnicos: [
+  { k: "Marca", v: "Bajaj" },
+  { k: "Modelo", v: "Boxer Cargo 150X UG Disco" },
+  { k: "Motor", v: "Monocilíndro / OHC / 4T / enfriado por aire" },
+  { k: "Cilindrada", v: "144.8cc" },
+  { k: "Potencia", v: "11.8HP @ 7500RPM" },
+  { k: "Torque máximo", v: "12.3Nm @ 5000RPM" },
+  { k: "Diámetro x carrera", v: "56mm x 60.7mm" },
+  { k: "Frenos", v: "Disco / Tambor" },
+  { k: "Arranque", v: "Eléctrico / Pedal" },
+  { k: "Sistema eléctrico", v: "12V CDI" },
+  { k: "Transmisión", v: "5 velocidades" },
+  { k: "Peso", v: "140kg" },
+  { k: "Dimensiones (Largo/Ancho/Alto)", v: "2016mm / 740mm / 1055mm" },
+  { k: "Capacidad de tanque", v: "15 litros" },
+  { k: "Suspensión", v: "Telescópicas / Doble amortiguador" },
+  { k: "Llanta delantera", v: "90/90-17" },
+  { k: "Llanta trasera", v: "120/80-17" }
+],
+        imagenesPorColor: {
+            '#000000ff': 'imagenes/BC150X-negro.jpg',
+            '#001dfcff': 'imagenes/BC150X-azul.jpg',
+        },
+        coloresDisponibles: ['#000000ff', '#001dfcff'], 
+        precio: "5,799", 
+    },
+    {
+        id: 2,
+        //descuento: "15%",
+        nombre: "DOMINAR 250",
+        detallesTecnicos: [
+  { k: "Marca", v: "Bajaj" },
+  { k: "Modelo", v: "Dominar 250" },
+  { k: "Motor", v: "Monocilíndrico / DOHC doble bujía / 4T / 4 válvulas DTS-i / Radiador de agua" },
+  { k: "Cilindrada", v: "248.77cc" },
+  { k: "Potencia", v: "26.63HP @ 8500RPM (12kW)" },
+  { k: "Frenos", v: "ABS Disco / ABS Disco" },
+  { k: "Arranque", v: "Electrónico" },
+  { k: "Sistema eléctrico", v: "CDI" },
+  { k: "Transmisión", v: "6 velocidades" },
+  { k: "Peso", v: "180kg" },
+  { k: "Dimensiones (Largo/Ancho/Alto)", v: "2156mm / 813mm / 1112mm" },
+  { k: "Capacidad de combustible", v: "13 litros" },
+  { k: "Suspensión delantera", v: "Telescópicas invertidas" },
+  { k: "Suspensión trasera", v: "Amortiguador central Nitrox" },
+  { k: "Llanta delantera", v: "100/80-17" },
+  { k: "Llanta trasera", v: "130/70-17" }
+],
+        imagenesPorColor: {
+            '#ffffffff': 'imagenes/D250-blanco.jpg',
+            '#ff0202ff': 'imagenes/D250-rojo.jpg',
+            '#fff700ff': 'imagenes/D250-amarillo.jpg',
+        },
+        coloresDisponibles: ['#ffffffff','#ff0202ff', '#fff700ff'],
+        precio: "14,299",
+    },
+    {
+        id: 3,
+        //descuento: "25%",
+        nombre: "DOMINAR 400 2.0",
+        detallesTecnicos: [
+  { k: "Marca", v: "Bajaj" },
+  { k: "Modelo", v: "Dominar 400 2.0" },
+  { k: "Motor", v: "Monocilíndrico / OHC / 4T / Triple bujía / 4 válvulas / Radiador de aceite" },
+  { k: "Ratio de compresión", v: "12.0:1" },
+  { k: "Sistema de combustión", v: "Inyección electrónica" },
+  { k: "Cilindrada", v: "373.27cc" },
+  { k: "Potencia", v: "39.5HP @ 7000RPM" },
+  { k: "Torque", v: "35Nm @ 7000RPM" },
+  { k: "Frenos", v: "ABS Disco / ABS Disco" },
+  { k: "Arranque", v: "Eléctrico / Pedal" },
+  { k: "Transmisión", v: "Mecánica, 6 velocidades" },
+  { k: "Peso", v: "182kg" },
+  { k: "Dimensiones (Largo/Ancho/Alto)", v: "2156mm / 836mm / 1112mm" },
+  { k: "Capacidad de combustible", v: "3.43 galones" },
+  { k: "Suspensión delantera", v: "Barras invertidas" },
+  { k: "Suspensión trasera", v: "Monoshock con gas Nitrox ajustable" },
+  { k: "Llanta delantera", v: "110/70-17" },
+  { k: "Llanta trasera", v: "150/60-17" },
+  { k: "Iluminación", v: "LED" },
+  { k: "Tablero", v: "Digital" }
+],
+        imagenesPorColor: {
+            '#000000ff': 'imagenes/D400-negro.jpg',
+            '#16c02aff': 'imagenes/D400-verde.jpg',
+        },
+        coloresDisponibles: ['#000000ff', '#16c02aff'],
+        precio: "18,399",
+    },
+    {
+        id: 4,
+        //descuento: "20%",
+        nombre: "DISCOVER 125 ST",
+        detallesTecnicos: [
+  { k: "Marca", v: "Bajaj" },
+  { k: "Modelo", v: "Discover 125 ST" },
+  { k: "Motor", v: "Monocilíndrico / OHC / 4T / Radiador de aire" },
+  { k: "Cilindrada", v: "124.6cc" },
+  { k: "Potencia", v: "12.82HP" },
+  { k: "Torque", v: "14.12Nm @ 6000RPM" },
+  { k: "Frenos", v: "Disco / Tambor" },
+  { k: "Arranque", v: "Eléctrico / Pedal" },
+  { k: "Transmisión", v: "Mecánica, 5 velocidades" },
+  { k: "Peso", v: "124kg" },
+  { k: "Dimensiones (Largo/Ancho/Alto)", v: "1980mm / 714mm / 1078mm" },
+  { k: "Capacidad de combustible", v: "2.67 galones" },
+  { k: "Suspensión delantera", v: "Telescópicas" },
+  { k: "Suspensión trasera", v: "Monoshock con gas Nitrox" },
+  { k: "Llanta delantera", v: "80/80-17" },
+  { k: "Llanta trasera", v: "90/90-17" }
+],
+        imagenesPorColor: {
+            '#a90000ff': 'imagenes/D125ST-guinda.jpg',
+            '#ff0202ff': 'imagenes/D125ST-rojo.jpg',
+            '#000000ff': 'imagenes/D125ST-negro.jpg',
+            '#001dfcff': 'imagenes/D125ST-azul.jpg',
+        },
+        coloresDisponibles: ['#a90000ff', '#ff0202ff', '#000000ff', '#001dfcff'],
+        precio: "5,499",
+    },
+]
+            },
+            DAVEST: {
+                logo: 'imagenes/davest.svg',
+                productos: [
+    { 
+        id: 1,
+        //descuento: "20%", // Descuento agregado
+        nombre: "CRUISE 150",
+        detallesTecnicos: [
+  { k: "Marca", v: "Davest" },
+  { k: "Modelo", v: "Cruise 150" },
+  { k: "Motor", v: "Monocilíndrico / 4T CVT / refrigerado por aire" },
+  { k: "Cilindrada", v: "149.6cc" },
+  { k: "Potencia", v: "6.25HP @ 7500RPM" },
+  { k: "Torque", v: "9.4Nm @ 5500RPM" },
+  { k: "Sistema de combustible", v: "Carburado" },
+  { k: "Transmisión", v: "Automática" },
+  { k: "Frenos", v: "Disco / Tambor" },
+  { k: "Arranque", v: "Eléctrico y Pedal" },
+  { k: "Sistema eléctrico", v: "12V CDI" },
+  { k: "Peso neto", v: "85kg" },
+  { k: "Carga útil", v: "150kg" },
+  { k: "Dimensiones (Largo/Ancho/Alto)", v: "1900mm / 690mm / 1135mm" },
+  { k: "Capacidad de tanque", v: "6.2 litros" },
+  { k: "Suspensión delantera", v: "Barras telescópicas" },
+  { k: "Suspensión trasera", v: "Amortiguadores" },
+  { k: "Llanta delantera", v: "110/70-12" },
+  { k: "Llanta trasera", v: "120/70-12" },
+  { k: "Velocidad máxima", v: "85 km/h" }
+],
+        imagenesPorColor: {
+            '#000000ff': 'imagenes/C150-negro.jpg',
+            '#001dfcff': 'imagenes/C150-azul.jpg',
+        },
+        coloresDisponibles: ['#000000ff', '#001dfcff'], 
+        precio: "4,299", 
+    },
+    {
+        id: 2,
+        //descuento: "15%",
+        nombre: "TIGER 150",
+        detallesTecnicos: [
+  { k: "Marca", v: "Davest" },
+  { k: "Modelo", v: "Tiger 150" },
+  { k: "Motor", v: "Monocilíndrico / 4T OHC / refrigerado por aire" },
+  { k: "Cilindrada", v: "149.6cc" },
+  { k: "Potencia", v: "7.6HP @ 8000RPM" },
+  { k: "Torque", v: "6Nm @ 5500RPM" },
+  { k: "Sistema de combustible", v: "Carburado" },
+  { k: "Transmisión", v: "Automática" },
+  { k: "Frenos", v: "Disco / Tambor" },
+  { k: "Arranque", v: "Eléctrico y Pedal" },
+  { k: "Sistema eléctrico", v: "12V CDI" },
+  { k: "Peso neto", v: "85kg" },
+  { k: "Carga útil", v: "150kg" },
+  { k: "Dimensiones (Largo/Ancho/Alto)", v: "1900mm / 735mm / 1120mm" },
+  { k: "Capacidad de tanque", v: "14 litros" },
+  { k: "Suspensión delantera", v: "Barras telescópicas" },
+  { k: "Suspensión trasera", v: "Amortiguadores laterales" },
+  { k: "Llanta delantera", v: "120/60-13" },
+  { k: "Llanta trasera", v: "130/60-13" },
+  { k: "Velocidad máxima", v: "85 km/h" },
+  { k: "Adicionales", v: "Parlantes, Bluetooth, Radio FM, USB, Alarma, Tablero digital" }
+],
+        imagenesPorColor: {
+            '#ffffffff': 'imagenes/T150-blanco.jpg',
+            '#000000ff': 'imagenes/T150-negro.jpg',
+        },
+        coloresDisponibles: ['#ffffffff','#000000ff'],
+        precio: "6,199",
+    },
+]},  
+    FENCO: {
+                logo: 'imagenes/fenco.svg',
+                productos: [
+    { 
+        id: 1,
+        //descuento: "20%", // Descuento agregado
+        nombre: "FC-350 TA",
+        detallesTecnicos: [
+  { k: "Marca", v: "Fenco" },
+  { k: "Modelo", v: "FC-350" },
+  { k: "Motor", v: "Monocilíndrico 4T OHV" },
+  { k: "Cilindrada", v: "350cc" },
+  { k: "Potencia", v: "23.47 HP @ 7500RPM" },
+  { k: "Torque", v: "19.70 Nm @ 8500RPM" },
+  { k: "Medida de tolva", v: "2.60m x 1.50m x 1.50m" },
+  { k: "Neumático delantero", v: "550×13" },
+  { k: "Neumático posterior", v: "ATV 25-10-12 OPC" },
+  { k: "Número de llantas", v: "5" },
+  { k: "Sistema de enfriamiento", v: "Radiador y aire" },
+  { k: "Asientos", v: "3" },
+  { k: "Carga útil", v: "1500kg" },
+  { k: "Carga máxima", v: "2000kg" },
+  { k: "Peso bruto", v: "2000kg" },
+  { k: "Freno delantero", v: "Tambor" },
+  { k: "Freno posterior", v: "Hidráulico" },
+  { k: "Capacidad del tanque", v: "4.5 galones" },
+  { k: "Combustible", v: "Gasolina" },
+  { k: "Encendido", v: "Automático" },
+  { k: "Transmisión", v: "5 velocidades + retroceso" },
+  { k: "Transmisión posterior", v: "Corona / Roster" },
+  { k: "Suspensión delantera", v: "Telescópicas reforzadas" },
+  { k: "Suspensión posterior", v: "28 hojas de muelles (14 por lado) + amortiguador + brazos oscilantes con resorte" }
+],
+        imagenesPorColor: {
+            '#ff0202ff': 'imagenes/FC-350-rojo.jpg',
+            '#001dfcff': 'imagenes/FC-350-azul.jpg',
+        },
+        coloresDisponibles: ['#ff0202ff', '#001dfcff'], 
+        precio: "16,899", 
+    },
+    {
+        id: 2,
+        //descuento: "15%",
+        nombre: "FC-300 A",
+        detallesTecnicos: [
+  { k: "Marca", v: "Fenco" },
+  { k: "Modelo", v: "FC-300 A" },
+  { k: "Motor", v: "Monocilíndrico 4T OHV" },
+  { k: "Cilindrada", v: "300cc" },
+  { k: "Potencia", v: "18.70 HP @ 8500RPM" },
+  { k: "Medida de tolva", v: "2.50m x 1.40m" },
+  { k: "Neumático delantero", v: "500×12" },
+  { k: "Neumático posterior", v: "500×12" },
+  { k: "Número de llantas", v: "5" },
+  { k: "Sistema de enfriamiento", v: "Aire y ventilador" },
+  { k: "Carga útil", v: "1500kg" },
+  { k: "Carga máxima", v: "1800kg" },
+  { k: "Peso bruto", v: "1800kg" },
+  { k: "Freno delantero", v: "Tambor" },
+  { k: "Freno posterior", v: "Hidráulico" },
+  { k: "Capacidad del tanque", v: "4.5 galones" },
+  { k: "Combustible", v: "Gasolina 90" },
+  { k: "Encendido", v: "Automático / Pedal" },
+  { k: "Transmisión", v: "5 velocidades + retroceso" },
+  { k: "Transmisión posterior", v: "Corona 1035 / Roster" },
+  { k: "Suspensión delantera", v: "Telescópicas reforzadas" },
+  { k: "Suspensión posterior", v: "16 hojas de muelles (8 por lado)" }
+],
+        imagenesPorColor: {
+            '#ff0202ff': 'imagenes/FC-300-rojo.jpg',
+            '#001dfcff': 'imagenes/FC-300-azul.jpg',
+        },
+        coloresDisponibles: ['#ff0202ff', '#001dfcff'],
+        precio: "11,999",
+    },
+    {
+        id: 3,
+        //descuento: "15%",
+        nombre: "FC-250",
+        detallesTecnicos: [
+  { k: "Marca", v: "Fenco" },
+  { k: "Modelo", v: "FC-250" },
+  { k: "Motor", v: "Monocilíndrico 4T OHV" },
+  { k: "Cilindrada", v: "250cc" },
+  { k: "Potencia", v: "14.60 HP @ 8700RPM" },
+  { k: "Medida de tolva", v: "2.20m x 1.30m" },
+  { k: "Neumático delantero", v: "500×12" },
+  { k: "Neumático posterior", v: "500×12" },
+  { k: "Número de llantas", v: "3" },
+  { k: "Sistema de enfriamiento", v: "Aire y ventilador" },
+  { k: "Carga máxima", v: "1300kg" },
+  { k: "Peso bruto", v: "1500kg" },
+  { k: "Freno delantero", v: "Tambor" },
+  { k: "Freno posterior", v: "Hidráulico" },
+  { k: "Capacidad del tanque", v: "4.5 galones" },
+  { k: "Combustible", v: "Gasolina 90" },
+  { k: "Encendido", v: "Automático / Pedal" },
+  { k: "Transmisión", v: "5 velocidades + retroceso" },
+  { k: "Transmisión posterior", v: "Corona 1035 / Roster" },
+  { k: "Suspensión delantera", v: "Telescópicas reforzadas" },
+  { k: "Suspensión posterior", v: "16 hojas de muelles (8 por lado)" }
+],
+        imagenesPorColor: {
+            '#ff0202ff': 'imagenes/FC-250-rojo.jpg',
+            '#001dfcff': 'imagenes/FC-250-azul.jpg',
+            '#16c02aff': 'imagenes/FC-250-verde.jpg',
+        },
+        coloresDisponibles: ['#ff0202ff', '#001dfcff', '#16c02aff'],
+        precio: "8,899",
+    },
+    {
+        id: 4,
+        //descuento: "15%",
+        nombre: "FC-300",
+        detallesTecnicos: [
+  { k: "Marca", v: "Fenco" },
+  { k: "Modelo", v: "FC-300" },
+  { k: "Motor", v: "Monocilíndrico 4T OHV" },
+  { k: "Cilindrada", v: "300cc" },
+  { k: "Potencia", v: "23.47 HP @ 7500RPM" },
+  { k: "Torque", v: "17.50 Nm @ 7500RPM" },
+  { k: "Medida de tolva", v: "2.60m x 1.50m" },
+  { k: "Neumático delantero", v: "550×13" },
+  { k: "Neumático posterior", v: "ATV 25-10-12 OPC" },
+  { k: "Número de llantas", v: "5" },
+  { k: "Sistema de enfriamiento", v: "Radiador y aire" },
+  { k: "Asientos", v: "3" },
+  { k: "Carga útil", v: "1300kg" },
+  { k: "Carga máxima", v: "2000kg" },
+  { k: "Peso bruto", v: "1800kg" },
+  { k: "Freno delantero", v: "Tambor" },
+  { k: "Freno posterior", v: "Hidráulico" },
+  { k: "Capacidad del tanque", v: "4.5 galones" },
+  { k: "Combustible", v: "Gasolina" },
+  { k: "Encendido", v: "Automático" },
+  { k: "Transmisión", v: "5 velocidades + retroceso" },
+  { k: "Transmisión posterior", v: "Corona / Roster" },
+  { k: "Suspensión delantera", v: "Telescópicas reforzadas" },
+  { k: "Suspensión posterior", v: "28 hojas de muelles (14 por lado) + amortiguador + brazos oscilantes con resorte)" }
+],
+        imagenesPorColor: {
+            '#ff0202ff': 'imagenes/FC300-rojo.jpg',
+            '#001dfcff': 'imagenes/FC300-azul.jpg',
+            '#f1f1f1ff': 'imagenes/FC300-gris.jpg',
+        },
+        coloresDisponibles: ['#ff0202ff', '#001dfcff', '#f1f1f1ff'],
+        precio: "14,499",
+    },
+]
+            },
+            GREENLINE: {
+                logo: 'imagenes/greenline.svg',
+                productos: [        
+    {
+        id: 1,
+        //descuento: "20%", // Descuento agregado
+        nombre: "GreenLine X6",
+        detallesTecnicos: [
+  { k: "Marca", v: "GREENLINE" },
+  { k: "Modelo", v: "X6" },
+  { k: "Motor", v: "Eléctrico" },
+  { k: "Potencia nominal", v: "1200 W" },
+  { k: "Potencia máxima", v: "1600 W" },
+  { k: "Torque máximo", v: "21.2 N.m" },
+  { k: "Batería", v: "72V/28AH Plomo ácido" },
+  { k: "Batería extraíble", v: "No" },
+  { k: "Vida útil batería", v: "500 – 600 ciclos" },
+  { k: "Tipo de tomacorriente", v: "220 V / 60Hz" },
+  { k: "Tiempo de carga", v: "6–8 h (50%) / 8–10 h (20%)" },
+  { k: "Velocidad máxima", v: "50 km/h" },
+  { k: "Autonomía", v: "50–60 km (media, terreno plano, batería nueva) / 40–50 km (modo #3, Lima)" },
+  { k: "Capacidad de escalada", v: "≤13°" },
+  { k: "Carga máxima", v: "150 kg" },
+  { k: "Altura del piso", v: "12.5 cm" },
+  { k: "Altura del asiento", v: "74 cm" },
+  { k: "Dimensiones LxAxH", v: "1840/750/1140 mm" },
+  { k: "Suspensión", v: "Delantera: Telescópica / Trasera: Doble amortiguador" },
+  { k: "Freno", v: "Delantero/Posterior: Disco/Disco" },
+  { k: "Llantas", v: "Delantera: 90/90-12 / Posterior: 3.0-10 sin cámara" },
+  { k: "Tablero de información", v: "Pantalla digital, negativa, contra rayos de sol" },
+  { k: "Adicionales", v: "Alarma, luz intermitente, faros con diseño, auto bloqueo, llave oculta en control, parador central y lateral" },
+  { k: "Peso en seco", v: "60 kg" }
+],
+        imagenesPorColor: {
+            '#f1f1f1ff': 'imagenes/greenline-x6-gris.jpg',
+            '#fff700ff': 'imagenes/greenline-x6-amarillo.jpg',
+            '#000000ff': 'imagenes/greenline-x6-negro.jpg',
+            '#ff0202ff': 'imagenes/greenline-x6-rojo.jpg',
+        },
+        coloresDisponibles: ['#f1f1f1ff', '#fff700ff', '#000000ff', '#ff0202ff'], // Colores disponibles
+        precio: "3,999", 
+    },
+    {
+        id: 2,
+       //descuento: "15%",
+        nombre: "GreenLine F6",
+        detallesTecnicos: [
+  { k: "Marca", v: "GREENLINE" },
+  { k: "Modelo", v: "F6" },
+  { k: "Motor", v: "Eléctrico" },
+  { k: "Potencia nominal", v: "1200 W" },
+  { k: "Potencia máxima", v: "1700 W" },
+  { k: "Torque máximo", v: "97 N.m" },
+  { k: "Batería", v: "72V/20AH Plomo ácido" },
+  { k: "Batería extraíble", v: "No" },
+  { k: "Vida útil batería", v: "300 – 500 ciclos" },
+  { k: "Tipo de tomacorriente", v: "220 V / 60Hz" },
+  { k: "Tiempo de carga", v: "6–8 h (50%) / 8–10 h (20%)" },
+  { k: "Velocidad máxima", v: "50 km/h" },
+  { k: "Autonomía", v: "70–80 km (media, terreno plano, batería nueva) / 50–70 km (modo #3, Lima)" },
+  { k: "Capacidad de escalada", v: "≤13°" },
+  { k: "Carga máxima", v: "150 kg" },
+  { k: "Altura del piso", v: "12.5 cm" },
+  { k: "Altura del asiento", v: "74 cm" },
+  { k: "Dimensiones LxAxH", v: "1820/850/1260 mm" },
+  { k: "Suspensión", v: "Delantera: Telescópica / Trasera: Doble amortiguador" },
+  { k: "Freno", v: "Delantero/Posterior: Disco/Disco" },
+  { k: "Llantas", v: "Delantera: 3.0-10 / Posterior: 3.0-10 sin cámara" },
+  { k: "Tablero de información", v: "Pantalla digital, negativa, contra rayos de sol" },
+  { k: "Adicionales", v: "Alarma, luz intermitente, faros con diseño, auto bloqueo, llave oculta en control, parador central y lateral" },
+  { k: "Peso en seco", v: "80 kg" }
+],
+        imagenesPorColor: {
+            '#f1f1f1ff': 'imagenes/greenline-f6-gris.jpg',
+            '#ffffffff': 'imagenes/greenline-f6-blanco.jpg',
+            '#ff0202ff': 'imagenes/greenline-f6-rojo.jpg',
+            '#000000ff': 'imagenes/greenline-f6-negro.jpg',
+        },
+        coloresDisponibles: ['#f1f1f1ff','#ffffffff', '#ff0202ff','#000000ff'],
+        precio: "3,499",
+    },
+    {
+        id: 3,
+        //descuento: "25%",
+        nombre: "GreenLine Y3",
+        detallesTecnicos: [
+  { k: "Marca", v: "GREENLINE" },
+  { k: "Modelo", v: "Y3" },
+  { k: "Motor", v: "Eléctrico" },
+  { k: "Potencia nominal", v: "1200 W" },
+  { k: "Potencia máxima", v: "1600 W" },
+  { k: "Torque máximo", v: "21.2 N.m" },
+  { k: "Batería", v: "60V/20AH Plomo ácido" },
+  { k: "Batería extraíble", v: "No" },
+  { k: "Vida útil batería", v: "300 – 500 ciclos" },
+  { k: "Tipo de tomacorriente", v: "220 V / 60Hz" },
+  { k: "Tiempo de carga", v: "6–8 h (50%) / 8–10 h (20%)" },
+  { k: "Velocidad máxima", v: "50 km/h" },
+  { k: "Autonomía", v: "50–60 km (media, terreno plano, batería nueva) / 40–50 km (modo #3, Lima)" },
+  { k: "Capacidad de escalada", v: "≤13°" },
+  { k: "Carga máxima", v: "120 kg" },
+  { k: "Altura del piso", v: "12.5 cm" },
+  { k: "Altura del asiento", v: "74 cm" },
+  { k: "Dimensiones LxAxH", v: "1880/530/1250 mm" },
+  { k: "Suspensión", v: "Delantera: Telescópica / Trasera: Doble amortiguador" },
+  { k: "Freno", v: "Delantero/Posterior: Disco/Tambor" },
+  { k: "Llantas", v: "Delantera: 3.00-10 / Posterior: 3.00-10 sin cámara" },
+  { k: "Tablero de información", v: "Pantalla digital, negativa de baja reflexión" },
+  { k: "Adicionales", v: "Alarma, luces direccionales, luz intermitente, faros con diseño, auto bloqueo, llave oculta en control, parador central y lateral" },
+  { k: "Peso en seco", v: "90 kg" }
+],
+        imagenesPorColor: {
+            '#ffffffff': 'imagenes/greenline-y3-blanco.jpg',
+        },
+        coloresDisponibles: ['#ffffffff'],
+        precio: "3,599",
+    },
+    {
+        id: 4,
+        //descuento: "20%",
+        nombre: "GreenLine V8",
+        detallesTecnicos: [
+  { k: "Marca", v: "GREENLINE" },
+  { k: "Modelo", v: "V8" },
+  { k: "Motor", v: "Eléctrico" },
+  { k: "Potencia nominal", v: "1200 W" },
+  { k: "Potencia máxima", v: "1680 W" },
+  { k: "Torque máximo", v: "21 N.m" },
+  { k: "Batería", v: "72V/20AH Plomo ácido" },
+  { k: "Batería extraíble", v: "No" },
+  { k: "Vida útil batería", v: "400 – 500 ciclos" },
+  { k: "Tipo de tomacorriente", v: "220 V / 60Hz" },
+  { k: "Tiempo de carga", v: "6–8 h (50%) / 8–10 h (20%)" },
+  { k: "Velocidad máxima", v: "45 km/h" },
+  { k: "Autonomía", v: "45–55 km (media) / 45 km (modo #3, Lima)" },
+  { k: "Capacidad de escalada", v: "≤13°" },
+  { k: "Carga máxima", v: "120 kg" },
+  { k: "Altura del piso", v: "12.5 cm" },
+  { k: "Altura del asiento", v: "75 cm" },
+  { k: "Dimensiones LxAxH", v: "1800/800/1320 mm" },
+  { k: "Suspensión", v: "Delantera: Telescópica / Trasera: Doble amortiguador" },
+  { k: "Freno", v: "Delantero/Posterior: Disco/Tambor" },
+  { k: "Llantas", v: "Delantera/Posterior: 100/80-12 / 100/80-12 sin cámara" },
+  { k: "Tablero de información", v: "Pantalla digital, anti ondas de radio, pantalla negativa de baja reflexión" },
+  { k: "Adicionales", v: "Alarma, luz intermitente, faros con diseño, auto bloqueo, llave oculta, parador central y lateral" },
+  { k: "Peso en seco", v: "102 kg" }
+],
+    
+        imagenesPorColor: {
+            '#f1f1f1ff': 'imagenes/greenline-v8-gris.jpg',
+            '#ffffffff': 'imagenes/greenline-v8-blanco.jpg',
+            '#ff0202ff': 'imagenes/greenline-v8-rojo.jpg',
+            '#000000ff': 'imagenes/greenline-v8-negro.jpg',
+        },
+        coloresDisponibles: ['#f1f1f1ff', '#ffffffff', '#ff0202ff', '#000000ff'],
+        precio: "3,599",
+    },
+    {
+        id: 5,
+        //descuento: "20%",
+        nombre: "GreenLine Y5",
+        detallesTecnicos: [
+  { k: "Marca", v: "GREENLINE" },
+  { k: "Modelo", v: "Y5" },
+  { k: "Motor", v: "Eléctrico" },
+  { k: "Potencia nominal", v: "1200 W" },
+  { k: "Potencia máxima", v: "1600 W" },
+  { k: "Torque máximo", v: "21.2 N.m" },
+  { k: "Batería", v: "72V/28AH Plomo ácido con grafeno" },
+  { k: "Batería extraíble", v: "No" },
+  { k: "Vida útil batería", v: "500 – 600 ciclos" },
+  { k: "Tipo de tomacorriente", v: "220 V / 60Hz" },
+  { k: "Tiempo de carga", v: "6–8 h (50%) / 8–10 h (20%)" },
+  { k: "Velocidad máxima", v: "50 km/h" },
+  { k: "Autonomía", v: "55–65 km (media) / 40–50 km (modo #3, Lima)" },
+  { k: "Capacidad de escalada", v: "≤13°" },
+  { k: "Carga máxima", v: "150 kg" },
+  { k: "Altura del piso", v: "12.5 cm" },
+  { k: "Altura del asiento", v: "74 cm" },
+  { k: "Dimensiones LxAxH", v: "1790/750/1240 mm" },
+  { k: "Suspensión", v: "Delantera: Telescópica / Trasera: Doble amortiguador" },
+  { k: "Freno", v: "Delantero/Posterior: Disco/Disco" },
+  { k: "Llantas", v: "Delantera/Posterior: 3.0-10 / 3.0-10 sin cámara" },
+  { k: "Tablero de información", v: "Pantalla Digital, pantalla negativa contra rayos de sol" },
+  { k: "Adicionales", v: "Alarma, luz intermitente, faros con diseño, auto bloqueo, llave oculta, parador central y lateral" },
+  { k: "Peso en seco", v: "60 kg" }
+],
+        imagenesPorColor: {
+            '#ffffffff': 'imagenes/greenline-y5-blanco.jpg',
+            '#f1f1f1ff': 'imagenes/greenline-y5-gris.jpg',
+            '#ff0202ff': 'imagenes/greenline-y5-rojo.jpg',
+            '#000000ff': 'imagenes/greenline-y5-negro.jpg',
+        },
+        coloresDisponibles: ['#ffffffff', '#f1f1f1ff', '#ff0202ff', '#000000ff'],
+        precio: "3,699",
+    },
+    {
+        id: 6,
+        //descuento: "20%",
+        nombre: "GreenLine VMP S6 PRO",
+        detallesTecnicos: [
+  { k: "Marca", v: "GREENLINE" },
+  { k: "Modelo", v: "VMP S6 PRO" },
+  { k: "Motor", v: "Eléctrico" },
+  { k: "Potencia nominal", v: "350 W" },
+  { k: "Potencia máxima", v: "700 W" },
+  { k: "Torque máximo", v: "4.2 N.m" },
+  { k: "Batería", v: "48V/12AH Ion-Litio" },
+  { k: "Batería extraíble", v: "Sí" },
+  { k: "Vida útil batería", v: "600 – 800 ciclos" },
+  { k: "Tipo de tomacorriente", v: "220 V / 60Hz" },
+  { k: "Tiempo de carga", v: "3–4 h (50%) / 4–6 h (20%)" },
+  { k: "Velocidad máxima", v: "22 km/h ± 2 km/h" },
+  { k: "Autonomía", v: "35–45 km (media) / 30+5 km (modo continuo, Lima)" },
+  { k: "Capacidad de escalada", v: "≤7°" },
+  { k: "Carga máxima", v: "120 kg" },
+  { k: "Altura del piso", v: "13 cm" },
+  { k: "Altura del asiento", v: "71–79 cm" },
+  { k: "Dimensiones LxAxH", v: "1380/610/750 mm" },
+  { k: "Suspensión", v: "Delantera: Telescópica / Trasera: Doble amortiguador" },
+  { k: "Freno", v: "Delantero/Posterior: Tambor/Tambor" },
+  { k: "Llantas", v: "Delantera/Posterior: 2.50-10 / 2.50-10 sin cámara" },
+  { k: "Tablero de información", v: "Pantalla Digital, pantalla negativa de baja reflexión" },
+  { k: "Adicionales", v: "Alarma, canasta, luces direccionales" },
+  { k: "Peso en seco", v: "42 kg" },
+  { k: "Observaciones", v: "La pantalla no baja el nivel de carga hasta llegar a 5% de batería; se recomienda guiarse por km recorridos." }
+],
+        imagenesPorColor: {
+            '#b7e8ffff': 'imagenes/greenline-vmp-celeste.jpg',
+            '#ffffffff': 'imagenes/greenline-vmp-blanco.jpg',
+            '#aee9e2ff': 'imagenes/greenline-vmp-turquesa.jpg',
+            '#000000ff': 'imagenes/greenline-vmp-negro.jpg',
+        },
+        coloresDisponibles: ['#b7e8ffff', '#ffffffff', '#aee9e2ff', '#000000ff'],
+        precio: "2,299",
+    },
+    {
+        id: 7,
+        nombre: "GreenLine X3",
+        detallesTecnicos: [
+  { k: "Marca", v: "GREENLINE" },
+  { k: "Modelo", v: "X3" },
+  { k: "Motor", v: "Eléctrico" },
+  { k: "Potencia nominal", v: "1500 W" },
+  { k: "Potencia máxima", v: "2100 W" },
+  { k: "Torque máximo", v: "26.4 N.m" },
+  { k: "Batería", v: "72V/23AH Plomo ácido con grafeno" },
+  { k: "Batería extraíble", v: "No" },
+  { k: "Vida útil batería", v: "500 – 600 ciclos" },
+  { k: "Tipo de tomacorriente", v: "220 V /60Hz" },
+  { k: "Tiempo de carga", v: "6–8 h (50%) / 8–10 h (20%)" },
+  { k: "Velocidad máxima", v: "60 km/h" },
+  { k: "Autonomía", v: "55–65 km (media) / 55 km (modo #3, Lima)" },
+  { k: "Capacidad de escalada", v: "≤13°" },
+  { k: "Carga máxima", v: "120 kg" },
+  { k: "Altura del piso", v: "12.5 cm" },
+  { k: "Altura del asiento", v: "76.0 cm" },
+  { k: "Dimensiones LxAxH", v: "1780/920/1090 mm" },
+  { k: "Suspensión", v: "Delantera: Telescópica / Trasera: Doble amortiguador" },
+  { k: "Freno", v: "Delantero/Posterior: Disco/Disco" },
+  { k: "Llantas", v: "Delantera/Posterior: 3.0-10 / 3.0-10 sin cámara" },
+  { k: "Tablero de información", v: "Pantalla Digital, anti ondas de radio, pantalla negativa de baja reflexión" },
+  { k: "Adicionales", v: "Alarma, luz intermitente, faros con diseño, auto bloqueo, llave oculta dentro del control inalámbrico, parador central y lateral" },
+  { k: "Peso en seco", v: "101 kg" }
+],
+        imagenesPorColor: {
+            '#ffffffff': 'imagenes/greenline-x3-blanco.jpg',
+            '#f1f1f1ff': 'imagenes/greenline-x3-gris.jpg',
+            '#ff0202ff': 'imagenes/greenline-x3-rojo.jpg',
+            '#000000ff': 'imagenes/greenline-x3-negro.jpg',
+        },
+        coloresDisponibles: ['#ffffffff', '#f1f1f1ff', '#ff0202ff', '#000000ff'],
+        precio: "3,599",
+    },
+    {
+        id: 8,
+        nombre: "GreenLine TC2-160",
+        detallesTecnicos: [
+  { k: "Marca", v: "GREENLINE" },
+  { k: "Modelo", v: "TC2-160" },
+  { k: "Motor", v: "DC sin escobillas" },
+  { k: "Potencia nominal", v: "1200 W (con sistema de transmisión)" },
+  { k: "Potencia máxima", v: "1760 W" },
+  { k: "Torque máximo", v: "157 N.m" },
+  { k: "Batería", v: "60V/45Ah Plomo ácido" },
+  { k: "Batería extraíble", v: "No" },
+  { k: "Capacidad de la batería", v: "2.7 KWH" },
+  { k: "Vida útil batería", v: "400 – 500 ciclos" },
+  { k: "Tipo de tomacorriente", v: "220 V /60Hz" },
+  { k: "Tiempo de carga", v: "6–8 h (50%) / 8–10 h (20%)" },
+  { k: "Velocidad máxima", v: "22+3 km/h" },
+  { k: "Autonomía", v: "40–50 km (sin carga) / con carga 800 kg: variable" },
+  { k: "Capacidad de escalada", v: "≤11°" },
+  { k: "Carga máxima", v: "500–800 kg (incluye conductor)" },
+  { k: "Altura del piso", v: "20 cm" },
+  { k: "Altura del asiento", v: "65 cm" },
+  { k: "Tolva LxAxH", v: "1600/1110/1200 mm" },
+  { k: "Dimensiones LxAxH", v: "3000/1100/1800 mm" },
+  { k: "Suspensión", v: "Delantera: Telescópica / Trasera: Muelle" },
+  { k: "Freno", v: "Delantero/Posterior: Tambor/Tambor" },
+  { k: "Llantas", v: "Delantera/Posterior: 4.00-12 / 4.50-12, sin cámara" },
+  { k: "Tablero de información", v: "LCD" },
+  { k: "Adicionales", v: "Techo, cúpula metálica, alarma y radio" },
+  { k: "Peso en seco", v: "250 kg" }
+],
+        imagenesPorColor: {
+            '#ff0202ff': 'imagenes/greenline-TC2-rojo.jpg',
+        },
+        coloresDisponibles: ['#ff0202ff'],
+        precio: "6,950",
+    },
+    {
+        id: 9,
+        nombre: "GreenLine TC2-180",
+        detallesTecnicos: [
+  { k: "Marca", v: "GREENLINE" },
+  { k: "Modelo", v: "TC2-180" },
+  { k: "Motor", v: "DC sin escobillas" },
+  { k: "Potencia nominal", v: "1500 W (con sistema de transmisión)" },
+  { k: "Potencia máxima", v: "2040 W" },
+  { k: "Torque máximo", v: "2.93 N.m" },
+  { k: "Batería", v: "60V/45Ah Plomo ácido" },
+  { k: "Batería extraíble", v: "No" },
+  { k: "Capacidad de la batería", v: "2.7 KWH" },
+  { k: "Vida útil batería", v: "400 – 500 ciclos" },
+  { k: "Tipo de tomacorriente", v: "220 V /60Hz" },
+  { k: "Tiempo de carga", v: "6–8 h (50%) / 8–10 h (20%)" },
+  { k: "Velocidad máxima", v: "22+3 km/h" },
+  { k: "Autonomía", v: "40–50 km (sin carga) / 35 km (con carga 800 kg)" },
+  { k: "Capacidad de escalada", v: "≤11°" },
+  { k: "Carga máxima", v: "500–800 kg (incluye conductor)" },
+  { k: "Altura del piso", v: "20 cm" },
+  { k: "Altura del asiento", v: "65 cm" },
+  { k: "Tolva LxAxH", v: "1740/1230/470 mm" },
+  { k: "Dimensiones LxAxH", v: "3320/1300/1420 mm" },
+  { k: "Suspensión", v: "Delantera: Telescópica / Trasera: Doble muelle" },
+  { k: "Freno", v: "Delantero/Posterior: Tambor/Tambor" },
+  { k: "Llantas", v: "Delantera/Posterior: 4.50-12 / 4.50-12, sin cámara" },
+  { k: "Tablero de información", v: "LCD" },
+  { k: "Adicionales", v: "Tolva abierta, cúpula metálica, asiento posterior plegable, alarma, radio y USB" },
+  { k: "Peso en seco", v: "260 kg" }
+],
+         imagenesPorColor: {
+            '#ff0202ff': 'imagenes/greenline-tc28-rojo.jpg',
+            '#3895ffff': 'imagenes/greenline-tc28-azul.jpg',
+        },
+        coloresDisponibles: ['#ff0202ff','#3895ffff'],
+        precio: "7,599",
+    },
+                ]
+            },
+            HONDA: {
+                logo: 'imagenes/honda.svg',
+                productos: [
+                    {
+        id: 1,
+        //descuento: "20%", // Descuento agregado
+        nombre: "DIO",
+        detallesTecnicos: [
+  { k: "Marca", v: "HONDA" },
+  { k: "Modelo", v: "DIO" },
+  { k: "Motor", v: "Monocilíndrico / OHC / 4T" },
+  { k: "Sistema de combustible", v: "Carburado" },
+  { k: "Enfriamiento", v: "Aire" },
+  { k: "Cilindrada", v: "109.19 cc" },
+  { k: "Potencia", v: "7.9 HP a 7500 RPM" },
+  { k: "Torque", v: "8.91 NM a 5000 RPM" },
+  { k: "Frenos", v: "Tambor mecánico / Tambor mecánico" },
+  { k: "Arranque", v: "Eléctrico y patada" },
+  { k: "Transmisión", v: "Semiautomático 4 velocidades" },
+  { k: "Peso", v: "104 kg" },
+  { k: "Dimensiones LxAxH", v: "1780 / 710 / 1120 mm" },
+  { k: "Capacidad de combustible", v: "5.3 Litros" },
+  { k: "Suspensión", v: "Horquillas telescópicas / Amortiguador lateral" },
+  { k: "Llantas Delanteras/Posteriores", v: "90/100-10 / 90/100-10" }
+],
+        imagenesPorColor: {
+            '#f1f1f1ff': 'imagenes/DIO-gris.jpg',
+            '#ff0202ff': 'imagenes/DIO-rojo.jpg',
+        },
+        coloresDisponibles: ['#f1f1f1ff', '#ff0202ff'], 
+        precio: "6,899", 
+    },
+    {
+        id: 2,
+        //descuento: "15%",
+        nombre: "ELITE FI 2024",
+        detallesTecnicos: [
+  { k: "Marca", v: "HONDA" },
+  { k: "Modelo", v: "ELITE FI" },
+  { k: "Motor", v: "Monocilíndrico / SOHC / 4T" },
+  { k: "Sistema de combustible", v: "Inyección electrónica PGM-FI" },
+  { k: "Enfriamiento", v: "Aire" },
+  { k: "Cilindrada", v: "124 cc" },
+  { k: "Potencia", v: "8.17 HP a 6250 RPM" },
+  { k: "Torque", v: "10.04 NM a 6000 RPM" },
+  { k: "Frenos", v: "Disco 190 mm / Tambor mecánico" },
+  { k: "Arranque", v: "Eléctrico" },
+  { k: "Transmisión", v: "Automático 4 velocidades" },
+  { k: "Peso", v: "110 kg" },
+  { k: "Dimensiones LxAxH", v: "1772 / 692 / 1120 mm" },
+  { k: "Capacidad de combustible", v: "6.4 Litros" },
+  { k: "Suspensión", v: "Horquillas telescópicas / Amortiguador central" },
+  { k: "Llantas Delanteras/Posteriores", v: "90/90-12 / 100/90-10" },
+  { k: "Tablero", v: "Digital" }
+],
+        imagenesPorColor: {
+            '#f1f1f1ff': 'imagenes/EFI24-gris.jpg',
+            '#ff0202ff': 'imagenes/EFI24-rojo.jpg',
+            '#000000ff': 'imagenes/EFI24-negro.jpg',
+            '#3895ffff': 'imagenes/EFI24-azul.jpg',
+        },
+        coloresDisponibles: ['#f1f1f1ff', '#ff0202ff','#000000ff', '#3895ffff'],
+        precio: "9,099",
+    },
+    {
+        id: 3,
+        //descuento: "25%",
+        nombre: "XR150 L",
+        detallesTecnicos: [
+  { k: "Marca", v: "HONDA" },
+  { k: "Modelo", v: "XR150L 2025" },
+  { k: "Motor", v: "Monocilíndrico / OHC / 4T" },
+  { k: "Sistema de combustible", v: "Carburada" },
+  { k: "Enfriamiento", v: "Aire" },
+  { k: "Cilindrada", v: "149.2 cc" },
+  { k: "Potencia", v: "11.7 HP a 8000 RPM" },
+  { k: "Torque", v: "12.1 NM a 6000 RPM" },
+  { k: "Frenos", v: "Disco ventilado 240 mm / Tambor mecánico" },
+  { k: "Arranque", v: "Electrónico y patada" },
+  { k: "Transmisión", v: "5 velocidades" },
+  { k: "Peso", v: "130 kg" },
+  { k: "Dimensiones LxAxH", v: "2098 / 813 / 1129 mm" },
+  { k: "Capacidad de combustible", v: "12 Litros" },
+  { k: "Suspensión", v: "Horquillas telescópicas / Amortiguador central" },
+  { k: "Llantas Delanteras/Posteriores", v: "90/90-19 / 110/90-17" },
+  { k: "Tablero", v: "Digital" }
+],
+        imagenesPorColor: {
+            '#ff0202ff': 'imagenes/XR150L-rojo.jpg',
+            '#000000ff': 'imagenes/XR150L-negro.jpg',
+        },
+        coloresDisponibles: ['#ff0202ff','#000000ff'],
+        precio: "11,599",
+    },
+    {
+        id: 4,
+        //descuento: "25%",
+        nombre: "XR190 L",
+        detallesTecnicos: [
+  { k: "Marca", v: "HONDA" },
+  { k: "Modelo", v: "XR190L 2025" },
+  { k: "Motor", v: "Monocilíndrico / OHC / 4T" },
+  { k: "Sistema de combustible", v: "Inyección electrónica" },
+  { k: "Enfriamiento", v: "Aire" },
+  { k: "Cilindrada", v: "184.4 cc" },
+  { k: "Potencia", v: "15.6 HP a 8500 RPM" },
+  { k: "Torque", v: "15.7 NM a 6000 RPM" },
+  { k: "Frenos", v: "Disco ventilado 240 mm / Tambor mecánico" },
+  { k: "Arranque", v: "Electrónico y patada" },
+  { k: "Transmisión", v: "5 velocidades" },
+  { k: "Peso", v: "134 kg" },
+  { k: "Dimensiones LxAxH", v: "2082 / 812 / 1126 mm" },
+  { k: "Capacidad de combustible", v: "12 Litros" },
+  { k: "Suspensión", v: "Horquillas telescópicas / Amortiguador central" },
+  { k: "Llantas Delanteras/Posteriores", v: "90/90-19 / 110/90-17" },
+  { k: "Tablero", v: "Digital" }
+],
+        imagenesPorColor: {
+            '#ffffffff': 'imagenes/XR190L-blanco.jpg',
+            '#ff0202ff': 'imagenes/XR190L-rojo.jpg',
+        },
+        coloresDisponibles: ['#ffffffff', '#ff0202ff'],
+        precio: "14,099",
+    },
+    {
+        id: 5,
+        //descuento: "25%",
+        nombre: "CB190R",
+        detallesTecnicos: [
+  { k: "Marca", v: "HONDA" },
+  { k: "Modelo", v: "CB190R 2.0" },
+  { k: "Motor", v: "Monocilíndrico / SOHC / 4T" },
+  { k: "Sistema de combustible", v: "Inyección electrónica PGM-FI" },
+  { k: "Enfriamiento", v: "Aire" },
+  { k: "Cilindrada", v: "184.4 cc" },
+  { k: "Potencia", v: "16.4 HP a 8500 RPM" },
+  { k: "Torque", v: "15.5 NM a 6000 RPM" },
+  { k: "Frenos", v: "Delantero: Disco 276 mm ABS / Posterior: Disco 220 mm" },
+  { k: "Arranque", v: "Eléctrico" },
+  { k: "Transmisión", v: "5 velocidades" },
+  { k: "Peso", v: "196 kg" },
+  { k: "Dimensiones LxAxH", v: "1980 / 740 / 1040 mm" },
+  { k: "Distancia al suelo", v: "167 mm" },
+  { k: "Capacidad de combustible", v: "12 Litros" },
+  { k: "Suspensión delantera", v: "Horquilla invertida" },
+  { k: "Suspensión posterior", v: "Amortiguador central (Monoshock) con ajuste de precarga" },
+  { k: "Llantas Delanteras / Posteriores", v: "110/70-17 / 140/70-17" }
+],
+        imagenesPorColor: {
+            '#f1f1f1ff': 'imagenes/CB190R-gris.jpg',
+            '#ff0202ff': 'imagenes/CB190R-rojo.jpg',
+            '#000000ff': 'imagenes/CB190R-negro.jpg',
+            '#3895ffff': 'imagenes/CB190R-azul.jpg',
+        },
+        coloresDisponibles: ['#f1f1f1ff', '#ff0202ff','#000000ff', '#3895ffff'],
+        precio: "12,399",
+    },
+    {
+        id: 6,
+        //descuento: "25%",
+        nombre: "CB100",
+        detallesTecnicos: [
+  { k: "Marca", v: "HONDA" },
+  { k: "Modelo", v: "CB100" },
+  { k: "Motor", v: "Monocilíndrico / OHC / 4T" },
+  { k: "Sistema de combustible", v: "Inyección electrónica" },
+  { k: "Enfriamiento", v: "Aire" },
+  { k: "Cilindrada", v: "98.98 cc" },
+  { k: "Potencia", v: "6.91 HP a 7500 RPM" },
+  { k: "Torque", v: "7.5 NM a 4500 RPM" },
+  { k: "Frenos", v: "Delantero: Tambor / Posterior: Tambor" },
+  { k: "Arranque", v: "Eléctrico" },
+  { k: "Transmisión", v: "4 velocidades" },
+  { k: "Peso", v: "977 Kg" }, // Nota: Este peso parece muy alto para un CB100, podría ser 97 kg
+  { k: "Dimensiones LxAxH", v: "1955 / 754 / 1050 mm" },
+  { k: "Distancia entre ejes", v: "1245 mm" },
+  { k: "Capacidad de combustible", v: "9 Litros" },
+  { k: "Suspensión delantera", v: "Telescópicas" },
+  { k: "Suspensión posterior", v: "Basculante de doble amortiguador" },
+  { k: "Llantas Delanteras / Posteriores", v: "2.75-17 / 3.00-17" },
+  { k: "Iluminación", v: "Full LED" }
+],
+        imagenesPorColor: {
+            '#f1f1f1ff': 'imagenes/CB100-gris.jpg',
+            '#ff0202ff': 'imagenes/CB100-rojo.jpg',
+            '#3895ffff': 'imagenes/CB100-azul.jpg',
+        },
+        coloresDisponibles: ['#f1f1f1ff', '#ff0202ff', '#3895ffff'],
+        precio: "5,299",
+    },
+    {
+        id: 7,
+        //descuento: "25%",
+        nombre: "NX 190",
+        detallesTecnicos: [
+  { k: "Marca", v: "HONDA" },
+  { k: "Modelo", v: "NX190" },
+  { k: "Motor", v: "Monocilíndrico / DOHC / 4T / 8 válvulas" },
+  { k: "Sistema de combustible", v: "Inyección electrónica" },
+  { k: "Enfriamiento", v: "Aire" },
+  { k: "Cilindrada", v: "184.4 cc" },
+  { k: "Potencia", v: "16.4 HP a 8500 RPM" },
+  { k: "Torque", v: "15.5 NM a 6000 RPM" },
+  { k: "Frenos", v: "Delantero: Disco 276 mm con ABS / Posterior: Disco 220 mm" },
+  { k: "Arranque", v: "Eléctrico" },
+  { k: "Transmisión", v: "5 velocidades" },
+  { k: "Peso", v: "147 kg" },
+  { k: "Dimensiones LxAxH", v: "2035 / 843 / 1248 mm" },
+  { k: "Distancia entre ejes", v: "1355 mm" },
+  { k: "Capacidad de combustible", v: "17 Litros" },
+  { k: "Suspensión delantera", v: "Suspensión invertida" },
+  { k: "Suspensión posterior", v: "Monoshock" },
+  { k: "Llantas Delanteras / Posteriores", v: "110/70-17 / 140/70-17" },
+  { k: "Iluminación", v: "Full LED" }
+],
+        imagenesPorColor: {
+            '#f1f1f1ff': 'imagenes/NX 190-gris.jpg',
+            '#ff0202ff': 'imagenes/NX 190-rojo.jpg',
+            '#000000ff': 'imagenes/NX 190-negro.jpg',
+            '#3895ffff': 'imagenes/NX 190-azul.jpg',
+        },
+        coloresDisponibles: ['#f1f1f1ff', '#ff0202ff','#000000ff', '#3895ffff'],
+        precio: "14,999",
+    },
+    {
+        id: 8,
+        //descuento: "25%",
+        nombre: "CB350",
+        detallesTecnicos: [
+  { k: "Marca", v: "HONDA" },
+  { k: "Modelo", v: "CB350" },
+  { k: "Motor", v: "Monocilíndrico / SOHC / 4T / 8 válvulas" },
+  { k: "Sistema de combustible", v: "Inyección programada de gasolina (PGM-FI)" },
+  { k: "Enfriamiento", v: "Líquido" },
+  { k: "Cilindrada", v: "348.40 cc" },
+  { k: "Potencia", v: "20.8 HP a 5500 RPM" },
+  { k: "Torque", v: "30 NM a 3000 RPM" },
+  { k: "Frenos", v: "Delantero: Disco 310mm con ABS / Posterior: Disco 240mm con ABS" },
+  { k: "Arranque", v: "Eléctrico" },
+  { k: "Transmisión", v: "5 velocidades" },
+  { k: "Peso", v: "181 Kg" },
+  { k: "Dimensiones LxAxH", v: "2160 / 789 / 1107 mm" },
+  { k: "Altura del asiento", v: "800 mm" },
+  { k: "Capacidad de combustible", v: "15 Litros" },
+  { k: "Suspensión delantera", v: "Horquilla telescópica" },
+  { k: "Suspensión posterior", v: "Brazo basculante con doble amortiguador" },
+  { k: "Llantas Delanteras / Posteriores", v: "110/90-19 / 130/70-18" }
+],
+        imagenesPorColor: {
+            '#f1f1f1ff': 'imagenes/CB350-gris.jpg',
+            '#2f6d43ff': 'imagenes/CB350-verde.jpg',
+            '#ff0202ff': 'imagenes/CB350-rojo.jpg',
+            '#000000ff': 'imagenes/CB350-negro.jpg',
+        },
+        coloresDisponibles: ['#f1f1f1ff', '#2f6d43ff', '#ff0202ff','#000000ff'],
+        precio: "16,199",
+    },
+    {
+        id: 9,
+        //descuento: "25%",
+        nombre: "CB300 TWISTER",
+        detallesTecnicos: [
+  { k: "Marca", v: "HONDA" },
+  { k: "Modelo", v: "CB300 TWISTER" },
+  { k: "Motor", v: "Monocilíndrico / SOHC / 4T / 4 válvulas" },
+  { k: "Sistema de combustible", v: "Inyección electrónica PGM-FI" },
+  { k: "Enfriamiento", v: "Por aceite" },
+  { k: "Cilindrada", v: "293.5 cc" },
+  { k: "Potencia", v: "24.1 HP a 7500 RPM" },
+  { k: "Torque", v: "25.6 NM a 5500 RPM" },
+  { k: "Frenos", v: "Delantero: Disco 276 mm ABS / Posterior: Disco 220 mm ABS" },
+  { k: "Arranque", v: "Eléctrico" },
+  { k: "Transmisión", v: "5 velocidades" },
+  { k: "Peso", v: "151 Kg" },
+  { k: "Dimensiones LxAxH", v: "2084 / 765 / 1075 mm" },
+  { k: "Capacidad de combustible", v: "14.1 Litros" },
+  { k: "Suspensión delantera", v: "Telescópica invertida 41mm" },
+  { k: "Suspensión posterior", v: "Monoshock Pro-Link 230mm" },
+  { k: "Llantas Delanteras / Posteriores", v: "110/70-17 / 150/60-17" }
+],
+        imagenesPorColor: {
+            '#ff0202ff': 'imagenes/CB300-rojo.jpg',
+            '#000000ff': 'imagenes/CB300-negro.jpg',
+            '#3895ffff': 'imagenes/CB300-azul.jpg',
+        },
+        coloresDisponibles: ['#ff0202ff','#000000ff', '#3895ffff'],
+        precio: "17,599",
+    },
+    {
+        id: 10,
+        //descuento: "25%",
+        nombre: "PCX160",
+        detallesTecnicos: [
+  { k: "Marca", v: "HONDA" },
+  { k: "Modelo", v: "PCX160" },
+  { k: "Motor", v: "Monocilíndrico / OHC / 4T" },
+  { k: "Sistema de combustible", v: "Inyección electrónica PGM-FI" },
+  { k: "Enfriamiento", v: "Líquido" },
+  { k: "Cilindrada", v: "156.9 cc" },
+  { k: "Potencia", v: "15.8 HP a 8500 RPM" },
+  { k: "Torque", v: "14.5 NM a 6500 RPM" },
+  { k: "Frenos", v: "Delantero: Disco ABS 220 mm / Posterior: Disco 220 mm" },
+  { k: "Arranque", v: "Eléctrico" },
+  { k: "Transmisión", v: "Automático 4 velocidades" },
+  { k: "Peso", v: "126 Kg" },
+  { k: "Dimensiones LxAxH", v: "1935 / 742 / 1108 mm" },
+  { k: "Capacidad de combustible", v: "6.4 Litros" },
+  { k: "Suspensión delantera", v: "Horquillas telescópicas" },
+  { k: "Suspensión posterior", v: "Amortiguadores laterales" },
+  { k: "Llantas Delanteras / Posteriores", v: "110/70-14 / 130/70-13" }
+],
+        imagenesPorColor: {
+            '#000000ff': 'imagenes/PCX160-negro.jpg',
+            '#314152ff': 'imagenes/PCX160-azul.jpg',
+        },
+        coloresDisponibles: ['#000000ff', '#314152ff'],
+        precio: "16,499",
+    },
+]
+            },
+            KAMAX: {
+                logo: 'imagenes/kamax.svg',
+                productos: [
+                    {
+        id: 1,
+        //descuento: "20%", // Descuento agregado
+        nombre: "X6S 2025",
+        detallesTecnicos: [
+  { k: "Marca", v: "KAMAX" },
+  { k: "Modelo", v: "X6S" },
+  { k: "Motor", v: "Monocilíndro / OHV / 4T" },
+  { k: "Cilindrada", v: "300 CC" },
+  { k: "Potencia", v: "16.76 HP a 6500 RPM" },
+  { k: "Torque", v: "21 NM a 5500 RPM" },
+  { k: "Transmisión", v: "5 velocidades con rooster incorporado" },
+  { k: "Refrigeración", v: "Refrigerante y radiador, refrigeración por chasis" },
+  { k: "Capacidad de tanque", v: "12 Litros" },
+  { k: "Capacidad de carga", v: "1500 kg" },
+  { k: "Dimensiones de tolva", v: "2.40 m x 1.40 m x 0.72 m" },
+  { k: "Llantas Delanteras / Posteriores", v: "5.50-13 / 5.50-13" },
+  { k: "Filtro de aire", v: "Extendido" },
+  { k: "Extras", v: "Bluetooth (Radio)" }
+],
+        imagenesPorColor: {
+            '#ff0202ff': 'imagenes/X6S 2025-rojo.jpg',
+        },
+        coloresDisponibles: ['#ff0202ff'], 
+        precio: "15,899", 
+    },
+    {
+        id: 2,
+        //descuento: "15%",
+        nombre: "300K DOBLE LLANTA",
+        detallesTecnicos: [
+  { k: "Marca", v: "KAMAX" },
+  { k: "Modelo", v: "300K Doble Llanta" },
+  { k: "Motor", v: "Monocilíndro / OHV / 4T" },
+  { k: "Cilindrada", v: "300 CC" },
+  { k: "Potencia", v: "16.76 HP a 6500 RPM" },
+  { k: "Torque", v: "21 NM a 5500 RPM" },
+  { k: "Transmisión", v: "5 velocidades con rooster incorporado" },
+  { k: "Refrigeración", v: "Refrigerante y radiador" },
+  { k: "Capacidad de tanque", v: "12 Litros" },
+  { k: "Capacidad de carga", v: "1500 kg" },
+  { k: "Dimensiones de tolva", v: "2.60 m x 1.50 m" },
+  { k: "Llantas Delanteras / Posteriores", v: "5.00-12 / 5.00-12" }
+],
+        imagenesPorColor: {
+            '#3895ffff': 'imagenes/300K DOBLE LLANTA-azul.jpg',
+        },
+        coloresDisponibles: ['#3895ffff'],
+        precio: "14,900",
+    },
+    {
+        id: 3,
+        //descuento: "25%",
+        nombre: "300Z SEMIFULL",
+        detallesTecnicos: [
+  { k: "Marca", v: "KAMAX" },
+  { k: "Modelo", v: "300Z Semifull" },
+  { k: "Motor", v: "Monocilíndro / OHV / 4T" },
+  { k: "Cilindrada", v: "300 CC" },
+  { k: "Potencia", v: "16.76 HP a 6500 RPM" },
+  { k: "Torque", v: "21 NM a 5500 RPM" },
+  { k: "Transmisión", v: "5 velocidades con rooster incorporado" },
+  { k: "Refrigeración", v: "Refrigerante y radiador" },
+  { k: "Capacidad de tanque", v: "12 Litros" },
+  { k: "Dimensiones de tolva", v: "2.40 m x 1.50 m x 1.33 m" },
+  { k: "Llantas Delanteras / Posteriores", v: "5.50-13 / 25x10x12" }
+],
+        imagenesPorColor: {
+            '#000000ff': 'imagenes/300Z SEMIFULL-negro.jpg',
+        },
+        coloresDisponibles: ['#000000ff'],
+        precio: "16,499",
+    },
+    {
+        id: 4,
+        //descuento: "25%",
+        nombre: "X3 300",
+        detallesTecnicos: [
+  { k: "Marca", v: "KAMAX" },
+  { k: "Modelo", v: "X3 300" },
+  { k: "Motor", v: "Monocilíndro / OHV / 4T" },
+  { k: "Cilindrada", v: "300 CC" },
+  { k: "Potencia", v: "16.76 HP a 6500 RPM" },
+  { k: "Torque", v: "21 NM a 5500 RPM" },
+  { k: "Transmisión", v: "5 velocidades con rooster incorporado" },
+  { k: "Refrigeración", v: "Refrigerante y radiador" },
+  { k: "Capacidad de tanque", v: "12 Litros" },
+  { k: "Dimensiones de tolva", v: "2.40 m x 1.30 m" },
+  { k: "Llantas Delanteras / Posteriores", v: "5.00-12 / 5.00-12" }
+],
+        imagenesPorColor: {
+            '#3fd029ff': 'imagenes/X3 300-verde.jpg',
+            '#ff0202ff': 'imagenes/X3 300-rojo.jpg',
+            '#3895ffff': 'imagenes/X3 300-azul.jpg',
+        },
+        coloresDisponibles: ['#3fd029ff', '#ff0202ff', '#3895ffff'],
+        precio: "11,999",
+    },
+    {
+        id: 5,
+        //descuento: "25%",
+        nombre: "300F STOCK",
+        detallesTecnicos: [
+  { k: "Marca", v: "KAMAX" },
+  { k: "Modelo", v: "300F" },
+  { k: "Motor", v: "Monocilíndro / OHV / 4T" },
+  { k: "Cilindrada", v: "300 CC" },
+  { k: "Potencia", v: "16.76 HP a 6500 RPM" },
+  { k: "Torque", v: "21 NM a 5500 RPM" },
+  { k: "Transmisión", v: "5 velocidades con rooster incorporado" },
+  { k: "Refrigeración", v: "Refrigerante y radiador" },
+  { k: "Capacidad de tanque", v: "12 Litros" },
+  { k: "Dimensiones de tolva", v: "2.40 m x 1.40 m" },
+  { k: "Llantas Delanteras / Posteriores", v: "6.00-13 / 6.00-13" }
+],
+        imagenesPorColor: {
+            '#3895ffff': 'imagenes/300F STOCK-azul.jpg',
+            '#3fd029ff': 'imagenes/300F STOCK-verde.jpg',
+            '#ff0202ff': 'imagenes/300F STOCK-rojo.jpg',
+        },
+        coloresDisponibles: ['#3895ffff', '#3fd029ff', '#ff0202ff'],
+        precio: "14,999",
+    },
+]
+            },
+            NEXUS: {
+                logo: 'imagenes/nexus.svg',
+                productos: [
+                    {
+        id: 1,
+        //descuento: "20%", // Descuento agregado
+        nombre: "NEXUS 250TK",
+        detallesTecnicos: [
+  { k: "Marca", v: "NEXUS" },
+  { k: "Modelo", v: "250TK" },
+  { k: "Motor", v: "Monocilíndrico / OHC / 4T / Enfriado por aceite con balanceador" },
+  { k: "Cilindrada", v: "250 cc" },
+  { k: "Potencia", v: "18 HP a 7500 RPM (14 kW)" },
+  { k: "Frenos", v: "Disco / Disco" },
+  { k: "Arranque", v: "Eléctrico" },
+  { k: "Sistema eléctrico", v: "12V CDI" },
+  { k: "Transmisión", v: "6 velocidades" },
+  { k: "Peso neto / Carga útil / Peso bruto", v: "140 Kg / 150 Kg / 290 Kg" },
+  { k: "Dimensiones (Largo/Ancho/Alto)", v: "2171 mm / 838 mm / 1100 mm" },
+  { k: "Capacidad de combustible", v: "11 Litros" },
+  { k: "Suspensión", v: "Barras invertidas / Monoshock" },
+  { k: "Llantas Delanteras / Posteriores", v: "110/80-17 / 130/80-17" },
+  { k: "Tablero", v: "Digital" }
+],
+        imagenesPorColor: {
+            '#ff0202ff': 'imagenes/NEXUS 250TK-rojo.jpg',
+            '#3fd029ff': 'imagenes/NEXUS 250TK-verde.jpg',
+        },
+        coloresDisponibles: ['#ff0202ff', '#3fd029ff'], 
+        precio: "8,299", 
+    },
+    {
+        id: 2,
+        //descuento: "15%",
+        nombre: "NEXUS 200ZZ",
+        detallesTecnicos: [
+  { k: "Marca", v: "NEXUS" },
+  { k: "Modelo", v: "200ZZ" },
+  { k: "Motor", v: "Monocilíndrico / OHV / 4T / Enfriado por aire" },
+  { k: "Cilindrada", v: "200 cc" },
+  { k: "Potencia", v: "16 HP a 8000 RPM (12 kW)" },
+  { k: "Frenos", v: "Disco / Tambor" },
+  { k: "Arranque", v: "Electrónico / Mecánico" },
+  { k: "Sistema eléctrico", v: "12V CDI" },
+  { k: "Transmisión", v: "5 velocidades" },
+  { k: "Peso neto / Carga útil / Peso bruto", v: "135 Kg / 150 Kg / 285 Kg" },
+  { k: "Dimensiones (Largo/Ancho/Alto)", v: "2050 mm / 850 mm / 1170 mm" },
+  { k: "Capacidad de combustible", v: "12 Litros" },
+  { k: "Suspensión", v: "Telescópicas invertidas / Monoshock" },
+  { k: "Llantas Delanteras / Posteriores", v: "3.50-17 / 4.60-17" },
+  { k: "Homologación", v: "Sistema Ecológico Euro" },
+  { k: "Tablero", v: "Analógico" }
+],
+        imagenesPorColor: {
+            '#ff0202ff': 'imagenes/NEXUS 200ZZ-rojo.jpg',
+            '#000000ff': 'imagenes/NEXUS 200ZZ-negro.jpg',
+        },
+        coloresDisponibles: ['#ff0202ff','#000000ff'],
+        precio: "4,999",
+    },
+    {
+        id: 3,
+        //descuento: "25%",
+        nombre: "NEXUS 150TX",
+        detallesTecnicos: [
+  { k: "Marca", v: "NEXUS" },
+  { k: "Modelo", v: "150TK" },
+  { k: "Motor", v: "Monocilíndrico / OHC / 4T / Enfriado por aire" },
+  { k: "Cilindrada", v: "150 cc" },
+  { k: "Potencia", v: "8.3 HP a 7500 RPM" },
+  { k: "Frenos", v: "Disco / Tambor" },
+  { k: "Arranque", v: "Eléctrico y patada" },
+  { k: "Transmisión", v: "Automática" },
+  { k: "Peso", v: "90 Kg" },
+  { k: "Dimensiones (Largo/Ancho/Alto)", v: "2080 mm / 780 mm / 1150 mm" },
+  { k: "Capacidad de tanque", v: "6 Litros" },
+  { k: "Suspensión", v: "Horquillas telescópicas / Amortiguadores laterales" },
+  { k: "Llantas Delanteras / Posteriores", v: "3.5-10 / 3.5-10" },
+  { k: "Homologación", v: "Sistema Ecológico Euro" }
+],
+        imagenesPorColor: {
+            '#ffffffff': 'imagenes/NEXUS 150TX-blanco.jpg',
+            '#3fd029ff': 'imagenes/NEXUS 150TX-verde.jpg',
+        },
+        coloresDisponibles: ['#ffffffff','#3fd029ff'],
+        precio: "3,999",
+    },
+    {
+        id: 4,
+        //descuento: "25%",
+        nombre: "NEXUS 150 DELIVERY",
+        detallesTecnicos: [
+  { k: "Marca", v: "Nexus" },
+  { k: "Modelo", v: "150 DELIVERY" },
+  { k: "Motor", v: "Monocilíndrico / OHV / 4T / Enfriado por aire" },
+  { k: "Cilindrada", v: "150 cc" },
+  { k: "Potencia", v: "12.73 HP a 8500 RPM (9.5 kW)" },
+  { k: "Frenos (Delantero / Posterior)", v: "Tambor / Tambor" },
+  { k: "Arranque", v: "Eléctrico y pedal" },
+  { k: "Sistema eléctrico", v: "12V CDI" },
+  { k: "Transmisión", v: "5 velocidades" },
+  { k: "Peso neto / Carga útil / Peso bruto", v: "96 kg / 150 kg / 246 kg" },
+  { k: "Dimensiones (Largo / Ancho / Alto)", v: "2000 mm / 750 mm / 1070 mm" },
+  { k: "Capacidad de combustible", v: "12 litros" },
+  { k: "Suspensión (Del / Post)", v: "Telescópicas / Brazos oscilantes" },
+  { k: "Llantas (Del / Post)", v: "2.75-18 / 3.00-18" },
+  { k: "Homologación", v: "Sistema Ecológico Euro" },
+  { k: "Adicional", v: "Puerto USB" }
+],
+        imagenesPorColor: {
+            '#ff0202ff': 'imagenes/NEXUS 150 DELIVERY-rojo.jpg',
+            '#000000ff': 'imagenes/NEXUS 150 DELIVERY-negro.jpg',
+        },
+        coloresDisponibles: ['#ff0202ff','#000000ff'],
+        precio: "3,899",
+    },
+    {
+        id: 5,
+        //descuento: "25%",
+        nombre: "NEXUS 200RR 2025",
+        detallesTecnicos: [
+  { k: "Marca", v: "Nexus" },
+  { k: "Modelo", v: "200RR 2025" },
+  { k: "Motor", v: "Monocilíndrico / 4T / OHC con balanceador interno / Enfriado por aceite" },
+  { k: "Cilindrada", v: "200 cc" },
+  { k: "Potencia", v: "16 HP a 8000 RPM" },
+  { k: "Frenos (Del / Post)", v: "Doble disco / Disco" },
+  { k: "Arranque", v: "Eléctrico" },
+  { k: "Sistema eléctrico", v: "12V CDI" },
+  { k: "Transmisión", v: "Mecánica 5 velocidades" },
+  { k: "Peso neto / Carga útil", v: "136 kg / 150 kg" },
+  { k: "Dimensiones (L / A / H)", v: "2026 mm / 710 mm / 1140 mm" },
+  { k: "Capacidad de combustible", v: "14 litros" },
+  { k: "Suspensión (Del / Post)", v: "Telescópicas / Monoshock con Pro-Link" },
+  { k: "Llantas (Del / Post)", v: "110/70-17 / 140/70-17" },
+  { k: "Homologación", v: "Sistema Ecológico Euro" },
+  { k: "Adicionales", v: "Luz LED / Tablero digital" }
+],
+        imagenesPorColor: {
+            '#ff0202ff': 'imagenes/NEXUS 200RR 2025-rojo.jpg',
+            '#3fd029ff': 'imagenes/NEXUS 200RR 2025-verde.jpg',
+        },
+        coloresDisponibles: ['#ff0202ff', '#3fd029ff'],
+        precio: "7,099",
+    },
+]
+            },
+            RONCO: {
+                logo: 'imagenes/ronco.svg',
+                productos: [
+                    {
+        id: 1,
+        //descuento: "20%", // Descuento agregado
+        nombre: "DEMOLITION 200X1",
+        detallesTecnicos: [
+  { k: "Marca", v: "RONCO" },
+  { k: "Modelo", v: "DEMOLITION 200X1" },
+  { k: "Motor", v: "Monocilíndrico / OHC / 4T / enfriado por aire con balanceador" },
+  { k: "Cilindrada", v: "196 CC" },
+  { k: "Potencia", v: "18 HP a 7500 RPM" },
+  { k: "Frenos (Del / Post)", v: "Disco / Tambor" },
+  { k: "Arranque", v: "Eléctrico y pedal" },
+  { k: "Sistema eléctrico", v: "12V CDI" },
+  { k: "Transmisión", v: "5 velocidades" },
+  { k: "Peso neto / Carga útil / Peso bruto", v: "145 kg / 150 kg / 295 kg" },
+  { k: "Dimensiones (L / A / H)", v: "2120 mm / 840 mm / 1110 mm" },
+  { k: "Capacidad de tanque", v: "12 litros" },
+  { k: "Suspensión (Del / Post)", v: "Barras invertidas / Monoshock" },
+  { k: "Llantas (Del / Post)", v: "100/90-17 / 120/90-17" },
+  { k: "Homologación", v: "Sistema Ecológico Euro" },
+  { k: "Adicionales", v: "Luz LED" }
+],
+        imagenesPorColor: {
+            '#ff0202ff': 'imagenes/DEMOLITION 200X1-rojo.jpg',
+            '#ffa202ff': 'imagenes/DEMOLITION 200X1-naranja.jpg',
+        },
+        coloresDisponibles: ['#ff0202ff', '#ffa202ff'], 
+        precio: "6,499", 
+    },
+    {
+        id: 2,
+        //descuento: "15%",
+        nombre: "RC PASEO 125",
+        detallesTecnicos: [
+  { k: "Marca", v: "RONCO" },
+  { k: "Modelo", v: "RC PASEO 125" },
+  { k: "Motor", v: "Monocilíndro / OHC / 4T / enfriado por aire" },
+  { k: "Cilindrada", v: "125 CC" },
+  { k: "Potencia", v: "8.5 HP a 5000 RPM" },
+  { k: "Frenos (Del / Post)", v: "Disco / Tambor" },
+  { k: "Arranque", v: "Eléctrico y pedal" },
+  { k: "Sistema eléctrico", v: "12V CDI" },
+  { k: "Transmisión", v: "Semiautomática 4 velocidades" },
+  { k: "Sistema de combustible", v: "Carburada" },
+  { k: "Peso neto / Carga útil / Peso bruto", v: "92 Kg / 150 Kg / 242 Kg" },
+  { k: "Dimensiones (L / A / H)", v: "1900 mm / 700 mm / 1100 mm" },
+  { k: "Capacidad de tanque", v: "3.8 Litros" },
+  { k: "Suspensión (Del / Post)", v: "Barras telescópicas / Amortiguador doble" },
+  { k: "Llantas (Del / Post)", v: "2.50-17 / 2.75-17" },
+  { k: "Adicionales", v: "Puerto USB, conexión BLUETOOTH, MP3 y tacómetro digital" }
+],
+        imagenesPorColor: {
+            '#ffffffff': 'imagenes/RC PASEO 125-blanco.jpg',
+            '#000000ff': 'imagenes/RC PASEO 125-negro.jpg',
+        },
+        coloresDisponibles: ['#ffffffff','#000000ff'],
+        precio: "3,899",
+    },
+    {
+        id: 3,
+        //descuento: "25%",
+        nombre: "TR 150R9",
+        detallesTecnicos: [
+  { k: "Marca", v: "RONCO" },
+  { k: "Modelo", v: "TR 150R9" },
+  { k: "Motor", v: "Monocilíndro / OHC / 4T / enfriado por aire" },
+  { k: "Cilindrada", v: "150 CC" },
+  { k: "Potencia", v: "8.3 HP a 7500 RPM" },
+  { k: "Frenos (Del / Post)", v: "Disco / Tambor" },
+  { k: "Arranque", v: "Eléctrico y pedal" },
+  { k: "Sistema eléctrico", v: "12V CDI" },
+  { k: "Transmisión", v: "Automática" },
+  { k: "Sistema de combustible", v: "Carburada" },
+  { k: "Peso neto / Carga útil / Peso bruto", v: "112 Kg / 150 Kg / 262 Kg" },
+  { k: "Dimensiones (L / A / H)", v: "1810 mm / 740 mm / 1190 mm" },
+  { k: "Capacidad de tanque", v: "8.5 Litros" },
+  { k: "Suspensión (Del / Post)", v: "Barras telescópicas / Barra lateral" },
+  { k: "Llantas (Del / Post)", v: "120/70-12 / 120/70-12" },
+  { k: "Adicionales", v: "Tablero digital, puerto USB, Bluetooth, MP3 y cajuela" }
+],
+        imagenesPorColor: {
+            '#ffffffff': 'imagenes/TR 150R9-blanco.jpg',
+            '#000000ff': 'imagenes/TR 150R9-negro.jpg',
+        },
+        coloresDisponibles: ['#ffffffff','#000000ff'],
+        precio: "4,899",
+    },
+    {
+        id: 4,
+        //descuento: "25%",
+        nombre: "TR 150ATOM",
+        detallesTecnicos: [
+  { k: "Marca", v: "RONCO" },
+  { k: "Modelo", v: "TR 150ATOM" },
+  { k: "Motor", v: "Monocilíndro / OHC / 4T / enfriado por aire con balanceador" },
+  { k: "Cilindrada", v: "150 CC" },
+  { k: "Potencia", v: "8.3 HP a 7500 RPM" },
+  { k: "Frenos (Del / Post)", v: "Disco / Tambor" },
+  { k: "Arranque", v: "Eléctrico y pedal" },
+  { k: "Sistema eléctrico", v: "12V CDI" },
+  { k: "Transmisión", v: "Automática" },
+  { k: "Sistema de combustible", v: "Carburada" },
+  { k: "Peso neto / Carga útil / Peso bruto", v: "80 Kg / 150 Kg / 230 Kg" },
+  { k: "Dimensiones (L / A / H)", v: "1770 mm / 650 mm / 1060 mm" },
+  { k: "Capacidad de tanque", v: "4 Litros" },
+  { k: "Suspensión (Del / Post)", v: "Barras telescópicas / Barra lateral" },
+  { k: "Llantas (Del / Post)", v: "3.50-10 / 3.50-10" },
+  { k: "Adicionales", v: "Tablero digital, puerto USB, Bluetooth, MP3 y cajuela" }
+],
+        imagenesPorColor: {
+            '#ff0202ff': 'imagenes/TR 150ATOM-rojo.jpg',
+            '#3fd029ff': 'imagenes/TR 150ATOM-verde.jpg',
+        },
+        coloresDisponibles: ['#ff0202ff', '#3fd029ff'],
+        precio: "3,999",
+    },
+    {
+        id: 5,
+        //descuento: "25%",
+        nombre: "TR 150DS",
+        detallesTecnicos: [
+  { k: "Marca", v: "RONCO" },
+  { k: "Modelo", v: "TR 150DS" },
+  { k: "Motor", v: "Monocilíndro / OHC / 4T / enfriado por aire" },
+  { k: "Cilindrada", v: "150 CC" },
+  { k: "Potencia", v: "8.3 HP a 7500 RPM" },
+  { k: "Frenos (Del / Post)", v: "Disco / Tambor" },
+  { k: "Arranque", v: "Eléctrico" },
+  { k: "Sistema eléctrico", v: "12V CDI" },
+  { k: "Transmisión", v: "Automática" },
+  { k: "Peso neto / Carga útil / Peso bruto", v: "106 Kg / 150 Kg / 256 Kg" },
+  { k: "Dimensiones (L / A / H)", v: "1840 mm / 690 mm / 1100 mm" },
+  { k: "Capacidad de tanque", v: "6 Litros" },
+  { k: "Suspensión (Del / Post)", v: "Telescópicas / Amortiguadores laterales" },
+  { k: "Llantas (Del / Post)", v: "130/60-13 / 130/60-13" },
+  { k: "Homologación", v: "Sistema Ecológico Euro" },
+  { k: "Adicionales", v: "Parlantes" }
+],
+        imagenesPorColor: {
+            '#ff0202ff': 'imagenes/TR 150DS-rojo.jpg',
+            '#3fd029ff': 'imagenes/TR 150DS-verde.jpg',
+        },
+        coloresDisponibles: ['#ff0202ff', '#3fd029ff'],
+        precio: "4,999",
+    },
+]
+            },
+            SUZUKI: {
+                logo: 'imagenes/suzuki.svg',
+                productos: [
+                    {
+        id: 1,
+        //descuento: "20%", // Descuento agregado
+        nombre: "VSTROM 250 SX",
+        detallesTecnicos: [
+  { k: "Marca", v: "SUZUKI" },
+  { k: "Modelo", v: "VSTROM 250SX" },
+  { k: "Motor", v: "Monocilíndro / DOHC 4 válvulas / 4T / Refrigerado por líquido" },
+  { k: "Cilindrada", v: "249 CC" },
+  { k: "Diámetro x carrera", v: "76.0 mm x 54.9 mm" },
+  { k: "Potencia", v: "26.1 HP a 9000 RPM" },
+  { k: "Torque", v: "22.2 Nm a 7500 RPM" },
+  { k: "Arranque", v: "Eléctrico" },
+  { k: "Sistema de alimentación", v: "Inyección electrónica" },
+  { k: "Transmisión", v: "6 velocidades, multidisco con baño de aceite" },
+  { k: "Peso neto", v: "178 Kg" },
+  { k: "Dimensiones (L / A / H)", v: "2085 mm / 740 mm / 1110 mm" },
+  { k: "Capacidad de tanque", v: "12 Litros" },
+  { k: "Frenos (Del / Post)", v: "Disco 290 mm ABS / Disco 240 mm ABS" },
+  { k: "Suspensión delantera", v: "Telescópicas" },
+  { k: "Suspensión trasera", v: "Mono amortiguador" },
+  { k: "Llantas (Del / Post)", v: "100/80-17 / 140/60-17" }
+],
+        imagenesPorColor: {
+            '#000000ff': 'imagenes/VSTROM 250 SX-negro.jpg',
+            '#fff700ff': 'imagenes/VSTROM 250 SX-amarillo.jpg',
+            '#ffa202ff': 'imagenes/VSTROM 250 SX-naranja.jpg',
+        },
+        coloresDisponibles: ['#000000ff', '#fff700ff', '#ffa202ff'], 
+        precio: "23,499", 
+    },
+    {
+        id: 2,
+        //descuento: "15%",
+        nombre: "INTRUDER 150",
+        detallesTecnicos: [
+  { k: "Marca", v: "SUZUKI" },
+  { k: "Modelo", v: "INTRUDER 150" },
+  { k: "Motor", v: "Monocilíndro / SOHC / 4T / Refrigerado por aire" },
+  { k: "Cilindrada", v: "154.9 CC" },
+  { k: "Potencia", v: "13.4 HP a 8000 RPM" },
+  { k: "Torque", v: "13.8 Nm a 6000 RPM" },
+  { k: "Arranque", v: "Eléctrico" },
+  { k: "Sistema de alimentación", v: "Inyección electrónica" },
+  { k: "Transmisión", v: "5 velocidades" },
+  { k: "Peso neto", v: "152 Kg" },
+  { k: "Dimensiones (L / A / H)", v: "2130 mm / 805 mm / 1095 mm" },
+  { k: "Capacidad de tanque", v: "11 Litros" },
+  { k: "Frenos (Del / Post)", v: "Disco / Disco" },
+  { k: "Suspensión delantera", v: "Telescópicas hidráulico" },
+  { k: "Suspensión trasera", v: "Mono amortiguador" },
+  { k: "Llantas (Del / Post)", v: "100/80-17 / 140/60-17" }
+],
+        imagenesPorColor: {
+            '#f1f1f1ff': 'imagenes/INTRUDER 150-gris.jpg',
+            '#000000ff': 'imagenes/INTRUDER 150-negro.jpg',
+        },
+        coloresDisponibles: ['#f1f1f1ff','#000000ff'],
+        precio: "13,699",
+    },
+    {
+        id: 3,
+        //descuento: "25%",
+        nombre: "BURGMAN 125",
+        detallesTecnicos: [
+  { k: "Marca", v: "SUZUKI" },
+  { k: "Modelo", v: "BURGMAN 125" },
+  { k: "Motor", v: "Monocilíndro / SOHC / 4T / Refrigerado por aire" },
+  { k: "Cilindrada", v: "125 CC" },
+  { k: "Potencia", v: "10.5 HP a 9000 RPM" },
+  { k: "Torque", v: "9.7 Nm a 7000 RPM" },
+  { k: "Arranque", v: "Eléctrico y pedal" },
+  { k: "Sistema de alimentación", v: "Inyección electrónica" },
+  { k: "Transmisión", v: "CVT" },
+  { k: "Peso neto", v: "110 Kg" },
+  { k: "Dimensiones (L / A / H)", v: "1880 mm / 715 mm / 1140 mm" },
+  { k: "Capacidad de tanque", v: "5.5 Litros" },
+  { k: "Frenos (Del / Post)", v: "Disco lobulado / Tambor" },
+  { k: "Suspensión delantera", v: "Telescópicas resorte espiral" },
+  { k: "Suspensión trasera", v: "Mono amortiguador, resorte espiral" },
+  { k: "Llantas (Del / Post)", v: "90/90-12 / 90/100-10" }
+],
+        imagenesPorColor: {
+            '#ffffffff': 'imagenes/BURGMAN 125-blanco.jpg',
+            '#f1f1f1ff': 'imagenes/BURGMAN 125-gris.jpg',
+        },
+        coloresDisponibles: ['#ffffffff','#f1f1f1ff'],
+        precio: "10,399",
+    },
+    {
+        id: 4,
+        //descuento: "25%",
+        nombre: "GSX-R 150",
+        detallesTecnicos: [
+  { k: "Marca", v: "SUZUKI" },
+  { k: "Modelo", v: "GSX-R 150" },
+  { k: "Motor", v: "Monocilíndro / SOHC 4 válvulas / 4T / Refrigerado por líquido" },
+  { k: "Cilindrada", v: "150 CC" },
+  { k: "Potencia", v: "18.9 HP a 10,500 RPM" },
+  { k: "Torque", v: "14 Nm a 9000 RPM" },
+  { k: "Arranque", v: "Eléctrico" },
+  { k: "Sistema de alimentación", v: "Inyección electrónica" },
+  { k: "Transmisión", v: "6 velocidades" },
+  { k: "Peso neto", v: "131 Kg" },
+  { k: "Dimensiones (L / A / H)", v: "2020 mm / 700 mm / 1075 mm" },
+  { k: "Capacidad de tanque", v: "11 Litros" },
+  { k: "Frenos (Del / Post)", v: "Disco lobulado / Disco lobulado" },
+  { k: "Suspensión delantera", v: "Telescópicas, resorte espiral, aceite hidráulico" },
+  { k: "Suspensión trasera", v: "Mono amortiguador, resorte espiral, aceite hidráulico" },
+  { k: "Llantas (Del / Post)", v: "90/80–17 / 130/70–17" }
+],
+        imagenesPorColor: {
+            '#ff0202ff': 'imagenes/GSX-R 150-rojo.jpg',
+            '#000000ff': 'imagenes/GSX-R 150-negro.jpg',
+            '#3895ffff': 'imagenes/GSX-R 150-azul.jpg',
+        },
+        coloresDisponibles: ['#ff0202ff', '#000000ff', '#3895ffff'],
+        precio: "17,999",
+    },
+    {
+        id: 5,
+        //descuento: "25%",
+        nombre: "GSX 150 NAKED",
+        detallesTecnicos: [
+  { k: "Marca", v: "SUZUKI" },
+  { k: "Modelo", v: "GSX 150 NAKED" },
+  { k: "Motor", v: "Monocilíndro / SOHC / 4T / Enfriado por aire" },
+  { k: "Cilindrada", v: "154.9 CC" },
+  { k: "Potencia", v: "13.41 HP a 8000 RPM" },
+  { k: "Torque", v: "13.8 Nm a 6000 RPM" },
+  { k: "Arranque", v: "Eléctrico" },
+  { k: "Sistema de alimentación", v: "Inyección electrónica" },
+  { k: "Transmisión", v: "5 velocidades" },
+  { k: "Peso neto", v: "141 Kg" },
+  { k: "Dimensiones (L / A / H)", v: "2020 mm / 800 mm / 1035 mm" },
+  { k: "Capacidad de tanque", v: "12 Litros" },
+  { k: "Frenos (Del / Post)", v: "Disco / Disco" },
+  { k: "Suspensión delantera", v: "Telescópicas hidráulicas" },
+  { k: "Suspensión trasera", v: "Brazo oscilante con mono amortiguador" },
+  { k: "Llantas (Del / Post)", v: "100/80–17 / 140/60–17" }
+],
+        imagenesPorColor: {
+            '#ff0202ff': 'imagenes/GSX 150 NAKED-rojo.jpg',
+            '#000000ff': 'imagenes/GSX 150 NAKED-negro.jpg',
+            '#3895ffff': 'imagenes/GSX 150 NAKED-azul.jpg',
+        },
+        coloresDisponibles: ['#ff0202ff', '#000000ff', '#3895ffff'],
+        precio: "12,199",
+    },
+]
+            },
+            YAMAHA: {
+                logo: 'imagenes/yamaha.svg',
+                productos: [
+                    {
+        id: 1,
+        //descuento: "20%", // Descuento agregado
+        nombre: "YZF-R15 VER4.0",
+        detallesTecnicos: [
+  { k: "Marca", v: "YAMAHA" },
+  { k: "Modelo", v: "YZF-R15 VER 4.0 2023" },
+  { k: "Motor", v: "Monocilíndro / SOHC / 4T / Válvula VVA / Refrigerado por líquido" },
+  { k: "Cilindrada", v: "155 CC" },
+  { k: "Potencia", v: "19.3 HP a 10000 RPM" },
+  { k: "Torque", v: "14.7 Nm a 8500 RPM" },
+  { k: "Diámetro x carrera", v: "58 × 58.7 mm" },
+  { k: "Ratio de compresión", v: "11.6:1" },
+  { k: "Sistema de combustible", v: "Inyección electrónica" },
+  { k: "Frenos (Del / Post)", v: "Disco ventilado ABS 282mm / Disco ventilado ABS 220mm" },
+  { k: "Arranque", v: "Eléctrico" },
+  { k: "Sistema eléctrico", v: "12V CDI" },
+  { k: "Transmisión", v: "6 velocidades" },
+  { k: "Peso neto / Carga útil", v: "140 Kg / 150 Kg" },
+  { k: "Dimensiones (L / A / H)", v: "1999 mm / 725 mm / 1135 mm" },
+  { k: "Capacidad de tanque", v: "11 Litros" },
+  { k: "Suspensión delantera", v: "Telescópicas invertidas" },
+  { k: "Suspensión trasera", v: "Amortiguador central" },
+  { k: "Llantas (Del / Post)", v: "100/80–17 / 140/70–17" }
+],
+        imagenesPorColor: {
+            '#000000ff': 'imagenes/YZF-R15 VER4.0-negro.jpg',
+        },
+        coloresDisponibles: ['#000000ff'], 
+        precio: "19,499", 
+    },
+    {
+        id: 2,
+       //descuento: "15%",
+        nombre: "TRACER 9 GT",
+        detallesTecnicos: [
+  { k: "Marca", v: "YAMAHA" },
+  { k: "Modelo", v: "TRACER 9 GT" },
+  { k: "Motor", v: "3 cilindros / DOHC / 4T / Refrigerado por líquido / 4 válvulas" },
+  { k: "Cilindrada", v: "890 CC" },
+  { k: "Potencia", v: "87.5 HP a 10,000 RPM" },
+  { k: "Torque", v: "93 Nm a 7,000 RPM" },
+  { k: "Diámetro x carrera", v: "78 × 62.1 mm" },
+  { k: "Radio de compresión", v: "11.5:1" },
+  { k: "Sistema de combustible", v: "Inyección electrónica" },
+  { k: "Frenos (Del / Post)", v: "Doble disco 298mm / Disco 245mm" },
+  { k: "Arranque", v: "Eléctrico" },
+  { k: "Sistema eléctrico", v: "12V CDI" },
+  { k: "Transmisión", v: "6 velocidades" },
+  { k: "Peso neto / Carga útil", v: "213 Kg / 150 Kg" },
+  { k: "Dimensiones (L / A / H)", v: "2175 mm / 885 mm / 1430 mm" },
+  { k: "Capacidad de tanque", v: "19 Litros" },
+  { k: "Suspensión delantera", v: "Horquillas invertidas 41mm, recorrido 130mm, regulable rebote" },
+  { k: "Suspensión trasera", v: "Amortiguador central, regulable rebote y precarga, recorrido 122mm" },
+  { k: "Llantas (Del / Post)", v: "120/70–17 / 180/55–17" },
+  { k: "Adicionales", v: "Tablero digital, Luz LED, Bluetooth, Seguro de timón" }
+],
+        imagenesPorColor: {
+            '#ff0202ff': 'imagenes/TRACER 9 GT-rojo.jpg',
+            '#000000ff': 'imagenes/TRACER 9 GT-negro.jpg',
+        },
+        coloresDisponibles: ['#ff0202ff', '#000000ff'],
+        precio: "70,299",
+    },
+    {
+        id: 3,
+        //descuento: "25%",
+        nombre: "MT-07 ABS",
+        detallesTecnicos: [
+  { k: "Marca", v: "YAMAHA" },
+  { k: "Modelo", v: "MT-07 ABS" },
+  { k: "Motor", v: "Bicilíndrico / DOHC / 4T / Refrigerado por agua" },
+  { k: "Cilindrada", v: "689 CC" },
+  { k: "Potencia", v: "73.4 HP a 8750 RPM" },
+  { k: "Torque", v: "67 Nm a 6500 RPM" },
+  { k: "Diámetro x carrera", v: "80 × 68.6 mm" },
+  { k: "Radio de compresión", v: "11.5:1" },
+  { k: "Sistema de combustible", v: "Inyección electrónica" },
+  { k: "Frenos (Del / Post)", v: "Doble disco 298mm / Disco 245mm" },
+  { k: "Arranque", v: "Eléctrico" },
+  { k: "Sistema eléctrico", v: "12V CDI" },
+  { k: "Transmisión", v: "6 velocidades" },
+  { k: "Peso neto / Carga útil", v: "201 Kg / 150 Kg" },
+  { k: "Dimensiones (L / A / H)", v: "2085 mm / 780 mm / 1105 mm" },
+  { k: "Capacidad de tanque", v: "14 Litros" },
+  { k: "Suspensión delantera", v: "Horquillas telescópicas 130mm" },
+  { k: "Suspensión trasera", v: "Amortiguador central regulable" },
+  { k: "Llantas (Del / Post)", v: "120/70–17 / 180/55–17" },
+  { k: "Adicionales", v: "Tablero digital, Luz LED, Bluetooth, Seguro de timón" }
+],
+        imagenesPorColor: {
+            '#ff0202ff': 'imagenes/MT-07 ABS-rojo.jpg',
+            '#000000ff': 'imagenes/MT-07 ABS-negro.jpg',
+            '#3895ffff': 'imagenes/MT-07 ABS-azul.jpg',
+        },
+        coloresDisponibles: ['#ff0202ff', '#000000ff', '#3895ffff'],
+        precio: "50,799",
+    },
+    {
+        id: 4,
+        //descuento: "25%",
+        nombre: "TENERE 700",
+        detallesTecnicos: [
+  { k: "Marca", v: "YAMAHA" },
+  { k: "Modelo", v: "TENERE 700" },
+  { k: "Motor", v: "Dos cilindros / DOHC / 4T / Refrigerado por líquido" },
+  { k: "Cilindrada", v: "689 CC" },
+  { k: "Potencia", v: "72.4 HP a 9000 RPM" },
+  { k: "Torque", v: "68 Nm a 6500 RPM" },
+  { k: "Diámetro x carrera", v: "80 × 68.6 mm" },
+  { k: "Radio de compresión", v: "11.5:1" },
+  { k: "Sistema de combustible", v: "Inyección electrónica Bluecore Yamaha" },
+  { k: "Frenos (Del / Post)", v: "Disco 282mm ABS / Disco 245mm" },
+  { k: "Arranque", v: "Eléctrico" },
+  { k: "Sistema eléctrico", v: "12V CDI" },
+  { k: "Transmisión", v: "6 velocidades" },
+  { k: "Peso neto / Carga útil", v: "205 Kg / 150 Kg" },
+  { k: "Dimensiones (L / A / H)", v: "2370 mm / 905 mm / 1455 mm" },
+  { k: "Capacidad de tanque", v: "16 Litros" },
+  { k: "Suspensión delantera", v: "Telescópicas invertidas regulable de 43mm" },
+  { k: "Suspensión trasera", v: "Amortiguador regulable de forma remota" },
+  { k: "Llantas (Del / Post)", v: "90/90–21 / 150/70–18" },
+  { k: "Adicionales", v: "Tablero digital, Luz LED, Bluetooth, Seguro de timón" }
+],
+        imagenesPorColor: {
+            '#000000ff': 'imagenes/TENERE 700-negro.jpg',
+            '#3895ffff': 'imagenes/TENERE 700-azul.jpg',
+        },
+        coloresDisponibles: ['#000000ff', '#3895ffff'],
+        precio: "60,499",
+    },
+    {
+        id: 5,
+        //descuento: "25%",
+        nombre: "FZ25 ABS",
+        detallesTecnicos: [
+  { k: "Marca", v: "YAMAHA" },
+  { k: "Modelo", v: "FZ25" },
+  { k: "Motor", v: "Monocilíndro / SOHC / 4T / Enfriado por aire y aceite" },
+  { k: "Cilindrada", v: "249 CC" },
+  { k: "Potencia", v: "20.65 HP a 8000 RPM" },
+  { k: "Torque", v: "20 Nm a 6000 RPM" },
+  { k: "Sistema de combustible", v: "Inyección electrónica" },
+  { k: "Frenos (Del / Post)", v: "Disco ABS 282mm / Disco ABS 220mm" },
+  { k: "Arranque", v: "Eléctrico" },
+  { k: "Sistema eléctrico", v: "12V CDI" },
+  { k: "Transmisión", v: "5 velocidades" },
+  { k: "Peso neto / Carga útil", v: "146 Kg / 150 Kg" },
+  { k: "Dimensiones (L / A / H)", v: "2015 mm / 777 mm / 1075 mm" },
+  { k: "Capacidad de tanque", v: "14 Litros" },
+  { k: "Suspensión delantera", v: "Telescópicas con botellas de 41mm de diámetro" },
+  { k: "Suspensión trasera", v: "Amortiguador central" },
+  { k: "Llantas (Del / Post)", v: "100/80–17 / 140/70–17" }
+],
+        imagenesPorColor: {
+            '#000000ff': 'imagenes/FZ25 ABS-negro.jpg',
+            '#23446aff': 'imagenes/FZ25 ABS-azul.jpg',
+        },
+        coloresDisponibles: ['#000000ff', '#23446aff'],
+        precio: "16,399",
+    },
+]       
+            },
+            "YANG-ZU": {
+                logo: 'imagenes/yangzu.svg',
+                productos: [
+                   {
+        id: 1,
+        //descuento: "20%", // Descuento agregado
+        nombre: "YZ300 ZH-1",
+        detallesTecnicos: [
+  { k: "Marca", v: "YANG ZU" },
+  { k: "Modelo", v: "YZ300 ZH-1" },
+  { k: "Motor", v: "4T OHV" },
+  { k: "Cilindrada", v: "300 CC" },
+  { k: "Potencia", v: "16 HP a 7500 RPM" },
+  { k: "Transmisión", v: "5 velocidades con reversa" },
+  { k: "Refrigeración", v: "Líquido / Aire" },
+  { k: "Dimensiones de la tolva", v: "1.30 x 2.30 m" },
+  { k: "Llanta delantera", v: "5.50 x 13" },
+  { k: "Llanta posterior", v: "ATV 25 x 10-12" },
+  { k: "Suspensión delantera", v: "Barras telescópicas con 4 resortes externos" },
+  { k: "Suspensión posterior", v: "Muelle 9 hojas con amortiguador" },
+  { k: "Corona", v: "8:24 con ruster" },
+  { k: "Adicionales", v: "Incluye toldo" }
+],
+        imagenesPorColor: {
+            '#ff0202ff': 'imagenes/YZ300 ZH-1-rojo.jpg',
+            '#001dfcff': 'imagenes/YZ300 ZH-1-azul.jpg',
+            '#fff700ff': 'imagenes/YZ300 ZH-1-amarillo.jpg',
+            '#16c02aff': 'imagenes/YZ300 ZH-1-verde.jpg',
+        },
+        coloresDisponibles: ['#ff0202ff', '#001dfcff', '#fff700ff', '#16c02aff'], 
+        precio: "10,499", 
+    },
+    {
+        id: 2,
+        //descuento: "15%",
+        nombre: "YZ3 300",
+        detallesTecnicos: [
+  { k: "Marca", v: "YANG ZU" },
+  { k: "Modelo", v: "YZ300" },
+  { k: "Motor", v: "4T OHV" },
+  { k: "Cilindrada", v: "300 CC" },
+  { k: "Potencia", v: "16.76 HP a 6500 RPM" },
+  { k: "Transmisión", v: "5 velocidades con reversa" },
+  { k: "Refrigeración", v: "Líquido / Aire" },
+  { k: "Dimensiones de la tolva", v: "1.30 x 2.30 m" },
+  { k: "Llanta delantera", v: "5.50 x 13" },
+  { k: "Llanta posterior", v: "Doble llanta ATV 25 x 10-12" },
+  { k: "Suspensión delantera", v: "Barras telescópicas articuladas" },
+  { k: "Suspensión posterior", v: "Muelle 8 hojas con amortiguador" },
+  { k: "Corona", v: "10:30 con ruster" },
+  { k: "Adicionales", v: "Incluye toldo" }
+],
+        imagenesPorColor: {
+            '#ff0202ff': 'imagenes/YZ3 300-rojo.jpg',
+        },
+        coloresDisponibles: ['#ff0202ff'],
+        precio: "12,499",
+    },
+    {
+        id: 3,
+        //descuento: "25%",
+        nombre: "YZ2 300",
+        detallesTecnicos: [
+  { k: "Marca", v: "YANG ZU" },
+  { k: "Modelo", v: "YZ2" },
+  { k: "Motor", v: "4T OHV" },
+  { k: "Cilindrada", v: "300 CC" },
+  { k: "Potencia", v: "16.76 HP a 6500 RPM" },
+  { k: "Transmisión", v: "5 velocidades" },
+  { k: "Refrigeración", v: "Líquido / Aire" },
+  { k: "Dimensiones de la tolva", v: "1.40 x 2.50 m" },
+  { k: "Llanta delantera", v: "5.00 x 13 8PR" },
+  { k: "Llanta posterior", v: "AT25 x 10 x 12 10PR" },
+  { k: "Suspensión delantera", v: "Barras telescópicas articuladas reforzadas" },
+  { k: "Suspensión posterior", v: "Muelle 10 hojas con amortiguador" },
+  { k: "Faros delanteros", v: "Incluidos" },
+  { k: "Faros posteriores", v: "LED" },
+  { k: "Tablero", v: "Digital con pantalla" },
+  { k: "Llanta ATV posterior", v: "Incluida" }
+],
+        imagenesPorColor: {
+            '#ff0202ff': 'imagenes/YZ2 300-rojo.jpg',
+            '#000000ff': 'imagenes/YZ2 300-negro.jpg',
+            '#3895ffff': 'imagenes/YZ2 300-azul.jpg',
+        },
+        coloresDisponibles: ['#ff0202ff', '#000000ff', '#3895ffff'],
+        precio: "14,999",
+    },
+    {
+        id: 4,
+       //descuento: "25%",
+        nombre: "ZH3 300",
+        detallesTecnicos: [
+  { k: "Marca", v: "YANG ZU" },
+  { k: "Modelo", v: "ZH300" },
+  { k: "Motor", v: "4T OHV" },
+  { k: "Cilindrada", v: "300 CC" },
+  { k: "Potencia", v: "16 HP a 7500 RPM" },
+  { k: "Transmisión", v: "5 velocidades con reversa" },
+  { k: "Refrigeración", v: "Líquido / Aire" },
+  { k: "Dimensiones de la tolva", v: "1.40 x 2.50 m" },
+  { k: "Llanta delantera", v: "5.50 x 13 8PR" },
+  { k: "Llanta posterior", v: "Doble llanta ATV 5.00-12 8PR" },
+  { k: "Suspensión delantera", v: "Barras telescópicas articuladas" },
+  { k: "Suspensión posterior", v: "Muelle 8 hojas con amortiguador" },
+  { k: "Tablero", v: "Analógico" },
+  { k: "Pantalla de retro", v: "Con cámara" },
+  { k: "Ventilador", v: "Incluido" },
+  { k: "Freno posterior", v: "Hidráulico" }
+],
+        imagenesPorColor: {
+            '#3895ffff': 'imagenes/ZH3 300-azul.jpg',
+        },
+        coloresDisponibles: ['#3895ffff'],
+        precio: "14,999",
+    },
+    {
+        id: 5,
+        //descuento: "25%",
+        nombre: "CUATRIGARCA YANGZU",
+        detallesTecnicos: [
+  { k: "Marca", v: "YANG ZU" },
+  { k: "Modelo", v: "YZ300" },
+  { k: "Motor", v: "4T OHV" },
+  { k: "Cilindrada", v: "300 CC" },
+  { k: "Potencia", v: "16 HP a 7500 RPM" },
+  { k: "Transmisión", v: "5 velocidades + retroceso" },
+  { k: "Refrigeración", v: "Líquido / Aire con doble ventilador (mango delgado)" },
+  { k: "Tolva", v: "1.39 x 1.80 m" },
+  { k: "Llanta delantera", v: "AT25x8.00-12" },
+  { k: "Llanta posterior", v: "AT25x10.00-12" },
+  { k: "Suspensión delantera", v: "Monoshock independiente por lado" },
+  { k: "Suspensión posterior", v: "Muelle 7 hojas con barra estabilizadora" },
+  { k: "Faros delanteros", v: "Incluidos" },
+  { k: "Tablero", v: "Digital" },
+  { k: "Sistema de coche delantero", v: "Incluido" }
+],
+        imagenesPorColor: {
+            '#ff0202ff': 'imagenes/CUATRIGARCA YANGZU-rojo.jpg',
+            '#3895ffff': 'imagenes/CUATRIGARCA YANGZU-azul.jpg',
+        },
+        coloresDisponibles: ['#ff0202ff','#3895ffff'],
+        precio: "15,999",
+    },
+ ]       
+            },
+            ZONGSHEN: {
+                logo: 'imagenes/zongshen.svg',
+                productos: [
+                    {
+        id: 1,
+        //descuento: "20%", // Descuento agregado
+        nombre: "TRIAX 200 DELUXE",
+        detallesTecnicos: [
+  { k: "Marca", v: "ZONGSHEN" },
+  { k: "Modelo", v: "TRIAX 200 DELUXE" },
+  { k: "Motor", v: "Monocilíndrico, SOHC, 4T" },
+  { k: "Cilindrada", v: "216.5 cc" },
+  { k: "Potencia", v: "17.4 HP a 8500 RPM" },
+  { k: "Torque", v: "13 Nm a 5500 RPM" },
+  { k: "Refrigeración", v: "Aire" },
+  { k: "Frenos", v: "Disco lobulado delantero y trasero" },
+  { k: "Arranque", v: "Eléctrico y pedal" },
+  { k: "Embrague", v: "Multidisco húmedo" },
+  { k: "Transmisión", v: "Cadena, 6 velocidades" },
+  { k: "Peso neto / Carga útil / Peso bruto", v: "135kg / 150kg / 285kg" },
+  { k: "Dimensiones (L/A/H)", v: "2028mm / 805mm / 1075mm" },
+  { k: "Capacidad de combustible", v: "16 L" },
+  { k: "Suspensión", v: "Barras telescópicas / Monoshock" },
+  { k: "Llantas", v: "Delanteras 90/90-19 / Traseras 110/70-17" },
+  { k: "Luces", v: "LED" }
+],
+        imagenesPorColor: {
+            '#ff0202ff': 'imagenes/TRIAX 200 DELUXE-rojo.jpg',
+            '#001dfcff': 'imagenes/TRIAX 200 DELUXE-azul.jpg',
+        },
+        coloresDisponibles: ['#ff0202ff', '#001dfcff'], 
+        precio: "8,799", 
+    },
+    {
+        id: 2,
+       // descuento: "15%",
+        nombre: "CHAMBERA ZS150-A",
+        detallesTecnicos: [
+  { k: "Marca", v: "ZONGSHEN" },
+  { k: "Modelo", v: "CHAMBERA ZS150-A" },
+  { k: "Motor", v: "Monocilíndrico, OHV, 4T" },
+  { k: "Cilindrada", v: "149 cc" },
+  { k: "Potencia", v: "11.4 HP a 8500 RPM" },
+  { k: "Torque", v: "10 Nm a 7500 RPM" },
+  { k: "Refrigeración", v: "Aire" },
+  { k: "Embrague", v: "Multidisco húmedo" },
+  { k: "Frenos", v: "Delantero disco caliper de doble pistón / Trasero tambor de zapatas expandibles" },
+  { k: "Arranque", v: "Eléctrico y pedal" },
+  { k: "Encendido", v: "CDI" },
+  { k: "Transmisión", v: "Cadena, 5 velocidades" },
+  { k: "Carga útil", v: "150 kg" },
+  { k: "Dimensiones (L/A/H)", v: "1940mm / 735mm / 1025mm" },
+  { k: "Capacidad de combustible", v: "12 L" },
+  { k: "Suspensión", v: "Horquilla telescópica / Amortiguador de doble resorte" },
+  { k: "Llantas", v: "Delanteras 2.50-18 / Traseras 2.50-18" }
+],
+        imagenesPorColor: {
+            '#ffffffff': 'imagenes/CHAMBERA ZS150-A-blanco.jpg',
+            '#ff0202ff': 'imagenes/CHAMBERA ZS150-A-rojo.jpg',
+            '#000000ff': 'imagenes/CHAMBERA ZS150-A-negro.jpg',
+        },
+        coloresDisponibles: ['#ffffffff', '#ff0202ff', '#000000ff'],
+        precio: "4,499",
+    },
+    {
+        id: 3,
+        //descuento: "25%",
+        nombre: "STRATO 2025",
+        detallesTecnicos: [
+  { k: "Marca", v: "ZONGSHEN" },
+  { k: "Modelo", v: "STRATO" },
+  { k: "Motor", v: "Monocilíndrico, SOHC, 4T, enfriado por aire" },
+  { k: "Cilindrada", v: "125 cc" },
+  { k: "Potencia", v: "9.11 HP a 8000 RPM" },
+  { k: "Torque", v: "9 Nm a 6000 RPM" },
+  { k: "Frenos", v: "Delantero disco / Trasero tambor de zapatas expandibles" },
+  { k: "Arranque", v: "Electrónico y mecánico" },
+  { k: "Transmisión", v: "Automática" },
+  { k: "Batería", v: "12V 7Ah" },
+  { k: "Faro delantero", v: "Halógeno 12V 35W/35W" },
+  { k: "Faro posterior", v: "LED" },
+  { k: "Peso neto / Carga útil", v: "95 Kg / 140 Kg" },
+  { k: "Dimensiones (L/A/H)", v: "1830 mm / 710 mm / 1130 mm" },
+  { k: "Capacidad de combustible", v: "5.5 Lt" },
+  { k: "Suspensión", v: "Telescópicas / Doble amortiguador regulable" },
+  { k: "Llantas", v: "Delanteras 3.50-10 / Traseras 3.50-10" },
+  { k: "Velocidad máxima", v: "95 Km/h" }
+],
+        imagenesPorColor: {
+            '#ffffffff': 'imagenes/STRATO 2025-blanco.jpg',
+            '#000000ff': 'imagenes/STRATO 2025-negro.jpg',
+        },
+        coloresDisponibles: ['#ffffffff', '#000000ff'],
+        precio: "4,999",
+    },
+    {
+        id: 4,
+        //descuento: "25%",
+        nombre: "MILANO DELUXE 125",
+        detallesTecnicos: [
+  { k: "Marca", v: "ZONGSHEN" },
+  { k: "Modelo", v: "Milano" },
+  { k: "Motor", v: "Monocilíndrico, SOHC, 4T" },
+  { k: "Cilindrada", v: "125 cc" },
+  { k: "Potencia", v: "9.11 HP a 8000 RPM" },
+  { k: "Frenos", v: "Delantero disco / Trasero tambor de zapatas expandibles" },
+  { k: "Arranque", v: "Eléctrico / Pedal" },
+  { k: "Batería", v: "12V 7Ah" },
+  { k: "Embrague", v: "Automático centrífugo" },
+  { k: "Transmisión", v: "Automático" },
+  { k: "Peso neto / Carga útil / Peso bruto", v: "95 Kg / 140 Kg / 235 Kg" },
+  { k: "Dimensiones (L/A/H)", v: "1830 mm / 710 mm / 1130 mm" },
+  { k: "Capacidad de combustible", v: "5.5 L" },
+  { k: "Suspensión (Del/Post)", v: "Horquilla telescópica / Doble amortiguador regulable" },
+  { k: "Llantas (Del/Post)", v: "3.50-10 Tubeless / 3.50-10 Tubeless" },
+  { k: "Tablero", v: "Analógico" },
+  { k: "Cargador", v: "USB" }
+],
+        imagenesPorColor: {
+            '#488c8aff': 'imagenes/MILANO DELUXE 125.jpg',
+            '#000000ff': 'imagenes/MILANO DELUXE 125-negro.jpg',
+            '#001dfcff': 'imagenes/MILANO DELUXE 125-azul.jpg',
+        },
+        coloresDisponibles: ['#488c8aff', '#000000ff', '#001dfcff'],
+        precio: "5,599",
+    },
+    {
+        id: 5,
+        //descuento: "25%",
+        nombre: "ZS300-CM",
+        detallesTecnicos: [
+  { k: "Marca", v: "ZONGSHEN" },
+  { k: "Modelo", v: "ZS300-CM" },
+  { k: "Motor", v: "Monocilíndrico / 4T / OHV / Enfriado por aire / Refrigeración líquida" },
+  { k: "Cilindrada", v: "275 cc" },
+  { k: "Potencia", v: "16.1 HP a 6500 RPM" },
+  { k: "Frenos", v: "Delantero tambor / Trasero doble tambor" },
+  { k: "Arranque", v: "Eléctrico y pedal" },
+  { k: "Sistema eléctrico", v: "12V CDI" },
+  { k: "Transmisión / Velocidades", v: "5 velocidades / Diferencial / Ruster (L-H) / Reversa" },
+  { k: "Carga útil", v: "700 Kg" },
+  { k: "Dimensiones (L/A/H)", v: "4150 mm / 1670 mm / 1600 mm" },
+  { k: "Capacidad de combustible", v: "16 L" },
+  { k: "Suspensión", v: "4 amortiguadores con resorte externo / 22 hojas de muelles" },
+  { k: "Llantas (Del/Post)", v: "5.50-13 / 5.50-13" }
+],
+        imagenesPorColor: {
+            '#ff0202ff': 'imagenes/ZS300-CM-rojo.jpg',
+            '#001dfcff': 'imagenes/ZS300-CM-azul.jpg',
+        },
+        coloresDisponibles: ['#ff0202ff', '#001dfcff'], 
+        precio: "15,199",
+    },
+]       
+            },
+            ZONTES: {
+                logo: 'imagenes/zontes.svg',
+                productos: [    
+                    {
+        id: 1,
+        //descuento: "20%", // Descuento agregado
+        nombre: "X350",
+        detallesTecnicos: [
+  { k: "Marca", v: "Zontes" },
+  { k: "Modelo", v: "X350" },
+  { k: "Motor", v: "Monocilíndrico / 4 válvulas / DOHC" },
+  { k: "Cilindrada", v: "348 cc" },
+  { k: "Diámetro x carrera", v: "84.5 x 62 mm" },
+  { k: "Índice de compresión", v: "12.3:1" },
+  { k: "Potencia", v: "39 HP a 9500 RPM" },
+  { k: "Torque", v: "33 Nm a 7500 RPM" },
+  { k: "Sistema de combustible", v: "Inyección electrónica BOSCH" },
+  { k: "Homologación", v: "EURO 5" },
+  { k: "Caja de cambios", v: "Transmisión de 6 velocidades / Anti rebote" },
+  { k: "Chasis", v: "Estructura de tubo de acero" },
+  { k: "Transmisión", v: "Cadena" },
+  { k: "Dimensiones (L/A/H)", v: "2055 mm / 1330 mm / 795 mm" },
+  { k: "Distancia entre ejes", v: "1380 mm" },
+  { k: "Distancia mínima al suelo", v: "150 mm" },
+  { k: "Altura del asiento", v: "795 mm" },
+  { k: "Tipo de trapecio", v: "Aleación de aluminio" },
+  { k: "Freno delantero", v: "Disco 320 mm ABS BOSCH doble canal" },
+  { k: "Freno posterior", v: "Disco 265 mm ABS BOSCH doble canal" },
+  { k: "Suspensión delantera", v: "Barras invertidas 43 mm de diámetro" },
+  { k: "Suspensión posterior", v: "Monoshock con gas nitrox" },
+  { k: "Capacidad de combustible", v: "19 L" },
+  { k: "Peso neto", v: "169 Kg" },
+  { k: "Luces", v: "Full LED" },
+  { k: "Neumático delantero", v: "120/70 – R17, Aros de radios, Tubeless" },
+  { k: "Neumático posterior", v: "160/60 – R17, Aros de radios, Tubeless" },
+  { k: "Consumo promedio", v: "3.2 L/100 km" },
+  { k: "Extras", v: "Bluetooth, Puerto USB, Sensores de presión y temperatura de llantas, Parabrisas electrónico, APP Zontes Smart" }
+],
+        imagenesPorColor: {
+            '#ffa600ff': 'imagenes/X350-naranja.jpg',
+            '#16c02aff': 'imagenes/X350-verde.jpg',
+        },
+        coloresDisponibles: ['#ffa600ff', '#16c02aff'], 
+        precio: "17,600", 
+    },
+    {
+        id: 2,
+        //descuento: "15%",
+        nombre: "GK155",
+        detallesTecnicos: [
+  { k: "Marca", v: "Zontes" },
+  { k: "Modelo", v: "GK155" },
+  { k: "Motor", v: "Monocilíndrico / 4 válvulas / SOHC" },
+  { k: "Cilindrada", v: "155 cc" },
+  { k: "Diámetro x carrera", v: "58 x 56.7 mm" },
+  { k: "Índice de compresión", v: "12.5:1" },
+  { k: "Potencia", v: "17.4 HP a 8500 RPM" },
+  { k: "Torque", v: "16 Nm a 7000 RPM" },
+  { k: "Sistema de combustible", v: "Inyección electrónica BOSCH" },
+  { k: "Homologación", v: "EURO 5" },
+  { k: "Caja de cambios", v: "Transmisión de 6 velocidades / Anti rebote" },
+  { k: "Chasis", v: "Estructura de tubo de acero" },
+  { k: "Transmisión", v: "Cadena" },
+  { k: "Dimensiones (L/A/H)", v: "1975 mm / 1125 mm / 870 mm" },
+  { k: "Distancia entre ejes", v: "1365 mm" },
+  { k: "Distancia mínima al suelo", v: "204 mm" },
+  { k: "Altura del asiento", v: "790 mm" },
+  { k: "Tipo de trapecio", v: "Aleación de aluminio" },
+  { k: "Freno delantero", v: "Disco 300 mm ABS BOSCH doble canal" },
+  { k: "Freno posterior", v: "Disco 230 mm ABS BOSCH doble canal" },
+  { k: "Suspensión delantera", v: "Barras invertidas" },
+  { k: "Suspensión posterior", v: "Monoshock con gas nitrox" },
+  { k: "Capacidad de combustible", v: "17 L" },
+  { k: "Peso neto", v: "129 Kg" },
+  { k: "Luces", v: "Full LED" },
+  { k: "Neumático delantero", v: "110/70 – R17, Aros de radios, Tubeless" },
+  { k: "Neumático posterior", v: "130/70 – R17, Aros de radios, Tubeless" },
+  { k: "Consumo promedio", v: "2.8 L/100 km" },
+  { k: "Extras", v: "Bluetooth, Puerto USB, Sensores de presión y temperatura de llantas, Sliders, APP Zontes" }
+],
+        imagenesPorColor: {
+            '#f1f1f1ff': 'imagenes/GK155-gris.jpg',
+            '#000000ff': 'imagenes/GK155-negro.jpg',
+        },
+        coloresDisponibles: ['#f1f1f1ff','#000000ff'],
+        precio: "13,699",
+    },
+    {
+        id: 3,
+        //descuento: "25%",
+        nombre: "M310",
+        detallesTecnicos: [
+  { k: "Marca", v: "Zontes" },
+  { k: "Modelo", v: "M310" },
+  { k: "Motor", v: "Monocilíndrico / SOHC / 4T / Refrigeración líquida" },
+  { k: "Sistema de combustible", v: "Inyección electrónica BOSCH" },
+  { k: "Cilindrada", v: "309 cc" },
+  { k: "Potencia", v: "32.85 HP a 7500 RPM" },
+  { k: "Torque", v: "32 Nm a 5500 RPM" },
+  { k: "Frenos", v: "Disco ABS dual channel / Disco ABS dual channel" },
+  { k: "Arranque", v: "Electrónico" },
+  { k: "Transmisión", v: "Automático" },
+  { k: "Peso", v: "158 Kg" },
+  { k: "Dimensiones (L/A/H)", v: "2010 mm / 770 mm / 1350 mm" },
+  { k: "Capacidad de combustible", v: "12 L" },
+  { k: "Suspensión", v: "Telescópicas / Doble amortiguador" },
+  { k: "Llantas Delanteras / Posteriores", v: "110/80-14 // 140/70-14" }
+],
+        imagenesPorColor: {
+            '#000000ff': 'imagenes/M310-negro.jpg',
+            '#3895ffff': 'imagenes/M310-azul.jpg',
+        },
+        coloresDisponibles: ['#000000ff', '#3895ffff'],
+        precio: "18,350",
+    },
+    {
+        id: 4,
+        //descuento: "25%",
+        nombre: "G1-155",
+        detallesTecnicos: [
+  { k: "Marca", v: "Zontes" },
+  { k: "Modelo", v: "G1-155" },
+  { k: "Motor", v: "Monocilíndrico / SOHC / 4T / Refrigeración líquida" },
+  { k: "Sistema de combustible", v: "Inyección electrónica BOSCH" },
+  { k: "Cilindrada", v: "155 cc" },
+  { k: "Potencia", v: "17.4 HP a 8500 RPM" },
+  { k: "Torque", v: "16 Nm a 7000 RPM" },
+  { k: "Frenos", v: "ABS Disco / ABS Disco" },
+  { k: "Arranque", v: "Electrónico" },
+  { k: "Transmisión", v: "Mecánica 6 velocidades" },
+  { k: "Peso", v: "128 Kg" },
+  { k: "Dimensiones (L/A/H)", v: "1976 mm / 869 mm / 1112 mm" },
+  { k: "Capacidad de combustible", v: "20 L" },
+  { k: "Suspensión", v: "Telescópicas invertidas / Monoshock" },
+  { k: "Llantas Delanteras / Posteriores", v: "110/70-R17 // 130/70-R17" }
+],
+        imagenesPorColor: {
+            '#000000ff': 'imagenes/G1-155-negro.jpg',
+            '#fff700ff': 'imagenes/G1-155-amarillo.jpg',
+        },
+        coloresDisponibles: ['#000000ff', '#fff700ff'],
+        precio: "11,299",
+    },
+    {
+        id: 5,
+        //descuento: "25%",
+        nombre: "R-250",
+        detallesTecnicos: [
+  { k: "Marca", v: "Zontes" },
+  { k: "Modelo", v: "R250" },
+  { k: "Motor", v: "Monocilíndrico, 4 válvulas, Refrigeración por líquido y aceite" },
+  { k: "Cilindrada", v: "249 cc" },
+  { k: "Diámetro por carrera", v: "73 x 59.5 mm" },
+  { k: "Índice de compresión", v: "10.4:1" },
+  { k: "Potencia", v: "24.12 HP a 9500 RPM" },
+  { k: "Torque", v: "23 Nm a 7500 RPM" },
+  { k: "Sistema de combustible", v: "Carburador" },
+  { k: "Embrague", v: "Mojado, multiplato" },
+  { k: "Caja de cambios", v: "Transmisión de 6 velocidades" },
+  { k: "Transmisión", v: "Cadena / Patrón Internacional" },
+  { k: "Tipo de chasis", v: "Acero de alta resistencia" },
+  { k: "Dimensiones (L/A/H)", v: "1976 mm / 1052 mm / 773 mm" },
+  { k: "Distancia entre ejes", v: "1384 mm" },
+  { k: "Distancia mínima al suelo", v: "188 mm" },
+  { k: "Altura del asiento", v: "780 mm" },
+  { k: "Tipo de trapecio", v: "Aleación de aluminio" },
+  { k: "Freno delantero/posterior", v: "Disco 300mm ABS / Disco 230mm" },
+  { k: "Suspensión delantera/posterior", v: "Telescópica invertida / Monoshock con bolsa de aire" },
+  { k: "Capacidad de combustible", v: "13 L" },
+  { k: "Peso neto", v: "145 Kg" },
+  { k: "Homologación", v: "Euro 3" },
+  { k: "Luz", v: "Full LED" },
+  { k: "Neumáticos Delantero / Posterior", v: "110/70 – R17 / 150/55 – R17" }
+],
+        imagenesPorColor: {
+            '#16c02aff': 'imagenes/R-250-verde.jpg',
+            '#ff0202ff': 'imagenes/R-250-rojo.jpg',
+            '#000000ff': 'imagenes/R-250-negro.jpg',
+        },
+        coloresDisponibles: ['#16c02aff','#ff0202ff', '#000000ff'],
+        precio: "9,799",
+    },
+ ]       
+},
+}  
+
+    const data = marcasData[marca] || {logo:'', productos:[]};
+    document.getElementById('marca-logo').src = data.logo;
+
+// Obtener el botón de la lupa y el formulario de búsqueda
+const searchButton = document.querySelector('.searchbar button');
+const searchForm = document.querySelector('.searchbar');
+const searchInput = document.querySelector('#search-input');
+
+document.getElementById('menu-btn').addEventListener('click', function() {
+    this.classList.toggle('active'); 
+    const menu = document.getElementById('nav-menu');
+    if (menu.style.display === "block") {
+        menu.style.display = "none";
+    } else {
+        menu.style.display = "block";
+    }
+});
+
+// Función para mostrar el submenú de marcas
+document.querySelectorAll('.dropdown').forEach(dropdown => {
+    dropdown.addEventListener('click', function(event) {
+        event.stopPropagation();
+        const subMenu = dropdown.querySelector('.dropdown-content');
+        subMenu.style.display = subMenu.style.display === 'block' ? 'none' : 'block';
+    });
+});
+
+// Cerrar el submenú si se hace clic fuera
+document.addEventListener('click', function() {
+    document.querySelectorAll('.dropdown-content').forEach(content => {
+        content.style.display = 'none';
+    });
+});
+
+
+// Agregar el evento de clic para alternar la visibilidad del campo de búsqueda
+searchButton.addEventListener('click', function() {
+    // Alterna la clase 'show' para mostrar/ocultar el formulario
+    searchForm.classList.toggle('show');
+    
+    // Si el formulario está visible, enfocar el input para que el usuario pueda escribir
+    if (searchForm.classList.contains('show')) {
+        const inputField = searchForm.querySelector('input');
+        inputField.focus();
+    }
+});
+
+// Función para realizar la búsqueda de productos
+searchInput.addEventListener('input', function() {
+    const query = searchInput.value.toLowerCase(); // Tomamos el valor de la búsqueda y lo convertimos a minúsculas
+
+    // Filtramos los productos en función del término de búsqueda
+    const filteredProducts = data.productos.filter(producto => {
+        return producto.nombre.toLowerCase().includes(query); // Si el nombre del producto incluye el término de búsqueda
+    });
+
+    // Renderizamos los productos filtrados y actualizamos el contador
+    renderProductos(filteredProducts);
+    actualizarContador(filteredProducts);
+});
+
+
+// Función para renderizar los productos
+function renderProductos(lista) {
+    const cont = document.getElementById('productos-container');
+    cont.innerHTML = ''; // Limpiar el contenedor
+
+    if (lista.length === 0) {
+        cont.innerHTML = '<p>No se encontraron productos de esa categoría.</p>';
+        return;
+    }
+
+    lista.forEach((producto, index) => {
+        const primeraImagen = producto.imagenesPorColor ? producto.imagenesPorColor[producto.coloresDisponibles[0]] : producto.imagen;
+        const card = document.createElement('div');
+        card.className = 'producto';
+        card.innerHTML = `
+            <div class="producto-imagen">
+                <img src="${primeraImagen}" alt="${producto.nombre}" class="imagen-principal" id="imagen-producto-${index}">
+                ${producto.descuento ? `<span class="descuento">${producto.descuento}</span>` : ''}
+            </div>
+            <h4>${producto.nombre}</h4>
+            <p class="precio">S/ ${obtenerPrecio(producto).toLocaleString('es-PE')}</p>
+        `;
+
+        // Aquí se asigna el evento de clic
+        card.addEventListener('click', () => openProductModal(producto));
+
+        cont.appendChild(card);
+    });
+}
+
+
+
+// Función para actualizar el contador de productos
+function actualizarContador(lista) {
+    const contador = document.getElementById('contador-productos');
+    contador.textContent = `Mostrando ${lista.length} de ${productosBase.length} productos`;
+}
+
+function seleccionarCategoria(categoria) {
+  estado.categoria = categoria;
+  render(); // 👈 vuelve a renderizar
+}
+
+function obtenerCategoria(producto) {
+  // Busca en detallesTecnicos si el motor o modelo contiene la palabra "Eléctrico"
+  const motor = producto.detallesTecnicos.find(d => d.k === "Motor");
+  const modelo = producto.detallesTecnicos.find(d => d.k === "Modelo");
+
+  if (motor && motor.v.toLowerCase().includes("eléctrico")) return "Eléctricas";
+  if (modelo && modelo.v.toLowerCase().includes("eléctrico")) return "Eléctrica";
+
+  return "Otras";
+}
+
+
+// Asegúrate de llamar a actualizarContador también en la función `render()`
+function render() {
+
+    const lista = aplicarFiltros(productosBase);
+    renderProductos(lista);
+    renderListas();
+
+    // Actualizar el contador de productos
+  const contador = document.getElementById('contador-productos');
+  contador.textContent = `Mostrando ${lista.length} de ${productosBase.length} productos`;
+
+}  
+
+
+function obtenerPrecio(producto) {
+    // Limpiar el precio y convertirlo a número
+    const precio = producto.precio.replace(/[^\d.-]/g, ''); // Eliminar cualquier carácter no numérico
+
+    // Convertir el precio a número
+    const precioNum = parseFloat(precio); 
+
+    // Verificar si el número es válido (no NaN)
+    if (isNaN(precioNum)) {
+        console.warn(`Precio no válido: ${producto.precio}`);
+        return 0;  // Retorna 0 si el precio no es válido
+    }
+
+    return precioNum;  // Si es un número válido, lo retornamos
+}
+
+
+const productosBase = data.productos.map(p => ({
+    ...p,
+    // Limpiar el precio y convertirlo a un número válido
+    _precioNum: parseFloat(p.precio.replace(/[^\d.-]/g, '').replace(',', '.')) || 0,
+}))
+
+
+    document.addEventListener('DOMContentLoaded', () => {
+    // Mostrar el asistente al cargar la página
+    const asistente = document.getElementById('asistente-virtual');
+    setTimeout(() => {
+        asistente.classList.add('mostrar'); // Añade la clase "mostrar" para que el asistente se desplace
+    }, 100);
+
+    
+     // Función para cerrar el asistente
+    document.getElementById('cerrar-asistente').addEventListener('click', () => {
+        // Agregar la clase para mover el asistente a la derecha
+        asistente.classList.remove('mostrar');
+        
+        // Después de la animación, ocultar el asistente completamente
+        setTimeout(() => {
+            asistente.style.display = 'none';
+        }, 500); // El tiempo debe coincidir con la duración de la transición
+    });
+
+    // Función para redirigir al usuario a WhatsApp
+    window.redirigirWhatsapp = function() {
+        const mensaje = document.getElementById('mensaje').value;
+        if (mensaje) {
+            const url = `https://wa.me/51900805307?text=${encodeURIComponent(mensaje)}`;
+            window.open(url, '_blank');
+        } else {
+            alert('Por favor, escribe un mensaje antes de enviar.');
+        }
+    };
+});
+
+    // === ESTADO DE FILTRO ===
+    const estado = {
+  minPrecio: productosBase.length ? Math.min(...productosBase.map(p => p._precioNum)) : 0,
+  maxPrecio: productosBase.length ? Math.max(...productosBase.map(p => p._precioNum)) : 0,
+  precioSeleccionado: 0,
+  color:   'Todos',
+  categoria: 'Todas'
+};
+
+    // === ELEMENTOS UI ===
+    const lblMin = document.getElementById('precio-min-label');
+    const lblMax = document.getElementById('precio-max-label');
+    const rangeMax = document.getElementById('precio-max-range');
+    const btnAplicarPrecio = document.getElementById('btn-aplicar-precio');
+    const ulBaterias = document.getElementById('lista-baterias');
+    const ulModelos  = document.getElementById('lista-modelos');
+    const divColores = document.getElementById('filtro-colores');
+    const contenedor = document.getElementById('productos-container');
+
+  function initPrecio(){
+  estado.precioSeleccionado = estado.maxPrecio;
+  rangeMax.min = estado.minPrecio;
+  rangeMax.max = estado.maxPrecio;
+  rangeMax.value = estado.maxPrecio;
+  lblMin.textContent = formatoPrecio(estado.minPrecio);
+  lblMax.textContent = formatoPrecio(estado.precioSeleccionado);
+  
+  // Establecer el valor de rango y aplicar el filtro
+  rangeMax.addEventListener('input', () => {
+    estado.precioSeleccionado = Number(rangeMax.value);
+    lblMax.textContent = formatoPrecio(estado.precioSeleccionado);
+    render();  // Asegúrate de que se actualice la renderización
+  });
+
+  btnAplicarPrecio.addEventListener('click', render);  // Actualizar la vista después de aplicar el filtro
+}
+
+    function formatoPrecio(n){ return Number(n||0).toLocaleString('es-PE'); }
+
+    // === FILTROS ===
+    function aplicarFiltros(lista) {
+   return lista.filter(p => {
+    const okPrecio = p._precioNum >= estado.minPrecio && p._precioNum <= estado.precioSeleccionado;
+    const okBateria = (estado.bateria === 'Todos') || (p.bateria === estado.bateria);
+    const okModelo = (estado.modelo === 'Todos') || (p.modelo === estado.modelo);
+    const okColor = (estado.color === 'Todos') || ((p.coloresDisponibles || []).includes(estado.color));
+    const okCat     = (estado.categoria === 'Todas') || (obtenerCategoria(p) === estado.categoria);
+    return okPrecio && okBateria && okModelo && okColor && okCat;
+  });
+}
+
+    function aplicarFiltrosOmitiendo(prop){
+      const bak = {...estado};
+      if (prop==='bateria') bak.bateria='Todos';
+      if (prop==='modelo')  bak.modelo='Todos';
+      if (prop==='color')   bak.color='Todos';
+      return productosBase.filter(p=>{
+        const okPrecio = p._precioNum >= estado.minPrecio && p._precioNum <= estado.precioSeleccionado;
+        const okBateria = (bak.bateria==='Todos') || (p.bateria===bak.bateria);
+        const okModelo  = (bak.modelo ==='Todos') || (p.modelo ===bak.modelo);
+        const okColor   = (bak.color  ==='Todos') || ((p.coloresDisponibles||[]).includes(bak.color));
+        return okPrecio && okBateria && okModelo && okColor;
+      });
+    }
+
+    // === RENDERS ===
+    function contarPor(prop, lista){
+      const m = new Map();
+      lista.forEach(p=>m.set(p[prop], (m.get(p[prop])||0)+1));
+      return Array.from(m.entries()).sort((a,b)=>String(a[0]).localeCompare(String(b[0])));
+    }
+
+    function coloresEn(lista){
+      const s = new Set();
+      lista.forEach(p => (p.coloresDisponibles||[]).forEach(c=>s.add(c)));
+      return Array.from(s);
+    }
+
+    function renderListas(){
+
+      // === CATEGORÍAS (Eléctrica / Otras) ===
+  ulModelos.innerHTML = '';  // usamos el mismo UL pero para categorías
+
+  const categorias = ['Todas', 'Eléctricas', 'Otras'];
+  categorias.forEach(nombre => {
+    const cant = aplicarFiltrosOmitiendo('categoria')
+                  .filter(p => nombre === 'Todas' || obtenerCategoria(p) === nombre)
+                  .length;
+
+    const li = document.createElement('li');
+    li.className = 'item-filtro' + (estado.categoria === nombre ? ' activo' : '');
+    li.innerHTML = `<span>${nombre}</span>`;
+    li.onclick = () => { 
+      estado.categoria = nombre; 
+      render(); 
+    };
+    ulModelos.appendChild(li);
+  });
+
+      // Colores
+      divColores.innerHTML = '';
+      const baseCol = aplicarFiltrosOmitiendo('color');
+      const colores = coloresEn(baseCol);
+
+      const todos = document.createElement('div');
+      todos.className = 'bolita' + (estado.color==='Todos' ? ' activo':'');
+      todos.style.background = 'linear-gradient(45deg,#bbb,#fff)';
+      todos.title = 'Todos';
+      todos.onclick = ()=>{ estado.color='Todos'; render(); };
+      divColores.appendChild(todos);
+
+      colores.forEach(c=>{
+        const b = document.createElement('div');
+        b.className = 'bolita' + (estado.color===c ? ' activo':'');
+        b.style.backgroundColor = c;
+        b.title = c;
+        b.onclick = ()=>{ estado.color=c; render(); };
+        divColores.appendChild(b);
+      });
+
+    }
+
+    function renderProductos(lista) {
+    const cont = document.getElementById('productos-container');
+    cont.innerHTML = ''; // Limpiar el contenedor
+
+    if (lista.length === 0) {
+        cont.innerHTML = '<p>No se encontraron productos de esa categoría.</p>';
+        return;
+    }
+
+    lista.forEach((p, i) => {
+        // Verificamos si _precioNum es un número válido
+        const precioMostrar = obtenerPrecio(p);  
+
+        const primera = p.imagenesPorColor ? p.imagenesPorColor[p.coloresDisponibles[0]] : p.imagen;
+        const card = document.createElement('div');
+        card.className = 'producto';
+        card.innerHTML = `
+            <div class="producto-imagen">
+                <img src="${primera}" alt="${p.nombre}" class="imagen-principal" id="imagen-producto-${i}">
+                ${p.descuento ? `<span class="descuento">${p.descuento}</span>` : ''}
+            </div>
+            <h4>${p.nombre}</h4>
+            <p class="precio">S/ ${precioMostrar.toLocaleString('es-PE')}</p>
+            <div class="modal-colores">
+   ${
+      p.imagenesPorColor
+      ? p.coloresDisponibles.map(color =>
+          `<span 
+             class="color-bola" 
+             style="background-color:${color}" 
+             data-color="${color}" 
+             onclick="seleccionarColor(this)">
+          </span>`
+        ).join('')
+      : ''
+   }
+</div>
+        `;
+        card.addEventListener("click", () => abrirModal(p));
+
+        cont.appendChild(card);
+    });
+}
+
+   window.cambiarColor = function(src, idx, event){
+  if (event) event.stopPropagation(); // evita abrir el modal
+  const img = document.getElementById(`imagen-producto-${idx}`);
+  if (img) img.src = src;
+};
+
+    // === INIT ===
+    initPrecio();
+    render();    
+
+    
+
+    // Recorrer los productos de la marca y agregarlos al HTML
+data.productos.forEach((producto, index) => {
+    const productoElement = document.createElement('div');
+    productoElement.classList.add('producto');
+
+    // Determinar la primera imagen del producto
+    const primeraImagen = producto.imagenesPorColor ? producto.imagenesPorColor[producto.coloresDisponibles[0]] : producto.imagen;
+
+    productoElement.innerHTML = `
+        <div class="producto-imagen">
+            <img src="${primeraImagen}" alt="${producto.nombre}" class="imagen-principal" id="imagen-producto-${index}">
+            ${producto.descuento ? `<span class="descuento">${producto.descuento}</span>` : ''}
+        </div>
+        <h4>${producto.nombre}</h4>
+        <p class="precio">S/ ${producto.precio}</p>
+        <div class="colores">
+            ${producto.imagenesPorColor ? 
+              Object.keys(producto.imagenesPorColor).map(color => 
+                `<span class="color-bola" style="background-color: ${color};" 
+                       onclick="cambiarColor('${producto.imagenesPorColor[color]}', ${index})"></span>`
+              ).join('') : ''
+            }
+        </div>
+    `;
+     // 👉 Hacer clic en la imagen principal abre el modal
+    productoElement.querySelector(".imagen-principal").onclick = () => abrirModal(producto);
+
+    productosContainer.appendChild(productoElement);
+});
+
+
+function cambiarColor(imagen, productoIndex) {
+    // Cambiar la imagen del producto correspondiente según el color seleccionado
+    const imagenProducto = document.getElementById(`imagen-producto-${productoIndex}`);
+    imagenProducto.src = imagen;
+}
+// Función para abrir el modal con los detalles del producto
+function abrirModal(producto) {
+
+  // Actualizar modal con la información del producto
+  document.getElementById("modal-nombre").textContent = producto.nombre;
+  document.getElementById("modal-precio").textContent = "S/ " + producto.precio;
+
+  // Imagen principal
+  const primeraImagen = producto.imagenesPorColor 
+    ? producto.imagenesPorColor[producto.coloresDisponibles[0]] 
+    : producto.imagen;
+  document.getElementById("modal-img-principal").src = primeraImagen;
+
+  // Miniaturas (columna izquierda)
+  const extraContainer = document.getElementById("modal-img-extra");
+  extraContainer.innerHTML = "";
+  if (producto.imagenesExtra) {
+    producto.imagenesExtra.forEach(img => {
+      let mini = document.createElement("img");
+      mini.src = img;
+      mini.onclick = () => document.getElementById("modal-img-principal").src = img;
+      extraContainer.appendChild(mini);
+    });
+  }
+
+  // Bolitas de colores
+  const coloresContainer = document.getElementById("modal-colores");
+  coloresContainer.innerHTML = "";
+  if (producto.imagenesPorColor) {
+    producto.coloresDisponibles.forEach((color, idx) => {
+      let bola = document.createElement("span");
+      bola.className = "color-bola";
+      bola.style.backgroundColor = color;
+      bola.dataset.color = color; 
+
+      // 👉 Al hacer click, selecciona este color
+      bola.onclick = () => {
+        // quitar activo de todas
+        coloresContainer.querySelectorAll(".color-bola").forEach(b => b.classList.remove("activo"));
+        // marcar esta
+        bola.classList.add("activo");
+        // cambiar imagen principal
+        document.getElementById("modal-img-principal").src = producto.imagenesPorColor[color];
+      };
+
+      // 👉 el primero arranca activo
+      if (idx === 0) {
+        bola.classList.add("activo");
+      }
+
+      // Al pasar el mouse cambia la imagen
+      bola.onmouseenter = () => {
+        document.getElementById("modal-img-principal").src = producto.imagenesPorColor[color];
+      };
+
+      coloresContainer.appendChild(bola);
+    });
+  }
+
+  // Detalles técnicos
+  renderDetallesTecnicos(producto.detallesTecnicos);
+
+  // Cantidad
+  let cantidadInput = document.getElementById("cantidad");
+  cantidadInput.value = 1;
+  document.getElementById("menos").onclick = () => {
+    let val = parseInt(cantidadInput.value) || 1;
+    if (val > 1) cantidadInput.value = val - 1;
+  };
+  document.getElementById("mas").onclick = () => {
+    let val = parseInt(cantidadInput.value) || 1;
+    cantidadInput.value = val + 1;
+  };
+
+  // WhatsApp
+  let mensaje = `Hola, estoy interesado en la moto ${producto.nombre} con precio S/ ${producto.precio}`;
+  document.getElementById("btn-whatsapp").href = `https://wa.me/51900805307?text=${encodeURIComponent(mensaje)}`;
+
+  // Mostrar modal
+  document.getElementById("modal-producto").style.display = "flex";
+
+  // Botón cerrar
+  document.getElementById("cerrar-modal").onclick = function() {
+    document.getElementById("modal-producto").style.display = "none";
+  };
+
+  // Cerrar modal si haces clic fuera de él
+  window.onclick = function(event) {
+    const modal = document.getElementById("modal-producto");
+    if (event.target === modal) {
+      modal.style.display = "none";
+    }
+  };
+
+  // Funcionalidad de ampliar imagen
+  const ampliarImgBtn = document.getElementById("ampliar-img");
+  ampliarImgBtn.onclick = () => {
+    const imgSrc = document.getElementById("modal-img-principal").src;
+    const lightboxImg = document.getElementById("lightbox-img");
+    lightboxImg.src = imgSrc; // Asignar la imagen al lightbox
+    document.getElementById("lightbox").style.display = "flex"; // Mostrar lightbox
+  };
+
+  // Cerrar lightbox
+  const cerrarLightbox = document.querySelector(".cerrar-lightbox");
+  cerrarLightbox.onclick = () => {
+    document.getElementById("lightbox").style.display = "none"; // Ocultar lightbox
+  };
+
+  // Cerrar lightbox si se hace clic fuera de la imagen
+  const lightbox = document.getElementById("lightbox");
+  lightbox.onclick = (e) => {
+    if (e.target.id === "lightbox") {
+      lightbox.style.display = "none"; // Ocultar lightbox
+    }
+  };
+}
+
+// ✅ Función para renderizar detalles técnicos
+function renderDetallesTecnicos(detalles) {
+  const cont = document.getElementById("modal-detalles");
+  cont.innerHTML = "";
+
+  if (!Array.isArray(detalles) || !detalles.length) {
+    cont.textContent = "Sin detalles técnicos.";
+    return;
+  }
+
+  const ul = document.createElement("ul");
+  ul.className = "detalles-tecnicos";
+  detalles.forEach(({ k, v }) => {
+    const li = document.createElement("li");
+    li.innerHTML = `<span class="dt-k">${k}:</span> <span class="dt-v">${v}</span>`;
+    ul.appendChild(li);
+  });
+  cont.appendChild(ul);
+}
+
+</script>
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+// Array para almacenar los productos del carrito
+let carrito = [];
+
+// Referencias a elementos del DOM
+const contadorCarrito = document.getElementById("contador-carrito");
+const btnAgregarCarrito = document.getElementById("btn-agregar-carrito");
+
+// Crear contenedor de notificación
+const notificacion = document.createElement("div");
+notificacion.id = "notificacion";
+notificacion.style.position = "fixed";
+notificacion.style.top = "20px";
+notificacion.style.right = "20px";
+notificacion.style.padding = "12px 20px";
+notificacion.style.background = "#28a745";
+notificacion.style.color = "#fff";
+notificacion.style.borderRadius = "10px";
+notificacion.style.display = "none";
+notificacion.style.zIndex = "9999";
+document.body.appendChild(notificacion);
+
+// Función para mostrar notificación
+function mostrarNotificacion(mensaje) {
+  notificacion.textContent = mensaje;
+  notificacion.style.display = "block";
+  setTimeout(() => {
+    notificacion.style.display = "none";
+  }, 2000);
+}
+
+// Guardar carrito en localStorage
+function guardarCarrito() {
+  localStorage.setItem("carrito", JSON.stringify(carrito));
+}
+
+// Cargar carrito de localStorage
+function cargarCarrito() {
+  const data = localStorage.getItem("carrito");
+  carrito = data ? JSON.parse(data) : [];
+  
+  // Actualizar contador
+  const totalProductos = carrito.reduce((acc, p) => acc + p.cantidad, 0);
+  contadorCarrito.textContent = totalProductos;
+}
+
+// 👉 Al iniciar la página, cargar el carrito
+window.addEventListener("DOMContentLoaded", cargarCarrito);
+
+document.getElementById("btn-finalizar").addEventListener("click", () => {
+  if (carrito.length === 0) {
+    mostrarNotificacion("⚠️ Tu carrito está vacío");
+    return;
+  }
+
+  // Guardamos carrito antes de salir
+  guardarCarrito();
+
+  // Redirigir a la página de checkout
+  window.location.href = "checkout.html";
+});
+
+// Evento para añadir al carrito
+btnAgregarCarrito.addEventListener("click", () => {
+  // Tomar datos del modal
+  const nombre = document.getElementById("modal-nombre").textContent;
+  const precio = document.getElementById("modal-precio").textContent;
+  const cantidad = parseInt(document.getElementById("cantidad").value);
+
+  // 👇 capturamos el color activo del contenedor de colores del modal
+  const modal = document.querySelector(".modal"); // o el modal que abras
+const colorSeleccionado = document.querySelector("#modal-colores .color-bola.activo")?.dataset.color || "Sin color";
+
+  // Buscar si el producto ya existe en el carrito (mismo nombre Y mismo color)
+  const productoExistente = carrito.find
+  (p => p.nombre === nombre && p.color === colorSeleccionado);
+
+  if (productoExistente) {
+    // Si ya está, solo le sumamos la cantidad
+    productoExistente.cantidad += cantidad;
+  } else {
+    // 👇 guardamos también el color
+    const imagen = document.getElementById("modal-img-principal").src;
+carrito.push({ nombre, precio, cantidad, color: colorSeleccionado, imagen });
+
+  }
+
+  // Actualizar contador (suma total de cantidades)
+  const totalProductos = carrito.reduce((acc, p) => acc + p.cantidad, 0);
+  contadorCarrito.textContent = totalProductos;
+
+  // Guardar en localStorage
+  guardarCarrito();
+renderizarCarrito();
+  // Mostrar notificación
+  mostrarNotificacion(`✅ ${nombre} agregado al carrito.`);
+
+  console.log("Carrito actual:", carrito);
+});
+
+const carritoPanel = document.getElementById("carrito-panel");
+const carritoItems = document.getElementById("carrito-items");
+const carritoTotal = document.getElementById("carrito-total");
+const cerrarCarritoBtn = document.getElementById("cerrar-carrito");
+
+// Función para renderizar carrito en el panel
+function renderizarCarrito() {
+  carritoItems.innerHTML = "";
+
+  if (carrito.length === 0) {
+    carritoItems.innerHTML = "<p>Tu carrito está vacío.</p>";
+    carritoTotal.textContent = "";
+    return;
+  }
+
+  let total = 0;
+  carrito.forEach((p, index) => {
+    const numPrecio = parseFloat(
+      p.precio.replace("S/","").replace(/\./g,"").replace(/,/g,"").trim()
+    );
+    const subtotal = numPrecio * p.cantidad;
+    total += subtotal;
+
+    const div = document.createElement("div");
+div.className = "carrito-item";
+div.innerHTML = `
+  <div style="display:flex; align-items:center; gap:10px;">
+    <img src="${p.imagen}" alt="${p.nombre}" 
+         style="width:50px; height:50px; object-fit:cover; border-radius:6px; border:1px solid #ccc;">
+    <div>
+      <strong>${p.nombre}</strong><br>
+      ${p.color && p.color !== "Sin color" ? `
+        <small>Color: <span style="display:inline-block;width:15px;height:15px;
+           border-radius:50%;background:${p.color};border:1px solid #ccc;"></span></small><br>` : ""}
+      <small>S/ ${numPrecio.toLocaleString("es-PE")} c/u</small>
+    </div>
+  </div>
+  <div class="acciones-carrito">
+    <button class="menos-btn" data-index="${index}">➖</button>
+    <span class="cantidad">${p.cantidad}</span>
+    <button class="mas-btn" data-index="${index}">➕</button>
+    <span><strong>S/ ${subtotal.toLocaleString("es-PE")}</strong></span>
+    <button class="eliminar-btn" data-index="${index}">❌</button>
+  </div>
+`;
+
+    carritoItems.appendChild(div);
+  });
+
+  carritoTotal.textContent = "Total: S/ " + total.toLocaleString("es-PE");
+
+  // Eventos
+  document.querySelectorAll(".menos-btn").forEach(btn => {
+    btn.addEventListener("click", e => {
+      const index = e.target.dataset.index;
+      cambiarCantidad(index, -1);
+    });
+  });
+
+  document.querySelectorAll(".mas-btn").forEach(btn => {
+    btn.addEventListener("click", e => {
+      const index = e.target.dataset.index;
+      cambiarCantidad(index, 1);
+    });
+  });
+
+  document.querySelectorAll(".eliminar-btn").forEach(btn => {
+    btn.addEventListener("click", e => {
+      const index = e.target.dataset.index;
+      eliminarProducto(index);
+    });
+  });
+}
+
+function cambiarCantidad(index, delta) {
+  carrito[index].cantidad += delta;
+
+  // Si baja a 0 o menos, lo eliminamos
+  if (carrito[index].cantidad <= 0) {
+    carrito.splice(index, 1);
+    mostrarNotificacion("🗑️ Producto eliminado del carrito");
+  }
+
+  guardarCarrito();
+
+  // Actualizar contador
+  const totalProductos = carrito.reduce((acc, p) => acc + p.cantidad, 0);
+  contadorCarrito.textContent = totalProductos;
+
+  // Volver a renderizar
+  renderizarCarrito();
+}
+
+function eliminarProducto(index) {
+  carrito.splice(index, 1);
+  guardarCarrito();
+
+  const totalProductos = carrito.reduce((acc, p) => acc + p.cantidad, 0);
+  contadorCarrito.textContent = totalProductos;
+
+  renderizarCarrito();
+  mostrarNotificacion("🗑️ Producto eliminado del carrito");
+}
+
+
+document.getElementById("btn-carrito").addEventListener("click", () => {
+  console.log("✅ Botón del carrito clickeado");
+  renderizarCarrito();
+  carritoPanel.classList.add("activo");
+});
+
+// Cerrar carrito
+cerrarCarritoBtn.addEventListener("click", () => {
+  carritoPanel.classList.remove("activo");
+});
+});
+
+// 👉 Activar selección de colores en el modal
+function seleccionarColor(element) {
+  // quitar "activo" a todas las bolitas del mismo grupo
+  const contenedor = element.closest(".modal-colores");
+  contenedor.querySelectorAll(".color-bola").forEach(b => b.classList.remove("activo"));
+  // marcar la clickeada
+  element.classList.add("activo");
+}
+</script>
+
+<div id="carrito-panel" class="carrito-panel">
+  <h3>Tu Carrito</h3>
+  <div id="carrito-items"></div>
+  <p id="carrito-total"></p>
+  <button id="btn-finalizar">Finalizar compra</button>
+  <button id="cerrar-carrito">Cerrar</button>
+</div>
+
+</body>
+</html>
