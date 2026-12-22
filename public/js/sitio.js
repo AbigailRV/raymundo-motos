@@ -270,7 +270,6 @@ function pintarPie() {
         <div class="contenedor">
           <span>© ${new Date().getFullYear()} Raymundo Motos · Tiendas Raymundo · RUC 10207211180</span>
           <a href="politicas.html">Privacidad y términos de uso</a>
-          <a href="/admin" rel="nofollow">Administrar tienda</a>
           <span>Desarrollado por <strong>Abigail Raymundo</strong></span>
         </div>
       </div>
