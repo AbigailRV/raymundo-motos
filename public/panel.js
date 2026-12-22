@@ -148,18 +148,86 @@ function pintarMoto(imagen,origen,destino){
   const angulo=(r,g,b)=>Math.atan2(1.73205*(g-b),2*r-g-b);
   const hue=angulo(...base);
   const limitar=x=>Math.max(0,Math.min(1,x));
+  // Buscar la pintura en la foto. El tono elegido solo orienta la detección.
+  const distancia=(a,b)=>Math.PI-Math.abs(Math.PI-Math.abs(a-b));
+  const bins=72,hist=new Float32Array(bins),valores=new Uint32Array(bins*256),cromas=new Uint32Array(bins*256);
+  for(let i=0;i<d.length;i+=16){
+    const r=d[i],g=d[i+1],b=d[i+2],v=Math.max(r,g,b),s=v-Math.min(r,g,b);
+    if(v<48||s<9)continue;
+    const h=angulo(r,g,b);
+    const peso=Math.min(3,s/24)*limitar((v-48)/95);
+    const indice=Math.round((h+Math.PI)*bins/(2*Math.PI))%bins;
+    hist[indice]+=peso;
+    valores[indice*256+v]++;
+    cromas[indice*256+s]++;
+  }
+  let pico=hue,mejor=0;
+  for(let j=0;j<bins;j++){
+    const h=j*2*Math.PI/bins-Math.PI;
+    let total=0;
+    for(let k=-4;k<=4;k++)total+=(5-Math.abs(k))*hist[(j+k+bins)%bins];
+    const score=total*(1+1.6*limitar(1-distancia(h,hue)/1.3));
+    if(score>mejor){mejor=score;pico=h}
+  }
+  function percentil(datos,q){
+    const frecuencias=new Uint32Array(256);
+    let total=0;
+    for(let j=0;j<bins;j++){
+      if(distancia(j*2*Math.PI/bins-Math.PI,pico)>.45)continue;
+      for(let i=0;i<256;i++){
+        const n=datos[j*256+i];
+        frecuencias[i]+=n;
+        total+=n;
+      }
+    }
+    let restante=total*q;
+    for(let i=0;i<256;i++)if((restante-=frecuencias[i])<0)return i;
+    return 0;
+  }
+  const intensidad=percentil(cromas,.8),referencia=percentil(valores,.75);
+  const pastel=intensidad<65;
+  // Promediar la cromaticidad local para evitar manchas de compresión en pasteles.
+  let suave=d;
+  if(pastel&&croma>=20){
+    const w=canvas.width,h=canvas.height,radio=Math.min(w-1,h-1,Math.max(1,Math.round(w/400)));
+    suave=new Uint8ClampedArray(d);
+    const paso=new Uint8ClampedArray(d.length);
+    function promediar(src,dst,lineas,largo,salto,inicio){
+      for(let j=0;j<lineas;j++){
+        for(let k=0;k<3;k++){
+          let suma=0;
+          const pos=j*inicio+k;
+          for(let t=-radio;t<=radio;t++)suma+=src[pos+Math.max(0,t)*salto];
+          for(let t=0;t<largo;t++){
+            dst[pos+t*salto]=suma/(2*radio+1);
+            suma+=src[pos+Math.min(largo-1,t+radio+1)*salto]-src[pos+Math.max(0,t-radio)*salto];
+          }
+        }
+      }
+    }
+    promediar(d,paso,h,w,4,w*4);
+    promediar(paso,suave,w,h,w*4,4);
+  }
   let cuenta=0;
   for(let i=0;i<d.length;i+=4){
     const r=d[i],g=d[i+1],b=d[i+2],max=Math.max(r,g,b),min=Math.min(r,g,b),sat=max-min;
     let peso,luz,brillo;
     if(croma>=20){
-      if(sat<10)continue;
-      const delta=Math.abs(angulo(r,g,b)-hue);
-      const distancia=Math.min(delta,2*Math.PI-delta);
-      peso=limitar((.65-distancia)/.37)*limitar((sat-9)/Math.min(43,croma*.45));
-      // El componente común conserva los reflejos de la pintura.
-      brillo=limitar((min-sat*Math.min(...base)/croma)/255);
-      luz=limitar(sat/Math.max(50,croma)/(1-brillo));
+      const x=suave[i],y=suave[i+1],z=suave[i+2];
+      const fuerza=Math.max(x,y,z)-Math.min(x,y,z);
+      if(fuerza<4)continue;
+      const delta=distancia(angulo(x,y,z),pico);
+      const afinidad=pastel?limitar((.72+limitar((max-referencia)/38)*.65-delta)/.29):limitar((.69-delta)/.37);
+      peso=afinidad*limitar((fuerza-4)/Math.max(7,Math.min(46,intensidad*.34)))*limitar((max-23)/42);
+      if(pastel){
+        // En tonos claros la luminosidad procede de la pintura, no solo del reflejo.
+        const medio=Math.max(85,Math.min(229,referencia));
+        luz=limitar(max/medio);
+        brillo=limitar((max-medio)/(255-medio))**2.3;
+      }else{
+        brillo=limitar(min/255);
+        luz=limitar(sat/Math.max(50,intensidad)/(1-brillo));
+      }
     }else{
       // Evitar el fondo blanco y la zona inferior de las ruedas.
       const y=i/d.length,v=(min+max)/2;
