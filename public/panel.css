@@ -139,3 +139,9 @@ select{padding:8px}
 }
 .linea input[type=checkbox]{flex-shrink:0}
 @media(max-width:380px){.acciones{flex-wrap:wrap}}
+
+.variante small{grid-column:1/-1;margin:0}
+.variante small:empty{display:none}
+.variante img{width:100%;height:110px;object-fit:contain}
+.variante input[type=color]{cursor:pointer;padding:4px}
+@media(min-width:761px){.variante{grid-template-columns:150px minmax(0,1fr) 70px auto}.variante img{height:145px}}

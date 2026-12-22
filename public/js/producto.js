@@ -137,7 +137,7 @@ if (!hallado) {
   function elegir(i) {
     radios[i].checked = true;
     color = producto.colores[i];
-    document.getElementById('nombre-color').textContent = nombreTono(color, i);
+    document.getElementById('nombre-color').textContent = nombreTono(color, i) + (color.automatica ? ' · Tono simulado' : '');
     verFoto(i);
     actualizarConsulta();
     if (params.get('color') !== String(i)) {
