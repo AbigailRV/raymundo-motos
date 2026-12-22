@@ -1,0 +1,352 @@
+const el=id=>document.getElementById(id);
+const login=el('login'),modal=el('modal'),campos=el('campos'),editor=el('editor');
+const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('"','&quot;');
+const normal=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();
+let marcas=[],banners=[],version,temporizador,accion;
+function avisar(m){
+  clearTimeout(temporizador);
+  el('aviso').textContent=m;
+  el('aviso').hidden=false;
+  temporizador=setTimeout(()=>el('aviso').hidden=true,4400);
+}
+function acceso(activo){
+  login.hidden=activo;
+  for(const id of ['clave','salir','lista']) el(id).hidden=!activo;
+  if(!activo){modal.close();login.reset();marcas=[];el('filas').replaceChildren()}
+}
+async function api(ruta,data={}){
+  const body=JSON.stringify(data);
+  if(new Blob([body]).size>4400000) throw Error('Guarda menos fotos a la vez. Puedes agregar más colores después.');
+  const r=await fetch('/api/tienda?op='+ruta,{method:'POST',headers:{'Content-Type':'application/json'},body});
+  if(r.status===401) acceso(false);
+  if(!r.headers.get('content-type')?.includes('application/json')) throw Error('Abre el panel desde el servidor de la tienda.');
+  const json=await r.json();
+  if(!r.ok) throw Error(json.error);
+  if(json.marcas){
+    marcas=json.marcas;banners=json.banners;version=json.version;
+    const filtro=el('marca').value;
+    el('marca').innerHTML='<option value="">Todas las marcas</option>'+opciones();
+    el('marca').value=marcas.some(m=>m.id===filtro)?filtro:'';
+    acceso(true);listar();pintarPortada();
+  }
+}
+function opciones(){return marcas.map(m=>`<option value="${m.id}">${esc(m.nombre)}</option>`).join('')}
+function accionesTienda(m,p){
+  const item=p||m;
+  const datos={accion:p?'gestionar-modelo':'gestionar-marca',marca:m.id,id:item.id};
+  const acciones=document.createElement('div');
+  acciones.className='acciones-tienda';
+  const visibilidad=document.createElement('button');
+  visibilidad.textContent=item.oculto?'Mostrar':'Ocultar';
+  visibilidad.onclick=async()=>{
+    visibilidad.disabled=true;
+    try{
+      await api('guardar',{version,...datos,operacion:'visibilidad',oculto:!item.oculto});
+      avisar(item.oculto?(p&&m.oculto?'Modelo habilitado. Su marca sigue oculta.':'Visible en la tienda.'):'Ocultado de la tienda.');
+    }catch(e){avisar(e.message)}
+    finally{visibilidad.disabled=false}
+  };
+  const eliminar=document.createElement('button');
+  eliminar.className='borrar';
+  eliminar.textContent='Eliminar';
+  eliminar.onclick=()=>{
+    const n=m.productos.length;
+    const cantidad=n===1?'1 modelo':n+' modelos';
+    const incluye=!p&&n>0;
+    const nombre=esc(p?m.nombre+' · '+p.nombre:m.nombre);
+    abrir(p?'¿Eliminar este modelo?':'¿Eliminar esta marca?',`
+      <div class="confirmar-baja"><img src="${esc(p?p.colores[0].img:m.logo)}" alt=""><strong>${nombre}</strong></div>
+      <p>${incluye?'También se eliminarán todos los modelos de la marca, incluidos los ocultos.':'Se eliminará del catálogo y del panel.'} Esta acción no se puede deshacer desde el panel.</p>
+      <p>Si quieres conservar los datos, cancela y pulsa «Ocultar».</p>
+      ${incluye?`<label class="linea"><input type="checkbox" required> Confirmo que quiero eliminar la marca y sus modelos (${n} en total).</label>`:''}`,async()=>{
+        await api('guardar',{version,...datos,operacion:'eliminar',confirmar:true,modelos:n});
+        avisar(p?'Modelo eliminado.':'Marca eliminada.');
+      });
+    el('guardar').textContent=p?'Eliminar modelo':incluye?'Eliminar marca y '+cantidad:'Eliminar marca';
+    el('cancelar').focus();
+  };
+  acciones.append(visibilidad,eliminar);
+  return acciones;
+}
+function listar(){
+  const palabras=normal(el('buscar').value).split(/\s+/);
+  const filas=el('filas');filas.replaceChildren();
+  for(const m of marcas){
+    if(el('marca').value&&m.id!==el('marca').value)continue;
+    for(const p of m.productos){
+      if(!palabras.every(q=>normal(m.nombre+' '+p.nombre).includes(q)))continue;
+      if(el('estado').value&&el('estado').value!==((p.oculto||m.oculto)?'oculto':'visible'))continue;
+      const fila=document.createElement('div');fila.className='fila';
+      fila.innerHTML=`<img src="${esc(p.colores[0].img)}" alt="" loading="lazy">
+        <div><strong>${esc(p.nombre)}</strong><small>${esc(m.nombre)} · ${p.tipo==='electrica'?'Eléctrica':'Gasolina'}</small></div>
+        <span class="estado ${p.oculto||m.oculto?'oculto':''}">${m.oculto?'Marca oculta':p.oculto?'Oculto':'Visible'}</span>
+        <button class="precio" aria-label="Cambiar precio de ${esc(p.nombre)}" title="Cambiar precio">S/ ${p.precio.toLocaleString('en-US')}<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 21l1-5L17 3l4 4L8 20zM14 6l4 4"/></svg></button>
+        <button>Editar</button>`;
+      fila.querySelector('.precio').onclick=()=>editar(m,p,true);
+      fila.lastElementChild.onclick=()=>editar(m,p);
+      const editarBtn=fila.lastElementChild;
+      const acciones=accionesTienda(m,p);
+      acciones.prepend(editarBtn);
+      fila.append(acciones);
+      filas.append(fila);
+    }
+  }
+  const n=filas.childElementCount;
+  el('cuenta').textContent=n===0?(marcas.some(m=>m.id===el('marca').value&&!m.productos.length)?'Esta marca todavía no tiene modelos. Pulsa «Agregar producto» para empezar.':'No hay coincidencias. Prueba con otro nombre o filtro.'):n===1?'1 producto':n+' productos';
+}
+for(const id of ['buscar','marca','estado']) el(id).oninput=listar;
+login.onsubmit=async e=>{
+  e.preventDefault();
+  try{await api('entrar',{clave:login.elements.clave.value});login.reset()}
+  catch(err){avisar(err.message)}
+};
+el('salir').onclick=async()=>{try{await api('salir');acceso(false)}catch(e){avisar(e.message)}};
+function abrir(titulo,html,guardar){
+  el('guardar').textContent='Guardar cambios';
+  el('titulo').textContent=titulo;
+  campos.innerHTML=html;el('error').textContent='';
+  accion=guardar;modal.showModal();modal.scrollTop=0;
+}
+el('cerrar').onclick=el('cancelar').onclick=()=>modal.close();
+editor.onsubmit=async e=>{
+  e.preventDefault();
+  el('guardar').disabled=true;
+  try{await accion();modal.close()}
+  catch(err){if(modal.open)el('error').textContent=err.message;else avisar(err.message)}
+  finally{el('guardar').disabled=false}
+};
+el('clave').onclick=()=>abrir('Cambiar contraseña',`
+  <label>Nueva contraseña (mínimo 12 caracteres)<input type="password" id="nueva" autocomplete="new-password" required minlength="12" maxlength="128"></label>
+  <label>Repite la contraseña<input type="password" id="repetida" autocomplete="new-password" required></label>`,async()=>{
+    if(el('nueva').value!==el('repetida').value)throw Error('Las contraseñas no coinciden.');
+    await api('clave',{clave:el('nueva').value});acceso(false);avisar('Contraseña actualizada. Vuelve a ingresar.');
+  });
+async function foto(file,max=1200){
+  if(!file||file.size>20000000)throw Error('Elige una foto de menos de 20 MB.');
+  const imagen=await createImageBitmap(file);
+  const escala=Math.min(1,max/Math.max(imagen.width,imagen.height));
+  const lienzo=document.createElement('canvas');
+  lienzo.width=Math.round(imagen.width*escala);lienzo.height=Math.round(imagen.height*escala);
+  const ctx=lienzo.getContext('2d');
+  ctx.fillStyle='white';ctx.fillRect(0,0,lienzo.width,lienzo.height);
+  ctx.drawImage(imagen,0,0,lienzo.width,lienzo.height);imagen.close();
+  return lienzo.toDataURL('image/jpeg',.88);
+}
+function variante(c={}){
+  const div=document.createElement('div');div.className='variante';
+  div.innerHTML=`<div><img alt="Vista previa" ${c.img?'src="'+esc(c.img)+'"':'hidden'}>
+    <label class="subir">${c.img?'Cambiar foto':'Subir foto'}<input type="file" accept="image/jpeg,image/png,image/webp" ${c.img?'':'required'}></label></div>
+    <label>Color<input maxlength="60" placeholder="Ej. Rojo" value="${esc(c.nombre===''?'Original':c.nombre??'')}" required></label>
+    <label>Tono<input type="color" value="${c.hex||'#d7141a'}"></label><button type="button">Quitar</button>`;
+  const archivo=div.querySelector('input'),img=div.querySelector('img');
+  const tono=div.querySelector('[type=color]');
+  const tonos={rojo:'#d7141a',negro:'#141414',blanco:'#ffffff',azul:'#1455ba',verde:'#128043',amarillo:'#ffcc00',gris:'#888888',plata:'#c0c0c0',naranja:'#ff7514',rosado:'#f6a8bc',rosa:'#f6a8bc',morado:'#8138ab'};
+  if(!c.img) div.querySelector('input:not([type])').onchange=e=>{
+    const nombre=normal(e.target.value);
+    if(Object.hasOwn(tonos,nombre)) tono.value=tonos[nombre];
+  };
+  archivo.onchange=async()=>{
+    if(!archivo.files.length){archivo.setCustomValidity('');return}
+    archivo.setCustomValidity('Espera a que termine de cargar la foto.');
+    try{
+      img.src=await foto(archivo.files[0]);img.hidden=false;archivo.setCustomValidity('');
+      el('error').textContent='';
+    }catch(e){archivo.setCustomValidity('Prueba otra foto JPG, PNG o WebP.');archivo.reportValidity()}
+  };
+  div.querySelector('button').onclick=()=>{
+    if(el('variantes').childElementCount>1)div.remove();
+    else el('error').textContent='Conserva al menos un color con su foto.';
+  };
+  el('variantes').append(div);
+}
+function detalle([k='',v='']=[]){
+  const div=document.createElement('div');div.className='detalle';
+  div.innerHTML=`<input placeholder="Ej. Motor" aria-label="Característica" value="${esc(k)}" required maxlength="120"><input placeholder="Ej. 150 cc" aria-label="Valor" value="${esc(v)}" required maxlength="600"><button type="button">Quitar</button>`;
+  div.lastChild.onclick=()=>div.remove();
+  el('detalles').append(div);
+}
+function editar(m,p,rapido=false){
+  const precio=`<label>Precio en soles (S/)<input id="monto" type="number" inputmode="numeric" min="1" max="9999999" required value="${p?.precio??''}"></label>`;
+  abrir(rapido?'Cambiar precio':p?'Editar producto':'Agregar producto',rapido?
+    `<p>${esc(m.nombre)} · ${esc(p.nombre)}</p><br>${precio}`:
+    `<div class="par"><label>Marca<select required id="fabricante" ${p?'disabled':''}><option value="">Elegir marca</option>${opciones()}</select></label>
+    <label>Modelo<input id="modelo" required maxlength="90" value="${esc(p?.nombre||'')}"></label></div>
+    <div class="par"><label>Tipo<select id="tipo"><option value="combustion">Gasolina</option><option value="electrica">Eléctrica</option></select></label>${precio}</div>
+    <label class="linea"><input type="checkbox" id="visible" ${p?.oculto?'':'checked'}> Mostrar en la tienda</label><br>
+    <h3>Colores y fotos</h3><small>La primera foto aparecerá en el catálogo. Elige el tono que corresponde a cada foto.</small>
+    <div id="variantes"></div><button type="button" id="otro">＋ Agregar color</button>
+    <details><summary>Especificaciones técnicas</summary><div id="detalles"></div><button type="button" id="mas">＋ Agregar característica</button></details>`,
+    async()=>{
+      const data={version,id:p?.id,precio:Number(el('monto').value)};
+      if(rapido)Object.assign(data,{marca:m.id,accion:'precio'});
+      else Object.assign(data,{
+        marca:el('fabricante').value,nombre:el('modelo').value,tipo:el('tipo').value,oculto:!el('visible').checked,
+        colores:[...campos.querySelectorAll('.variante')].map(div=>({img:div.querySelector('img').getAttribute('src'),nombre:div.querySelector('input:not([type])').value,hex:div.querySelector('[type=color]').value})),
+        specs:[...campos.querySelectorAll('.detalle')].map(div=>[...div.querySelectorAll('input')].map(i=>i.value))
+      });
+      if(!p)for(const id of ['marca','buscar','estado'])el(id).value='';
+      await api('guardar',data);avisar('Cambios guardados en la tienda.');
+    });
+  if(rapido){el('monto').select();return}
+  el('fabricante').value=m?.id||el('marca').value;
+  el('tipo').value=p?.tipo||'combustion';
+  (p?.colores||[{}]).forEach(variante);
+  (p?.specs||[]).forEach(detalle);
+  el('otro').onclick=()=>variante();
+  el('mas').onclick=()=>detalle();
+}
+el('nuevo').onclick=()=>editar();
+
+
+function logoTexto(nombre){
+  const canvas=document.createElement('canvas');
+  canvas.width=800;canvas.height=320;
+  const ctx=canvas.getContext('2d');
+  ctx.fillStyle='#fff';ctx.fillRect(0,0,800,320);
+  ctx.fillStyle='#17191c';ctx.textAlign='center';ctx.textBaseline='middle';
+  ctx.font='bold 160px sans-serif';
+  const ancho=ctx.measureText(nombre).width;
+  if(ancho>740)ctx.font='bold '+(160*740/ancho)+'px sans-serif';
+  ctx.fillText(nombre,400,160);
+  return canvas.toDataURL('image/jpeg',.92);
+}
+el('nueva-marca').onclick=()=>{
+  abrir('Agregar marca',`
+    <label>Nombre de la marca<input id="nombre-marca" required maxlength="50" placeholder="Ej. Kawasaki"></label>
+    <br><label>Logo (opcional)<input type="file" id="archivo-logo" accept="image/jpeg,image/png,image/webp"></label>
+    <small>Si no tienes el logo, usaremos el nombre sobre fondo blanco.</small>
+    <img id="vista-logo" hidden alt="Vista previa del logo">
+    <label class="linea"><input type="checkbox" id="en-portada" checked> Mostrar en el carrusel de inicio</label>`,async()=>{
+    const nombre=el('nombre-marca').value.trim().replace(/\s+/g,' ');
+    const logo=el('vista-logo').getAttribute('src');
+    await api('guardar',{version,accion:'marca',nombre,logo,carrusel:el('en-portada').checked});
+    el('marca').value=marcas.find(m=>m.nombre===nombre).id;
+    el('estado').value=el('buscar').value='';
+    listar();
+    cambiarVista('productos');
+    avisar('Marca guardada. Ya puedes agregar su primer producto.');
+  });
+  const archivo=el('archivo-logo'),vista=el('vista-logo'),nombre=el('nombre-marca');
+  nombre.oninput=()=>{
+    if(archivo.files.length)return;
+    vista.hidden=!nombre.value.trim();
+    vista.src=logoTexto(nombre.value.trim());
+  };
+  archivo.onchange=async()=>{
+    const file=archivo.files[0];
+    if(!file){archivo.setCustomValidity('');nombre.oninput();return}
+    archivo.setCustomValidity('Espera a que se cargue el logo.');
+    try{
+      const src=await foto(file);
+      if(file!==archivo.files[0])return;
+      vista.src=src;vista.hidden=false;archivo.setCustomValidity('');
+    }catch{
+      archivo.setCustomValidity('Elige otra imagen JPG, PNG o WebP de menos de 20 MB.');archivo.reportValidity();
+    }
+  };
+  nombre.focus();
+};
+
+function cambiarVista(id){
+  for(const btn of document.querySelectorAll('[data-vista]')){
+    const activa=btn.dataset.vista===id;
+    btn.setAttribute('aria-pressed',activa);
+    el(btn.dataset.vista).hidden=!activa;
+  }
+}
+document.querySelectorAll('[data-vista]').forEach(btn=>btn.onclick=()=>cambiarVista(btn.dataset.vista));
+el('crear-marca').onclick=()=>el('nueva-marca').click();
+el('crear-banner').onclick=()=>editarBanner();
+function editarBanner(b){
+  abrir(b?'Editar banner':'Agregar banner',`
+    <label>Descripción de la promoción<input id="descripcion" required maxlength="130" placeholder="Ej. Nuevos modelos eléctricos" value="${esc(b?.nombre||'')}"></label>
+    <br><label>Imagen horizontal<input id="imagen-banner" type="file" accept="image/jpeg,image/png,image/webp" ${b?'':'required'}></label>
+    <small>Recomendamos 1920 × 800 píxeles. La vista previa muestra el recorte de la portada.</small>
+    <img id="previa-banner" alt="Vista previa del banner" ${b?'src="'+esc(b.img)+'"':'hidden'}>
+    <label class="linea"><input type="checkbox" id="activo-banner" ${b?.oculto?'':'checked'}> Mostrar en la portada</label>`,async()=>{
+      const archivo=el('imagen-banner');
+      await api('guardar',{version,accion:'banner',id:b?.id,nombre:el('descripcion').value,
+        oculto:!el('activo-banner').checked,img:archivo.files.length?el('previa-banner').src:undefined});
+      avisar('Banner guardado.');
+    });
+  const archivo=el('imagen-banner'),previa=el('previa-banner');
+  archivo.onchange=async()=>{
+    const file=archivo.files[0];
+    if(!file){
+      archivo.setCustomValidity('');
+      previa.hidden=!b;
+      if(b)previa.src=b.img;
+      return;
+    }
+    archivo.setCustomValidity('Espera a que termine de cargar la imagen.');
+    try{
+      const src=await foto(file,1920);
+      if(file!==archivo.files[0])return;
+      previa.src=src;previa.hidden=false;archivo.setCustomValidity('');
+    }catch{
+      archivo.setCustomValidity('Elige otra imagen JPG, PNG o WebP de menos de 20 MB.');
+      archivo.reportValidity();
+    }
+  };
+  el('descripcion').focus();
+}
+function pintarPortada(){
+  const ordenadas=marcas.slice().sort((a,b)=>(a.orden??0)-(b.orden??0));
+  const n=ordenadas.filter(m=>!m.oculto&&m.carrusel!==false).length;
+  el('recuento').textContent=n+' de '+marcas.length+' marcas en el carrusel';
+  pintarLista(el('logos'),ordenadas,false);
+  pintarLista(el('promos'),banners,true);
+}
+function pintarLista(destino,lista,promo){
+  destino.replaceChildren();
+  const accion=promo?'banner':'carrusel';
+  lista.forEach((item,i)=>{
+    const fila=document.createElement('div');
+    const visible=promo?!item.oculto:item.carrusel!==false;
+    const nombre=esc(item.nombre);
+    const id=item.id;
+    
+    fila.className='elemento';
+    fila.innerHTML=`<img src="${esc(promo?item.img:item.logo)}" alt="">
+      <div><strong>${nombre}</strong><small>${promo?(visible?'Visible en portada':'Oculto'):''}</small></div>
+      <div class="ordenar"><button aria-label="Subir ${nombre}" ${i===0?'disabled':''}>↑</button><button aria-label="Bajar ${nombre}" ${i===lista.length-1?'disabled':''}>↓</button></div>
+      <button class="mostrar" aria-pressed="${visible}">${visible?'Ocultar':'Mostrar'}</button>
+      ${promo?'<button class="editar">Editar</button><button class="borrar">Eliminar</button>':''}`;
+    const guardar=async(operacion,paso)=>{
+      try{
+        await api('guardar',{version,accion,id,operacion,paso});
+        avisar(promo?'Portada actualizada.':'Carrusel actualizado.');
+      }catch(e){avisar(e.message)}
+    };
+    fila.querySelectorAll('.ordenar button').forEach((btn,j)=>btn.onclick=()=>guardar('mover',j?1:-1));
+    if(promo)fila.querySelector('.mostrar').onclick=()=>guardar('visibilidad');
+    if(promo){
+      fila.querySelector('.editar').onclick=()=>editarBanner(item);
+      fila.querySelector('.borrar').onclick=()=>{
+        abrir('¿Eliminar este banner?',`<p>${nombre}</p><img id="previa-banner" src="${esc(item.img)}" alt="">`,async()=>{
+          await api('guardar',{version,accion,id,operacion:'eliminar'});
+          avisar('Banner eliminado.');
+        });
+        el('guardar').textContent='Eliminar banner';
+      };
+    }
+    if(!promo){
+      const estado=fila.querySelector('small');
+      estado.textContent=(item.oculto?'Marca oculta':'Visible')+' · '+item.productos.length+(item.productos.length===1?' modelo':' modelos');
+      const boton=fila.querySelector('.mostrar');
+      const control=document.createElement('label');
+      control.className='linea control-carrusel';
+      control.innerHTML='<input type="checkbox" '+(visible?'checked ':'')+(item.oculto?'disabled':'')+'> En carrusel';
+      const check=control.firstElementChild;
+      check.onchange=async()=>{
+        check.disabled=true;
+        try{await api('guardar',{version,accion:'carrusel',id});avisar('Carrusel actualizado.')}
+        catch(e){check.checked=visible;check.disabled=false;avisar(e.message)}
+      };
+      boton.replaceWith(control);
+      fila.append(accionesTienda(item));
+    }
+    destino.append(fila);
+  });
+}
+api('catalogo').catch(e=>{acceso(false);if(e.message!=='Inicia sesión.')avisar(e.message)});

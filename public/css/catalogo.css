@@ -1,0 +1,68 @@
+.encabezado-pagina { background:var(--niebla); padding:24px 0 30px; }
+.portada-catalogo,.fila-filtro,.extremos,.datos-modelo { display:flex; align-items:center; justify-content:space-between; gap:10px; }
+.portada-catalogo { flex-wrap:wrap; gap:18px; }
+#tipos { display:flex; padding:4px; background:white; border:1px solid var(--linea); border-radius:10px; }
+#tipos button { padding:10px 18px; border:none; background:transparent; font-weight:650; border-radius:7px; font-size:.95rem; }
+#tipos button:hover { color:var(--rojo); }
+#tipos [aria-pressed=true],#tipos [aria-pressed=true]:hover { background:var(--tinta); color:white; }
+.catalogo { gap:28px; grid-template-columns:264px minmax(0,1fr); }
+.filtros { border:1px solid var(--linea); padding:0 20px; border-radius:12px; }
+.fila-filtro { padding:18px 0; }
+.fila-filtro h2 { display:flex; align-items:center; gap:8px; margin:0; font-size:1.1rem; }
+.fila-filtro .limpiar { margin:0; font-size:.88rem; }
+.filtros fieldset { margin:0; padding:18px 0; border-top:1px solid var(--linea); min-width:0; }
+.filtros legend { float:left; width:100%; padding:0; }
+.filtros legend + * { clear:both; }
+.presupuesto { display:flex; align-items:center; gap:8px; border:1px solid #cfd3d8; border-radius:7px; padding:0 12px; }
+.presupuesto:focus-within { outline:2px solid var(--rojo); }
+#monto { min-width:0; border:none; height:42px; outline:none; }
+#precio { margin:16px 0 0; cursor:pointer; }
+.extremos,.datos-modelo { font-size:.85rem; color:var(--suave); }
+#buscar-marca { width:100%; margin-bottom:10px; height:41px; }
+.opcion { font-size:.96rem; padding:7px 0; }
+.opcion input { margin:0; }
+.opcion:has(:checked) { font-weight:700; }
+.opcion:has(:disabled) { color:#747474; cursor:default; }
+#cerrar-filtros,.aplicar { display:none; }
+#resultados { font-weight:750; color:var(--tinta); font-size:1.1rem; }
+.orden-label { color:var(--suave); margin-right:8px; }
+#orden { font-size:.94rem; height:42px; }
+#activos:not(:empty) { display:flex; gap:8px; flex-wrap:wrap; margin-bottom:18px; }
+#activos button { border:1px solid var(--linea); background:var(--niebla); border-radius:20px; padding:6px 12px; font-size:.91rem; overflow-wrap:anywhere; text-align:left; }
+#activos button::after { content:'×'; margin-left:10px; font-weight:700; }
+#activos button:hover { border-color:var(--rojo); }
+@media(max-width:900px){
+  #lateral,.orden-label { display:none; }
+  .catalogo { grid-template-columns:minmax(0,1fr); }
+  body:has(#panel[open]) { overflow:hidden; }
+  #panel { padding:0; width:min(410px,100%); max-width:100%; height:100dvh; max-height:100dvh; border:0; margin:0 0 0 auto; color:var(--tinta); }
+  #panel::backdrop { background:#0007; }
+  #panel .filtros { display:block; border:0; }
+  #cerrar-filtros { display:block; background:none; border:0; font-size:1.6rem; }
+  .fila-filtro,.aplicar { position:sticky; background:white; z-index:1; top:0; }
+  .aplicar { display:block; top:auto; bottom:0; padding:12px 0 max(12px,env(safe-area-inset-bottom)); border-top:1px solid var(--linea); }
+  .aplicar button { width:100%; }
+  .opcion { min-height:44px; }
+  .barra-resultados { gap:10px; flex-wrap:wrap; }
+  #ver-filtros { min-height:42px; padding:0 12px; }
+}
+@media(max-width:620px){
+  .encabezado-pagina { padding:16px 0 20px; }
+  #tipos { width:100%; }
+  #tipos button { flex:auto; padding:10px 3px; font-size:.86rem; }
+  .barra-resultados { display:grid; grid-template-columns:auto minmax(0,1fr); margin-bottom:12px; }
+  #resultados { grid-row:2; grid-column:1/-1; font-size:1rem; margin-top:6px; }
+  #orden { width:100%; font-size:.85rem; padding:0 4px; }
+
+}
+#lista-marcas { max-height:340px; overflow:auto; padding-right:6px; }
+@media(max-width:900px) {
+  #lista-marcas { max-height:none; }
+}
+.titulo-catalogo { display:flex; align-items:center; flex-wrap:wrap; gap:12px 20px; }
+#logo-marca { width:clamp(140px,16vw,200px); height:auto; border-radius:8px; border:1px solid var(--linea); }
+#activos button:has(img) { display:flex; align-items:center; background:white; padding:5px 12px 5px 8px; }
+#activos img { width:104px; height:auto; border-radius:6px; }
+@media(max-width:620px) {
+  .titulo-catalogo { flex-direction:column; align-items:flex-start; }
+}

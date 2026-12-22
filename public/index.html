@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Raymundo Motos | Motos eléctricas y a combustión en Jauja</title>
+  <meta name="description" content="Tienda de motos en Jauja desde 1990. Motos eléctricas y a combustión. Pide desde la web y coordina por WhatsApp.">
+  <link rel="icon" href="img/favicon.png" type="image/png">
+  <link rel="preload" href="fuentes/archivo.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/estilos.css?v=tonos-2">
+  <link rel="stylesheet" href="css/modelos.css?v=1">
+  <link rel="stylesheet" href="css/carrito.css?v=1">
+</head>
+<body data-pagina="inicio">
+  <div id="cabecera"></div>
+  <main id="contenido">
+    <div class="contenedor portada-tienda">
+      <h1 class="oculto">Raymundo Motos, motos eléctricas y a combustión en Jauja</h1>
+      <section class="banner" aria-roledescription="carrusel" aria-label="Promociones">
+        <button class="banner-flecha izq" type="button" aria-label="Promoción anterior"></button>
+        <button class="banner-flecha der" type="button" aria-label="Promoción siguiente"></button>
+        <div class="banner-puntos"></div>
+      </section>
+      <ul class="datos-tienda">
+        <li><span data-icono="ubicacion"></span><div><strong>Tienda en Jauja desde 1990</strong><span>Calle Héroes de la Breña 389</span></div></li>
+        <li><span data-icono="tarjeta"></span><div><strong>Aceptamos todas las tarjetas</strong><span>Visa, Mastercard, Oh!, CMR y más con Izipay</span></div></li>
+        <li><span data-icono="whatsapp"></span><div><strong>Pide desde la web</strong><span>Arma tu pedido y lo coordinamos por WhatsApp</span></div></li>
+      </ul>
+    </div>
+
+    <section class="seccion seccion-marcas" id="elige-marca">
+      <div class="contenedor">
+        <div class="titulo-seccion">
+          <div>
+            <h2>Elige por marca</h2>
+            <p><span id="cantidad-marcas"></span> de motos, trimotos y scooters.</p>
+          </div>
+          <a class="enlace" href="marca.html">Ver catálogo <svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+        </div>
+        <div class="carrusel-marcas" role="region" aria-roledescription="carrusel" aria-label="Marcas de motos">
+          <button class="paso-marca" type="button" aria-controls="marcas" aria-label="Marca anterior"><span data-icono="izquierda"></span></button>
+          <div class="ventana-marcas">
+            <div class="rejilla-marcas" id="marcas"></div>
+          </div>
+          <button class="paso-marca" type="button" aria-controls="marcas" aria-label="Marca siguiente"><span data-icono="derecha"></span></button>
+        </div>
+      </div>
+    </section>
+
+    <section class="seccion seccion-blanca">
+      <div class="contenedor">
+        <div class="titulo-seccion">
+          <div>
+            <h2>Motos eléctricas</h2>
+            <p>Sin gasolina y con carga en casa. Conoce los modelos disponibles en tienda.</p>
+          </div>
+          <a class="enlace" href="marca.html?tipo=electrica">Ver todas las eléctricas</a>
+        </div>
+        <div class="rejilla-productos" id="electricas"></div>
+      </div>
+    </section>
+
+    <section class="seccion seccion-gris">
+      <div class="contenedor">
+        <div class="titulo-seccion">
+          <div>
+            <h2>Motos a combustión</h2>
+            <p>Para el trabajo, la ciudad o la carretera.</p>
+          </div>
+          <a class="enlace" href="marca.html?tipo=combustion">Ver todas</a>
+        </div>
+        <div class="rejilla-productos" id="combustion"></div>
+      </div>
+    </section>
+
+    <section class="seccion seccion-blanca" id="tienda">
+      <div class="contenedor tienda">
+        <h2>Visítanos en Jauja</h2>
+        <div class="tienda-datos">
+          <dl>
+            <div>
+              <dt><span data-icono="ubicacion"></span>Dirección</dt>
+              <dd>Calle Héroes de la Breña 389, Jauja, Junín</dd>
+            </div>
+            <div>
+              <dt><span data-icono="reloj"></span>Horario de atención</dt>
+              <dd>Lunes a domingo, <span>de 9:00 a. m. a 10:00 p. m.</span></dd>
+            </div>
+          </dl>
+          <div class="tienda-acciones">
+            <a class="boton" href="https://www.google.com/maps/dir/?api=1&amp;destination=Almacenes+Raymundo%2C+Calle+H%C3%A9roes+de+la+Bre%C3%B1a+389%2C+Jauja%2C+Jun%C3%ADn%2C+Per%C3%BA" target="_blank" rel="noopener">
+              <svg class="icono" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="m12 2 10 10-10 10L2 12z"/><path d="M8.5 15v-4h7m-2.5-2.5 2.5 2.5-2.5 2.5"/></svg>
+              Cómo llegar
+            </a>
+            <a class="boton boton-borde" href="https://wa.me/51900805307" target="_blank" rel="noopener" aria-label="Consultar por WhatsApp al 900 805 307"><span data-icono="whatsapp"></span>900 805 307</a>
+          </div>
+        </div>
+        <iframe class="mapa" title="Mapa de la tienda Raymundo en Jauja" src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3905.7191319359317!2d-75.48969858119636!3d-11.78481562366293!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x910ecdfb55943229%3A0xefeb840fa7682597!2sAlmacenes%20RAYMUNDO!5e0!3m2!1ses!2spe!4v1754293377077!5m2!1ses!2spe" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+      </div>
+    </section>
+
+    <section class="seccion seccion-gris" id="historia" aria-labelledby="titulo-historia">
+      <div class="contenedor historia">
+        <div class="historia-fecha">
+          <span>Desde</span>
+          <time datetime="1990">1990</time>
+        </div>
+        <div class="historia-texto">
+          <h2 id="titulo-historia">Una tienda familiar en Jauja</h2>
+          <p>Empezamos en un pequeño local. Hoy te ayudamos a elegir tu moto eléctrica o a combustión con el mismo trato directo y honesto del primer día.</p>
+          <a class="enlace" href="nosotros.html">Conoce nuestra historia
+            <svg class="icono" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+  <div id="pie"></div>
+  <script src="/api/tienda?op=datos"></script>
+  <script src="js/sitio.js?v=privacidad-1"></script>
+
+  <script src="js/inicio.js?v=portada-7"></script>
+</body>
+</html>

@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Administrar tienda | Raymundo Motos</title>
+<link rel="icon" href="img/favicon.png">
+<link rel="stylesheet" href="css/estilos.css">
+<link rel="stylesheet" href="panel.css">
+<script defer src="panel.js"></script>
+</head>
+<body>
+<header><div class="barra"><img src="img/logo.png" width="220" alt="Raymundo Motos"><a href="index.html" target="_blank" rel="noopener">Ver tienda ↗</a><button hidden id="clave">Cambiar contraseña</button><button hidden id="salir">Salir</button></div></header>
+<main>
+<form id="login" hidden>
+<h1>Administrar tienda</h1><p>Acceso privado de Raymundo Motos</p>
+<label>Contraseña<input name="clave" type="password" autocomplete="current-password" required></label>
+<button class="principal">Ingresar</button>
+</form>
+<div hidden id="lista">
+<nav class="pestanas" aria-label="Administrar tienda">
+  <button data-vista="productos" aria-pressed="true">Catálogo</button>
+  <button data-vista="marcas" aria-pressed="false">Marcas</button>
+  <button data-vista="banners" aria-pressed="false">Banners</button>
+</nav>
+<section id="productos">
+<div class="titulo"><h1>Productos</h1><div class="altas"><button id="nueva-marca">＋ Agregar marca</button><button class="principal" id="nuevo">＋ Agregar producto</button></div></div>
+<div class="filtros">
+<input type="search" placeholder="Buscar modelo o marca" aria-label="Buscar modelo o marca" id="buscar">
+<select id="marca" aria-label="Filtrar por marca"></select>
+<select id="estado" aria-label="Visibilidad"><option value="">Todos los estados</option><option value="visible">Visibles</option><option value="oculto">Ocultos</option></select>
+</div>
+<p id="cuenta" role="status"></p>
+<div id="filas"></div>
+</section>
+<section id="marcas" hidden>
+<div class="titulo"><h1>Marcas</h1><button class="principal" id="crear-marca">＋ Agregar marca</button></div>
+<p class="ayuda">Desmarca «En carrusel» para quitar solo el logo de la portada. «Ocultar» retira la marca y sus modelos de toda la tienda sin borrarlos.</p>
+<p id="recuento" role="status"></p>
+<div class="elementos" id="logos"></div>
+</section>
+<section id="banners" hidden>
+<div class="titulo"><h1>Banners</h1><button class="principal" id="crear-banner">＋ Agregar banner</button></div>
+<p class="ayuda">El primer banner visible abre la portada. Usa las flechas para cambiar el orden de las promociones.</p>
+<div class="elementos" id="promos"></div>
+</section>
+</div>
+</main>
+<dialog id="modal" aria-labelledby="titulo"><form id="editor">
+<div class="titulo"><h2 id="titulo"></h2><button type="button" id="cerrar" aria-label="Cerrar">×</button></div>
+<div id="campos"></div>
+<p id="error" role="alert"></p>
+<div class="acciones"><button type="button" id="cancelar">Cancelar</button><button class="principal" id="guardar">Guardar cambios</button></div>
+</form></dialog>
+<p id="aviso" role="status" hidden></p>
+</body></html>

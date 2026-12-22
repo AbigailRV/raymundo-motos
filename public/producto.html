@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Moto | Raymundo Motos</title>
+  <meta name="description" content="Ficha de moto en Raymundo Motos, Jauja.">
+  <link rel="icon" href="img/favicon.png" type="image/png">
+  <link rel="preload" href="fuentes/archivo.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/estilos.css?v=tonos-2">
+  <link rel="stylesheet" href="css/modelos.css?v=1">
+  <link rel="stylesheet" href="css/ficha.css?v=3">
+  <link rel="stylesheet" href="css/carrito.css?v=1">
+</head>
+<body data-pagina="producto">
+  <div id="cabecera"></div>
+  <main id="contenido">
+    <div class="contenedor" id="ficha"></div>
+    <section class="seccion seccion-gris" id="relacionados" hidden>
+      <div class="contenedor">
+        <div class="titulo-seccion"><h2 id="titulo-relacionados"></h2><a class="enlace" id="enlace-marca" href="marca.html"></a></div>
+        <div class="rejilla-productos" id="otros"></div>
+      </div>
+    </section>
+  </main>
+  <div id="pie"></div>
+  <script src="/api/tienda?op=datos"></script>
+  <script src="js/sitio.js?v=privacidad-1"></script>
+  <script src="js/producto.js?v=carrito-1"></script>
+</body>
+</html>

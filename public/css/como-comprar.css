@@ -1,0 +1,76 @@
+.guia-intro {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+.guia-intro .boton span { font-size: 1.35rem; }
+.guia {
+  display: grid;
+  grid-template-columns: 1.8fr 1fr;
+  align-items: start;
+  gap: clamp(36px, 6vw, 92px);
+  padding-block: clamp(32px, 4vw, 60px) 72px;
+}
+.guia-pasos {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: paso;
+}
+.guia-pasos li {
+  position: relative;
+  counter-increment: paso;
+  padding: 6px 0 34px 64px;
+}
+.guia-pasos li:last-child { padding-bottom: 0; }
+.guia-pasos li::before {
+  content: counter(paso);
+  position: absolute;
+  inset: 0 auto auto 0;
+  display: grid;
+  place-items: center;
+  width: 42px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--rojo);
+  color: white;
+  font-weight: 750;
+  font-size: 1.2rem;
+}
+.guia-pasos li:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  inset: 50px auto 8px 20px;
+  width: 2px;
+  background: var(--linea);
+}
+.guia h2 { font-size: clamp(1.12rem, 1.7vw, 1.38rem); line-height: 1.35; }
+.guia p { margin: 8px 0 0; line-height: 1.65; color: var(--suave); }
+.guia strong { color: var(--tinta); }
+.guia-ayuda {
+  background: var(--niebla);
+  border-radius: 16px;
+  padding: clamp(22px, 2.4vw, 36px);
+}
+.guia-ayuda section { margin-top: 22px; padding-left: 32px; }
+.guia h3 { font-size: 1rem; }
+.guia-ayuda section h3 { display: flex; align-items: center; gap: 10px; margin-left: -32px; }
+[data-guia] { display: flex; }
+.guia-ayuda section .icono { color: var(--rojo); }
+.guia-ayuda p { margin: 4px 0; font-size: .96rem; }
+.guia-contacto { border-top: 1px solid var(--linea); padding-top: 22px; margin-top: 24px; }
+.guia-contacto .boton { width: 100%; margin-top: 14px; padding-inline: 8px; }
+@media (max-width: 980px) {
+  .guia { grid-template-columns: 1fr 320px; }
+}
+@media (max-width: 800px) {
+  .guia { grid-template-columns: 1fr; }
+  .guia-pasos li { padding: 4px 0 26px 46px; }
+  .guia-pasos li::before { width: 32px; font-size: 1rem; }
+  .guia-pasos li:not(:last-child)::after { left: 15px; top: 40px; }
+}
+
+/* La guía ya ofrece contacto directo en el panel de ayuda. */
+.flotante-whatsapp { display: none; }

@@ -1,0 +1,23 @@
+.encabezado-pagina { background:var(--niebla); }
+.legal { display:grid; grid-template-columns:280px minmax(0,760px); gap:clamp(44px,7vw,108px); align-items:start; padding-block:46px 72px; }
+.legal nav { position:sticky; top:104px; display:grid; padding:20px; border:1px solid var(--linea); border-radius:12px; }
+.legal nav strong { margin-bottom:10px; }
+.legal nav a { padding:10px 0; text-decoration:none; color:var(--suave); font-size:.96rem; }
+.legal nav a+a { border-top:1px solid var(--linea); }
+.legal nav a:hover,.legal nav a:focus-visible { color:var(--rojo); }
+.legal section { scroll-margin-top:145px; overflow-wrap:anywhere; }
+.legal section+section { margin-top:36px; padding-top:36px; border-top:1px solid var(--linea); }
+.legal h2 { font-size:clamp(1.28rem,2vw,1.6rem); }
+.legal h3 { margin-top:24px; }
+.legal p,.legal dd,.legal address { color:#42464c; line-height:1.65; margin:12px 0 0; }
+.legal dl,.legal address { padding:18px 22px; background:var(--niebla); border-radius:10px; }
+.legal dl div+div { margin-top:14px; border-top:1px solid var(--linea); padding-top:14px; }
+.legal dt { font-weight:700; }
+.legal dd { margin-top:3px; }
+.legal article a { color:var(--rojo-osc); text-underline-offset:3px; }
+.legal address { font-style:normal; line-height:1.9; }
+@media(max-width:900px) {
+  .legal { grid-template-columns:minmax(0,1fr); gap:30px; padding-block:24px 56px; }
+  .legal nav { position:static; padding:16px; }
+  .legal dl,.legal address { padding:16px; }
+}

@@ -1,0 +1,66 @@
+.origen { padding-top: 26px; }
+.historia-local, .asesoria-local .contenedor {
+  display: grid;
+  grid-template-columns: 43% 1fr;
+  align-items: center;
+  gap: 5%;
+}
+.historia-local { margin: clamp(30px,3vw,48px) 0; }
+.historia-local h1 {
+  margin: 0;
+  font-size: clamp(3rem,5.4vw,4.8rem);
+  font-stretch: 105%;
+  letter-spacing: -.055em;
+  line-height: .99;
+}
+.historia-local h1 span { color: var(--rojo); }
+.historia-local p, .asesoria-local p {
+  margin: 0;
+  color: var(--suave);
+  line-height: 1.6;
+  font-size: clamp(1rem,1.28vw,1.12rem);
+  text-wrap: pretty;
+}
+.historia-local p:first-child {
+  font-size: clamp(1.1rem,1.6vw,1.38rem);
+  font-weight: 600;
+  line-height: 1.38;
+  color: var(--tinta);
+  margin-bottom: 12px;
+}
+.foto-local {
+  width: 100%;
+  max-width: 877px;
+  height: auto;
+  margin-inline: auto;
+  aspect-ratio: 7 / 4;
+  object-fit: cover;
+  object-position: center 60%;
+  border-radius: var(--radio);
+}
+.visita-local {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 24px;
+  padding: clamp(48px, 5vw, 72px) 0;
+}
+.visita-local > div { display:flex; gap:14px; color:var(--suave); }
+.visita-local > div .icono { color:var(--rojo); }
+.visita-local h2 { font:700 1.1rem/1.35 Archivo,sans-serif; color:var(--tinta); margin:0 0 4px; }
+.visita-local .boton { flex:none; }
+.asesoria-local { background:var(--niebla); padding:clamp(40px,5vw,72px) 0; }
+.asesoria-local h2 { font-size:clamp(1.85rem,3vw,2.65rem); margin:0; text-wrap:balance; line-height:1.12; }
+.asesoria-local .enlace { display:inline-flex; align-items:center; gap:10px; margin-top:16px; }
+.asesoria-local .enlace span { font-size:1.4rem; }
+@media(max-width:950px) {
+  .visita-local { flex-wrap:wrap; }
+  .visita-local > div { flex:1 1 255px; }
+}
+@media(max-width:760px) {
+  .historia-local, .asesoria-local .contenedor { grid-template-columns:1fr; gap:22px; }
+  .historia-local h1 { font-size:clamp(2.55rem,10vw,3.55rem); }
+  .foto-local { aspect-ratio: auto; }
+  .visita-local { padding:40px 0; gap:20px; }
+  .visita-local .boton { width:calc(100% - 76px); }
+}

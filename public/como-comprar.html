@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cómo comprar | Raymundo Motos</title>
+  <meta name="description" content="Cómo comprar una moto en Raymundo Motos desde la web.">
+  <link rel="icon" href="img/favicon.png" type="image/png">
+  <link rel="preload" href="fuentes/archivo.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/estilos.css?v=pie-negro">
+  <link rel="stylesheet" href="css/como-comprar.css">
+  <link rel="stylesheet" href="css/carrito.css?v=1">
+</head>
+<body data-pagina="como-comprar">
+  <div id="cabecera"></div>
+  <main id="contenido">
+    <div class="encabezado-pagina">
+      <div class="contenedor">
+        <ol class="migas"><li><a href="index.html">Inicio</a></li><li>Cómo comprar</li></ol>
+        <div class="guia-intro">
+          <div>
+            <h1>Cómo comprar</h1>
+            <p>Arma tu pedido en la web y coordina el pago y la entrega por WhatsApp.</p>
+          </div>
+          <a class="boton" href="marca.html">Ver catálogo <span aria-hidden="true">→</span></a>
+        </div>
+      </div>
+    </div>
+    <div class="contenedor guia">
+      <ol class="guia-pasos" aria-label="Pasos para hacer tu pedido">
+        <li>
+          <h2>Elige tu moto y el color</h2>
+          <p>Busca por marca, tipo o precio en el <a class="enlace" href="marca.html">catálogo</a>. Abre el modelo que te guste, elige un color disponible y pulsa <strong>Agregar al carrito</strong>.</p>
+        </li>
+        <li>
+          <h2>Revisa tu carrito</h2>
+          <p>Abre el carrito en la parte superior de la página. Comprueba el modelo, el color y la cantidad. Luego pulsa <strong>Hacer mi pedido</strong>.</p>
+        </li>
+        <li>
+          <h2>Genera tu orden en PDF</h2>
+          <p>Completa tus datos y los de entrega. Si recoges en tienda, deja la dirección en blanco. Lee y acepta la política de privacidad y pulsa <strong>Generar mi orden de pedido</strong>.</p>
+          <p>El PDF se descargará en tu celular o computadora.</p>
+        </li>
+        <li>
+          <h2>Envía el PDF por WhatsApp</h2>
+          <p>Pulsa <strong>Enviar por WhatsApp</strong>. En el chat, <strong>adjunta el PDF</strong> desde Descargas y envíalo junto con el mensaje al 900 805 307. Ahí coordinaremos el pago y la entrega.</p>
+        </li>
+      </ol>
+      <aside class="guia-ayuda" aria-labelledby="titulo-ayuda">
+        <h2 id="titulo-ayuda">Pago y recojo en tienda</h2>
+        <section>
+          <h3><span data-guia="tarjeta"></span>Medios de pago</h3>
+          <p>Aceptamos todas las tarjetas. Al generar la orden, aún no se te cobra.</p>
+        </section>
+        <section>
+          <h3><span data-guia="ubicacion"></span>Tienda en Jauja</h3>
+          <p>Calle Héroes de la Breña 389, Jauja, Junín</p>
+          <a class="enlace" href="https://www.google.com/maps/dir/?api=1&amp;destination=Almacenes+Raymundo%2C+Calle+H%C3%A9roes+de+la+Bre%C3%B1a+389%2C+Jauja%2C+Jun%C3%ADn%2C+Per%C3%BA" target="_blank" rel="noopener">Cómo llegar ↗</a>
+        </section>
+        <section>
+          <h3><span data-guia="reloj"></span>Horario de atención</h3>
+          <p>Todos los días de 9:00 a. m. a 10:00 p. m.</p>
+        </section>
+        <div class="guia-contacto">
+          <h3>¿Necesitas ayuda con tu pedido?</h3>
+          <a class="boton boton-whatsapp" href="https://wa.me/51900805307?text=Hola%2C%20necesito%20ayuda%20con%20mi%20pedido." target="_blank" rel="noopener"><span data-guia="whatsapp"></span>Consultar por WhatsApp</a>
+        </div>
+      </aside>
+    </div>
+  </main>
+  <div id="pie"></div>
+  <script src="/api/tienda?op=datos"></script>
+  <script src="js/sitio.js?v=privacidad-1"></script>
+  <script>
+    document.querySelectorAll('[data-guia]').forEach(el => {
+      el.innerHTML = el.dataset.guia === 'whatsapp' ? WHATSAPP_SVG : icono(el.dataset.guia);
+    });
+  </script>
+</body>
+</html>

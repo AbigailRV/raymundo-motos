@@ -1,0 +1,11 @@
+{
+  "dependencies": {
+    "@vercel/blob": "^3.0.1"
+  },
+  "type": "module",
+  "name": "raymundo-motos",
+  "private": true,
+  "engines": {
+    "node": "24.x"
+  }
+}

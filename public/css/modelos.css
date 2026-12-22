@@ -1,0 +1,77 @@
+.modelo {
+  position: relative;
+  min-width: 0;
+  border-radius: 14px;
+  container-type: inline-size;
+}
+.modelo:is(:hover,:focus-within) {
+  border-color: #bebebe;
+  box-shadow: 0 5px 16px rgb(0 0 0 / .06);
+}
+.modelo .tarjeta-nombre { font-size: 1.15rem; line-height: 1.25; overflow-wrap: anywhere; }
+.modelo:hover .tarjeta-nombre { text-decoration: none; }
+.modelo-datos, .modelo-precio, .modelo-tonos {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+.modelo-datos { padding: 16px 16px 0; font-size: .83rem; color: var(--suave); }
+.modelo-datos span:first-child {
+  font-weight: 750;
+  color: var(--tinta);
+  letter-spacing: .05em;
+  text-transform: uppercase;
+  font-size: .8rem;
+}
+.modelo .tarjeta-foto { aspect-ratio: 1.22; padding: 5px 10px 10px; }
+.modelo .tarjeta-cuerpo { padding-bottom: 10px; }
+.modelo-precio { margin-top: auto; padding: 8px 0 13px; }
+.modelo-precio .precio { font-size: 1.28rem; }
+.modelo-precio a {
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none;
+  font-size: .9rem;
+  color: var(--rojo);
+  font-weight: 700;
+}
+.modelo-precio a::after { content: ''; position: absolute; inset: 0; }
+.modelo-precio a:hover { text-decoration: underline; }
+.modelo-precio .icono { width: 16px; height: 16px; }
+.modelo-tonos { border-top: 1px solid var(--linea); padding-top: 9px; }
+.tono-actual { color: var(--suave); font-size: .87rem; }
+.muestras { display: flex; flex-wrap: wrap; margin-left: -6px; }
+.muestras button,.tono-unico {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 38px;
+  padding: 0;
+  background: transparent;
+  border: none;
+}
+.muestras button { position: relative; z-index: 1; border-radius: 50%; }
+.muestras button::before,.tono-unico::before {
+  content: '';
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--tono);
+  box-shadow: inset 0 0 0 1px #0003;
+}
+.muestras button:hover::before { outline: 1px solid #999; outline-offset: 3px; }
+.muestras button[aria-pressed=true]::before { outline: 2px solid #17191c; outline-offset: 3px; }
+@container (max-width: 235px) {
+  .modelo-datos { padding: 12px 10px 0; flex-direction: column; align-items: start; gap: 0; }
+  .modelo .tarjeta-nombre { font-size: 1rem; }
+  .modelo .tarjeta-cuerpo { padding-inline: 10px; }
+  .modelo-precio { flex-direction: column; align-items: start; padding-bottom: 8px; }
+  .modelo-precio .precio { font-size: 1.06rem; }
+  .modelo-tonos { align-items: start; flex-direction: column; gap: 0; padding-top: 4px; }
+  .muestras { margin-inline: -5px; }
+  .muestras button,.tono-unico { width: clamp(24px,22cqw,36px); height: 38px; }
+  .muestras button::before,.tono-unico::before { width: clamp(14px,13cqw,22px); height: clamp(14px,13cqw,22px); }
+  .tono-actual { font-size: .8rem; }
+}

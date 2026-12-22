@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hacer mi pedido | Raymundo Motos</title>
+  <meta name="description" content="Completa tus datos para generar tu orden de pedido en Raymundo Motos.">
+  <link rel="icon" href="img/favicon.png" type="image/png">
+  <link rel="preload" href="fuentes/archivo.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/estilos.css?v=pie-negro">
+  <link rel="stylesheet" href="css/carrito.css?v=1">
+  <link rel="stylesheet" href="css/confirmacion.css">
+</head>
+<body data-pagina="checkout">
+  <div id="cabecera"></div>
+  <main id="contenido">
+    <div class="encabezado-pagina">
+      <div class="contenedor">
+        <ol class="migas"><li><a href="index.html">Inicio</a></li><li>Hacer mi pedido</li></ol>
+        <h1>Hacer mi pedido</h1>
+        <p>Completa tus datos. Generamos tu orden en PDF y la envías por WhatsApp para coordinar el pago y la entrega.</p>
+      </div>
+    </div>
+    <div class="contenedor" id="zona-pedido">
+      <div class="pedido">
+        <form class="formulario" id="formulario" novalidate>
+          <fieldset>
+            <legend>Tus datos</legend>
+            <div class="campos">
+              <label><span>Nombres</span><input class="campo" name="nombre" autocomplete="given-name" required></label>
+              <label><span>Apellidos</span><input class="campo" name="apellidos" autocomplete="family-name" required></label>
+              <label><span>DNI</span><input class="campo" name="dni" inputmode="numeric" maxlength="8" required data-patron="^\d{8}$" data-mensaje="El DNI tiene 8 números"></label>
+              <label><span>Celular o WhatsApp</span><input class="campo" name="telefono" type="tel" inputmode="numeric" autocomplete="tel" maxlength="9" required data-patron="^9\d{8}$" data-mensaje="Escribe un celular de 9 números que empiece con 9"></label>
+              <label class="ancho"><span>Correo electrónico</span><input class="campo" name="correo" type="email" autocomplete="email" required data-patron="^[^\s@]+@[^\s@]+\.[^\s@]+$" data-mensaje="Revisa el correo, falta algo"></label>
+              <label><span>RUC <small>(opcional, para factura)</small></span><input class="campo" name="ruc" inputmode="numeric" maxlength="11" data-patron="^(10|15|17|20)\d{9}$" data-mensaje="El RUC tiene 11 números"></label>
+              <label><span>Razón social <small>(opcional)</small></span><input class="campo" name="empresa" autocomplete="organization"></label>
+            </div>
+          </fieldset>
+          <fieldset>
+            <legend>Entrega</legend>
+            <div class="campos">
+              <label><span>Departamento</span><input class="campo" name="departamento" autocomplete="address-level1" required></label>
+              <label><span>Provincia</span><input class="campo" name="provincia" autocomplete="address-level2" required></label>
+              <label><span>Distrito</span><input class="campo" name="distrito" autocomplete="address-level3" required></label>
+              <label><span>Dirección <small>(opcional si recoges en tienda)</small></span><input class="campo" name="direccion" autocomplete="street-address"></label>
+              <label class="ancho"><span>Referencia <small>(opcional)</small></span><input class="campo" name="referencia"></label>
+              <label class="ancho"><span>Comentarios <small>(opcional)</small></span><textarea class="campo" name="comentarios" rows="3"></textarea></label>
+            </div>
+          </fieldset>
+          <label class="aceptar"><input type="checkbox" name="acepto" required> <span>Leí y acepto la <a href="politicas.html" target="_blank" rel="noopener">política de privacidad y los términos de uso</a>.</span></label>
+          <p class="error" id="error-acepto" hidden>Marca la casilla para continuar.</p>
+          <button class="boton" type="submit">Generar mi orden de pedido</button>
+        </form>
+        <aside class="resumen" aria-labelledby="titulo-resumen">
+          <h2 id="titulo-resumen">Tu pedido</h2>
+          <div id="lineas"></div>
+          <p class="total"><span>Total</span><span class="precio" id="total"></span></p>
+        </aside>
+      </div>
+    </div>
+  </main>
+  <div id="pie"></div>
+  <script src="/api/tienda?op=datos"></script>
+  <script src="js/sitio.js?v=privacidad-1"></script>
+  <script src="js/jspdf.min.js"></script>
+  <script src="js/logo-pedido.js"></script>
+  <script src="js/checkout.js?v=orden-3"></script>
+</body>
+</html>

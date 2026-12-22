@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Catálogo de motos | Raymundo Motos</title>
+  <meta name="description" content="Catálogo de motos eléctricas y a combustión con precios en Raymundo Motos, Jauja.">
+  <link rel="icon" href="img/favicon.png" type="image/png">
+  <link rel="preload" href="fuentes/archivo.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/estilos.css?v=tonos-2">
+  <link rel="stylesheet" href="css/catalogo.css?v=5">
+  <link rel="stylesheet" href="css/modelos.css?v=1">
+  <link rel="stylesheet" href="css/carrito.css?v=1">
+</head>
+<body data-pagina="catalogo">
+  <div id="cabecera"></div>
+  <main id="contenido">
+    <div class="encabezado-pagina">
+      <div class="contenedor">
+        <ol class="migas" id="migas"><li><a href="index.html">Inicio</a></li><li>Catálogo</li></ol>
+        <div class="portada-catalogo">
+          <div class="titulo-catalogo">
+            <img id="logo-marca" alt="" hidden>
+            <h1 id="titulo">Catálogo de motos</h1>
+          </div>
+          <div id="tipos" role="group" aria-label="Tipo de motor">
+            <button type="button" data-tipo="">Todas</button>
+            <button type="button" data-tipo="electrica">Eléctricas</button>
+            <button type="button" data-tipo="combustion">A combustión</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="contenedor catalogo">
+      <div id="lateral">
+        <aside class="filtros" id="filtros" aria-label="Filtros">
+          <div class="fila-filtro">
+            <h2 id="titulo-filtros">Filtros</h2>
+            <button class="limpiar" type="button" id="limpiar">Limpiar todo</button>
+            <button type="button" id="cerrar-filtros" aria-label="Cerrar filtros">×</button>
+          </div>
+          <fieldset class="rango">
+            <legend>Precio máximo</legend>
+            <label class="presupuesto">S/ <input id="monto" type="number" min="0" inputmode="numeric" aria-label="Precio máximo en soles"></label>
+            <input id="precio" type="range" min="0" step="1" aria-label="Ajustar precio máximo">
+            <div class="extremos"><span>S/ 0</span><span id="tope"></span></div>
+          </fieldset>
+          <fieldset>
+            <legend>Marcas</legend>
+            <input type="search" id="buscar-marca" class="campo" placeholder="Buscar marca" aria-label="Buscar marca en la lista">
+            <div id="lista-marcas"></div>
+            <p id="sin-marcas" hidden>Marca no encontrada.</p>
+          </fieldset>
+          <div class="aplicar"><button type="button" id="ver-modelos" class="boton"></button></div>
+        </aside>
+      </div>
+      <dialog id="panel" aria-labelledby="titulo-filtros"></dialog>
+      <section aria-labelledby="titulo">
+        <div class="barra-resultados">
+          <p id="resultados" aria-live="polite"></p>
+          <button class="boton boton-borde filtros-movil" type="button" id="ver-filtros" aria-expanded="false" aria-controls="filtros"></button>
+          <label>
+            <span class="orden-label">Ordenar por</span>
+            <select class="selector" id="orden">
+              <option value="">Marcas variadas</option>
+              <option value="menor">Precio: menor a mayor</option>
+              <option value="mayor">Precio: mayor a menor</option>
+              <option value="nombre">Nombre: A a Z</option>
+            </select>
+          </label>
+        </div>
+        <div id="activos"></div>
+        <div class="rejilla-productos" id="productos"></div>
+        <p class="vacio" id="sin-resultados" hidden>No encontramos coincidencias. Prueba con otra marca o amplía el presupuesto. <button class="limpiar" type="button" id="limpiar-2">Quitar filtros</button></p>
+      </section>
+    </div>
+  </main>
+  <div id="pie"></div>
+  <script src="/api/tienda?op=datos"></script>
+  <script src="js/sitio.js?v=privacidad-1"></script>
+  <script src="js/catalogo.js?v=5"></script>
+</body>
+</html>
