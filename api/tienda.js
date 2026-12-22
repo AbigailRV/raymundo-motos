@@ -32,7 +32,7 @@ export default async function handler(req,res){
       return res.end('const MARCAS = '+JSON.stringify(visibles)+';\nconst BANNERS = '+JSON.stringify(estado.banners.filter(b=>!b.oculto))+';');
     }
     async function guardar(){
-      await put(db,JSON.stringify(estado),{access,contentType:'application/json',allowOverwrite:true,ifMatch:resultado.blob.etag});
+      await put(db,JSON.stringify(estado),{access,contentType:'application/json',allowOverwrite:true,ifMatch:resultado.blob.etag.replace(/^W\//, "")});
     }
     const ahora=Date.now();
     const session=huella(req.cookies[cookie]||'');
