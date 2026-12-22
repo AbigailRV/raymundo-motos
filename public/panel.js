@@ -133,7 +133,7 @@ async function foto(file,max=1200){
   return lienzo.toDataURL('image/jpeg',.88);
 }
 const tonos={rojo:'#d7141a',negro:'#141414',blanco:'#ffffff',azul:'#1455ba',verde:'#128043',amarillo:'#ffcc00',gris:'#888888',plata:'#c0c0c0',naranja:'#ff7514',rosado:'#f6a8bc',rosa:'#f6a8bc',morado:'#8138ab',celeste:'#65c9ed',turquesa:'#1bbeb8',vinotinto:'#78142d',guinda:'#841b39',beige:'#e7d5b9',marron:'#834c32',dorado:'#daae45',violeta:'#8b43df',fucsia:'#db147e',lila:'#b28ddd','azul marino':'#132459','verde militar':'#596342'};
-function pintarMoto(imagen,origen,destino){
+function pintarMoto(imagen,destino){
   const canvas=document.createElement('canvas');
   const escala=Math.min(1,1200/Math.max(imagen.naturalWidth,imagen.naturalHeight));
   canvas.width=Math.round(imagen.naturalWidth*escala);
@@ -143,16 +143,17 @@ function pintarMoto(imagen,origen,destino){
   ctx.drawImage(imagen,0,0,canvas.width,canvas.height);
   const pixels=ctx.getImageData(0,0,canvas.width,canvas.height),d=pixels.data;
   const rgb=hex=>hex.slice(1).match(/../g).map(x=>parseInt(x,16));
-  const base=rgb(origen),meta=rgb(destino);
-  const croma=Math.max(...base)-Math.min(...base);
+  const meta=rgb(destino);
+  const grises=new Uint32Array(256);
   const angulo=(r,g,b)=>Math.atan2(1.73205*(g-b),2*r-g-b);
-  const hue=angulo(...base);
+
   const limitar=x=>Math.max(0,Math.min(1,x));
-  // Buscar la pintura en la foto. El tono elegido solo orienta la detección.
+  // Buscar la pintura en la foto. La detección no depende del color de destino.
   const distancia=(a,b)=>Math.PI-Math.abs(Math.PI-Math.abs(a-b));
   const bins=72,hist=new Float32Array(bins),valores=new Uint32Array(bins*256),cromas=new Uint32Array(bins*256);
   for(let i=0;i<d.length;i+=16){
     const r=d[i],g=d[i+1],b=d[i+2],v=Math.max(r,g,b),s=v-Math.min(r,g,b);
+    if(s<22&&v>25&&v<244&&i>d.length*.2&&i<d.length*.7)grises[v]++;
     if(v<48||s<9)continue;
     const h=angulo(r,g,b);
     const peso=Math.min(3,s/24)*limitar((v-48)/95);
@@ -161,12 +162,12 @@ function pintarMoto(imagen,origen,destino){
     valores[indice*256+v]++;
     cromas[indice*256+s]++;
   }
-  let pico=hue,mejor=0;
+  let pico=0,mejor=0;
   for(let j=0;j<bins;j++){
     const h=j*2*Math.PI/bins-Math.PI;
     let total=0;
     for(let k=-4;k<=4;k++)total+=(5-Math.abs(k))*hist[(j+k+bins)%bins];
-    const score=total*(1+1.6*limitar(1-distancia(h,hue)/1.3));
+    const score=total;
     if(score>mejor){mejor=score;pico=h}
   }
   function percentil(datos,q){
@@ -186,9 +187,15 @@ function pintarMoto(imagen,origen,destino){
   }
   const intensidad=percentil(cromas,.8),referencia=percentil(valores,.75);
   const pastel=intensidad<65;
+  const pigmento=mejor>canvas.width*canvas.height*.004&&intensidad>=14;
+  let gris=120;
+  if(!pigmento){
+    let faltan=grises.reduce((a,b)=>a+b,0)*.70;
+    for(let v=0;v<256;v++)if((faltan-=grises[v])<0){gris=v;break}
+  }
   // Promediar la cromaticidad local para evitar manchas de compresión en pasteles.
   let suave=d;
-  if(pastel&&croma>=20){
+  if(pastel&&pigmento){
     const w=canvas.width,h=canvas.height,radio=Math.min(w-1,h-1,Math.max(1,Math.round(w/400)));
     suave=new Uint8ClampedArray(d);
     const paso=new Uint8ClampedArray(d.length);
@@ -212,7 +219,7 @@ function pintarMoto(imagen,origen,destino){
   for(let i=0;i<d.length;i+=4){
     const r=d[i],g=d[i+1],b=d[i+2],max=Math.max(r,g,b),min=Math.min(r,g,b),sat=max-min;
     let peso,luz,brillo;
-    if(croma>=20){
+    if(pigmento){
       const x=suave[i],y=suave[i+1],z=suave[i+2];
       const fuerza=Math.max(x,y,z)-Math.min(x,y,z);
       if(fuerza<4)continue;
@@ -232,7 +239,7 @@ function pintarMoto(imagen,origen,destino){
       // Evitar el fondo blanco y la zona inferior de las ruedas.
       const y=i/d.length,v=(min+max)/2;
       if(y<.15||y>.76||v<10||v>248||sat>36)continue;
-      const gris=base[0];
+
       peso=limitar((36-sat)/24)*limitar((248-v)/14)*limitar((v-10)/18)*
         limitar(2-Math.abs(v-gris)/(gris<65?44:70));
       luz=limitar(v/Math.max(55,gris));
@@ -249,14 +256,21 @@ function pintarMoto(imagen,origen,destino){
   ctx.putImageData(pixels,0,0);
   return canvas.toDataURL('image/jpeg',.9);
 }
-function actualizarVariantes(){
-  const [base,...otras]=el('variantes').children;
-  for(const fila of otras)if(fila.automatica)fila.generar(base);
+function actualizarVariantes(nuevaFoto=true){
+  const lista=el('variantes');
+  for(const fila of lista.children){
+    if(!fila.automatica)continue;
+    const tono=fila.querySelector('[type=color]');
+    if(nuevaFoto||fila===lista.firstElementChild||!tono.validity.valid||
+       tono.value===lista.firstElementChild.querySelector('[type=color]').value)fila.generar(lista.firstElementChild);
+  }
 }
 function variante(c={}){
   const lista=el('variantes'),principal=!lista.children.length;
   const div=document.createElement('div');div.className='variante';
-  div.automatica=!principal&&(!c.img||!!c.automatica);
+  div.automatica=!c.img||!!c.automatica;
+  div.fuente=document.createElement('img');
+  if(c.original||c.img)div.fuente.src=c.original||c.img;
   div.innerHTML=`<div><img alt="Vista previa" ${c.img?'src="'+esc(c.img)+'"':'hidden'}>
     <label class="subir"><span>${principal?'Foto principal':'Subir foto'}</span><input type="file" accept="image/jpeg,image/png,image/webp" ${principal&&!c.img?'required':''}></label></div>
     <label>Color<input maxlength="60" placeholder="Ej. Rojo" value="${esc(c.nombre===''?'Original':c.nombre??'')}" required></label>
@@ -264,34 +278,53 @@ function variante(c={}){
     <small role="status"></small>`;
   const archivo=div.querySelector('input'),img=div.querySelector('img');
   const tono=div.querySelector('[type=color]'),nombre=div.querySelector('input:not([type])'),estado=div.querySelector('small');
+  const opcion=document.createElement('label');
+  opcion.className='linea';
+  opcion.style.gridColumn='1/-1';
+  opcion.innerHTML='<input type="checkbox"> Usar la foto original sin cambiar el color';
+  div.append(opcion);
+  opcion.hidden=!principal;
+  const sinCambios=opcion.querySelector('input');
+  sinCambios.checked=c.manual===true;
+  sinCambios.onchange=()=>cambiar();
   let revision=0;
   div.generar=async base=>{
     const turno=++revision;
-    const original=base.querySelector('img'),desde=base.querySelector('[type=color]').value;
+    const original=base.fuente,desde=base.querySelector('[type=color]').value;
     img.hidden=true;img.removeAttribute('src');
     const aviso=texto=>{estado.textContent=texto;tono.setCustomValidity(texto)};
     if(!original.hasAttribute('src'))return aviso('Primero sube la foto principal.');
-    if(desde===tono.value)return aviso('Elige un tono distinto al principal.');
+    if(div!==base&&desde===tono.value)return aviso('Elige un tono distinto al principal.');
     aviso('Generando vista previa…');
     try{
       await original.decode();
       if(turno!==revision||!div.isConnected)return;
-      img.src=pintarMoto(original,desde,tono.value);
+      img.src=pintarMoto(original,tono.value);
       img.hidden=false;tono.setCustomValidity('');
       estado.textContent='Color simulado · Revisa la foto antes de guardar.';
     }catch(e){
       if(turno===revision)aviso(e.message.startsWith('Revisa')?e.message:'No se pudo generar. Sube una foto de este color.');
     }
   };
-  function cambiar(){
-    if(div===lista.firstElementChild)actualizarVariantes();
+  function cambiar(nuevaFoto=false){
+    if(div===lista.firstElementChild){
+      div.automatica=!sinCambios.checked;
+      if(!div.automatica){
+        div.cancelar();
+        if(div.fuente.hasAttribute('src')){img.src=div.fuente.src;img.hidden=false}
+      }
+      actualizarVariantes(nuevaFoto);
+    }
     else if(div.automatica)div.generar(lista.firstElementChild);
   }
   nombre.oninput=()=>{
     const valor=normal(nombre.value);
-    if(Object.hasOwn(tonos,valor)){tono.value=tonos[valor];cambiar()}
+    if(Object.hasOwn(tonos,valor)){
+      tono.value=tonos[valor];sinCambios.checked=false;cambiar();
+    }
   };
   tono.oninput=()=>{
+    sinCambios.checked=false;
     const conocido=Object.keys(tonos).find(k=>tonos[k]===tono.value);
     if(!nombre.value.trim()||Object.hasOwn(tonos,normal(nombre.value)))nombre.value=conocido?conocido[0].toUpperCase()+conocido.slice(1):'';
     nombre.placeholder=nombre.value?'Ej. Rojo':'Nombre del color';
@@ -305,8 +338,8 @@ function variante(c={}){
       const src=await foto(file);
       if(file!==archivo.files[0])return;
       revision++;div.automatica=false;tono.setCustomValidity('');estado.textContent='';
-      img.src=src;img.hidden=false;archivo.setCustomValidity('');archivo.required=false;
-      el('error').textContent='';cambiar();
+      div.fuente.src=src;img.src=src;img.hidden=false;archivo.setCustomValidity('');archivo.required=false;
+      el('error').textContent='';cambiar(true);
     }catch(e){archivo.setCustomValidity('Prueba otra foto JPG, PNG o WebP.');archivo.reportValidity()}
   };
   div.querySelector('button').onclick=()=>{
@@ -315,15 +348,17 @@ function variante(c={}){
     div.remove();
     if(primera){
       const base=lista.firstElementChild;
-      base.automatica=false;base.cancelar();
+      if(base.automatica)base.fuente=div.fuente;
+      base.cancelar();
+      base.querySelector('.linea').hidden=false;
       base.querySelector('.subir span').textContent='Foto principal';
-      base.querySelector('input').required=!base.querySelector('img').hasAttribute('src');
+      base.querySelector('input').required=!base.fuente.hasAttribute('src');
       actualizarVariantes();
     }
   };
   div.cancelar=()=>{revision++;tono.setCustomValidity('');estado.textContent=''};
   lista.append(div);
-  if(div.automatica){
+  if(div.automatica&&(!principal||c.img)){
     if(c.img)estado.textContent='Color simulado';
     else {div.generar(lista.firstElementChild);nombre.focus()}
   }
@@ -342,7 +377,7 @@ function editar(m,p,rapido=false){
     <label>Modelo<input id="modelo" required maxlength="90" value="${esc(p?.nombre||'')}"></label></div>
     <div class="par"><label>Tipo<select id="tipo"><option value="combustion">Gasolina</option><option value="electrica">Eléctrica</option></select></label>${precio}</div>
     <label class="linea"><input type="checkbox" id="visible" ${p?.oculto?'':'checked'}> Mostrar en la tienda</label><br>
-    <h3>Colores y fotos</h3><small>Sube la foto principal e indica el color de la moto. Al agregar otro color, escribe su nombre o elige el tono para simularlo. Puedes reemplazar la simulación con una foto real.</small>
+    <h3>Colores y fotos</h3><small>Sube una foto y elige el color principal. La tienda aplica ese tono y los demás colores a partir de la foto original. Revisa las vistas previas antes de guardar.</small>
     <div id="variantes"></div><button type="button" id="otro">＋ Agregar color</button>
     <details><summary>Especificaciones técnicas</summary><div id="detalles"></div><button type="button" id="mas">＋ Agregar característica</button></details>`,
     async()=>{
@@ -350,7 +385,10 @@ function editar(m,p,rapido=false){
       if(rapido)Object.assign(data,{marca:m.id,accion:'precio'});
       else Object.assign(data,{
         marca:el('fabricante').value,nombre:el('modelo').value,tipo:el('tipo').value,oculto:!el('visible').checked,
-        colores:[...campos.querySelectorAll('.variante')].map(div=>({automatica:div.automatica,img:div.querySelector('img').getAttribute('src'),nombre:div.querySelector('input:not([type])').value,hex:div.querySelector('[type=color]').value})),
+        colores:[...campos.querySelectorAll('.variante')].map((div,i)=>({
+          original:i===0&&div.automatica?div.fuente.getAttribute('src'):undefined,
+          manual:i===0&&div.querySelector('[type=checkbox]').checked,
+          automatica:div.automatica,img:div.querySelector('img').getAttribute('src'),nombre:div.querySelector('input:not([type])').value,hex:div.querySelector('[type=color]').value})),
         specs:[...campos.querySelectorAll('.detalle')].map(div=>[...div.querySelectorAll('input')].map(i=>i.value))
       });
       if(!p)for(const id of ['marca','buscar','estado'])el(id).value='';

@@ -29,7 +29,7 @@ export default async function handler(req,res){
     if(lectura){
       const visibles=estado.marcas.filter(m=>!m.oculto).map(m=>({...m,productos:m.productos.filter(p=>!p.oculto)}));
       res.setHeader('Content-Type','application/javascript; charset=utf-8');
-      return res.end('const MARCAS = '+JSON.stringify(visibles)+';\nconst BANNERS = '+JSON.stringify(estado.banners.filter(b=>!b.oculto))+';');
+      return res.end('const MARCAS = '+JSON.stringify(visibles,(k,v)=>k==='original'||k==='manual'?undefined:v)+';\nconst BANNERS = '+JSON.stringify(estado.banners.filter(b=>!b.oculto))+';');
     }
     async function guardar(){
       await put(db,JSON.stringify(estado),{access,contentType:'application/json',allowOverwrite:true,ifMatch:resultado.blob.etag.replace(/^W\//, "")});
