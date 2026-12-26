@@ -23,6 +23,7 @@
   <button data-vista="productos" aria-pressed="true">Catálogo</button>
   <button data-vista="marcas" aria-pressed="false">Marcas</button>
   <button data-vista="banners" aria-pressed="false">Banners</button>
+  <button data-vista="whatsapp" aria-pressed="false">WhatsApp</button>
 </nav>
 <section id="productos">
 <div class="titulo"><h1>Productos</h1><div class="altas"><button id="nueva-marca">＋ Agregar marca</button><button class="principal" id="nuevo">＋ Agregar producto</button></div></div>
@@ -44,6 +45,33 @@
 <div class="titulo"><h1>Banners</h1><button class="principal" id="crear-banner">＋ Agregar banner</button></div>
 <p class="ayuda">El primer banner visible abre la portada. Usa las flechas para cambiar el orden de las promociones.</p>
 <div class="elementos" id="promos"></div>
+</section>
+<section hidden id="whatsapp">
+  <div class="titulo"><h1>Asistente de WhatsApp</h1></div>
+  <section class="wa-config">
+    <strong id="wa-estado">Modo de prueba</strong>
+    <p id="wa-info">Puedes probar respuestas sin enviar mensajes a tus clientes.</p>
+    <button type="button" id="wa-activar" hidden></button>
+  </section>
+  <div class="wa-prueba">
+    <div>
+      <h2>Prueba una conversación</h2>
+      <p>Solo tú ves esta simulación. Usa datos de ejemplo.</p>
+      <div class="wa-ejemplos">
+        <button type="button">¿Cuánto cuesta la GreenLine X6?</button>
+        <button type="button">¿En qué colores viene?</button>
+        <button type="button">Eléctricas hasta S/ 4,500</button>
+        <button type="button">¿Dónde están y a qué hora abren?</button>
+        <button type="button">Quiero hablar con un asesor</button>
+      </div>
+      <small>El asistente consulta el catálogo visible. Si alguien pide un asesor, pausa las respuestas de ese chat durante 24 horas.</small>
+    </div>
+    <div>
+      <div id="wa-chat" role="log" aria-label="Conversación de prueba"></div>
+      <form id="wa-form"><input id="wa-texto" aria-label="Consulta de prueba" placeholder="Escribe como un cliente" required maxlength="800"><button class="principal">Probar</button></form>
+      <button id="wa-reiniciar" type="button">Reiniciar prueba</button>
+    </div>
+  </div>
 </section>
 </div>
 </main>

@@ -1,3 +1,4 @@
+import {responderMoto} from '../lib/asistente.mjs';
 import {consultarMoto} from '../lib/buscador.mjs';
 import { get, put, BlobPreconditionFailedError } from '@vercel/blob';
 import { randomBytes, scryptSync, timingSafeEqual, createHash } from 'node:crypto';
@@ -38,6 +39,8 @@ export default async function handler(req,res){
     const ahora=Date.now();
     const session=huella(req.cookies[cookie]||'');
     const data=req.body;
+    const configurado=!!(process.env.WA_VERIFY_TOKEN&&process.env.WA_APP_SECRET&&process.env.WA_ACCESS_TOKEN&&/^\d+$/.test(process.env.WA_PHONE_ID));
+    const whatsapp=()=>({configurado,activo:configurado&&estado.whatsappActivo===true});
     const sesiones=estado.sesiones;
     for(const [id,hasta] of Object.entries(sesiones))if(hasta<ahora)delete sesiones[id];
     if(op==='entrar'){
@@ -52,6 +55,15 @@ export default async function handler(req,res){
       await guardar();
       res.setHeader('Set-Cookie',cookie+'='+token+'; Path=/; Secure; HttpOnly; SameSite=Strict; Max-Age=28800');
     }else if(!sesiones[session])return error('Inicia sesión.',401);
+    else if(op==='wa-prueba'){
+      if(typeof data.texto!=='string'||!data.texto.trim()||data.texto.length>800)return error('Escribe una consulta breve.');
+      return responder(responderMoto(data.texto,estado.marcas,String(data.modelo||'').slice(0,100)));
+    }else if(op==='wa-control'){
+      if(typeof data.activo!=='boolean'||(data.activo&&!configurado))return error('Falta conectar WhatsApp Business.');
+      estado.whatsappActivo=data.activo;
+      await guardar();
+      return responder({whatsapp:whatsapp()});
+    }
     else if(op==='buscar-moto')return responder(await consultarMoto(data));
     else if(op==='salir'||op==='clave'){
       if(op==='clave'){
@@ -72,7 +84,7 @@ export default async function handler(req,res){
       await guardar();
     }else if(op!=='catalogo')return error('No encontrado.',404);
     const {marcas,banners,version}=estado;
-    return responder({marcas,banners,version});
+    return responder({marcas,banners,version,whatsapp:whatsapp()});
   }catch(e){
     if(e instanceof BlobPreconditionFailedError)return error('Hubo otro cambio. Recarga la página.',409);
     if([400,409].includes(e.status))return error(e.message,e.status);

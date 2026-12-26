@@ -163,3 +163,19 @@ select{padding:8px}
 .vista-web a{color:var(--rojo);text-decoration:underline}
 #aviso-web{font-size:14px}
 @media(max-width:480px){.buscador-moto .consulta{grid-template-columns:1fr}}
+
+.pestanas{flex-wrap:wrap;gap:6px 20px}
+.wa-config,.wa-prueba>div{border:1px solid var(--linea);border-radius:14px;background:white;padding:clamp(16px,3vw,26px)}
+.wa-config{border-left:4px solid var(--rojo)}
+#whatsapp p,#whatsapp small{display:block;line-height:1.5;margin:8px 0;overflow-wrap:anywhere}
+.wa-prueba{display:grid;grid-template-columns:1fr 1.3fr;gap:18px;margin:18px 0}
+.wa-prueba>div{min-width:0}
+.wa-ejemplos{display:grid;gap:7px;margin:20px 0}
+.wa-ejemplos button{text-align:left;font-size:14px}
+#wa-chat{height:300px;overflow:auto;background:var(--niebla);padding:12px;border-radius:10px}
+#wa-chat:empty:before{content:'Selecciona una pregunta o escribe tu consulta.';color:var(--suave)}
+#wa-chat p{background:white;padding:10px 14px;color:var(--tinta);border-radius:12px;max-width:90%;width:fit-content;white-space:pre-wrap}
+#wa-chat .wa-cliente{margin-left:auto;background:#d9f5e4}
+#wa-form{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;margin-top:12px}
+#wa-reiniciar{border:none;color:var(--rojo);padding-left:0}
+@media(max-width:730px){.wa-prueba{grid-template-columns:1fr}.pestanas{gap:4px 12px}.pestanas button{font-size:14px}}
