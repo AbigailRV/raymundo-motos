@@ -145,3 +145,10 @@ select{padding:8px}
 .variante img{width:100%;height:110px;object-fit:contain}
 .variante input[type=color]{cursor:pointer;padding:4px}
 @media(min-width:761px){.variante{grid-template-columns:150px minmax(0,1fr) 70px auto}.variante img{height:145px}}
+
+.resumen-ia{background:var(--niebla);padding:16px;border-radius:12px;display:grid;gap:10px;grid-template-columns:minmax(0,1fr)}
+.resumen-ia textarea{display:block;width:100%;resize:vertical;font:inherit;color:var(--tinta);background:white;border:1px solid #cfd2d6;border-radius:8px;padding:12px;line-height:1.45}
+.resumen-ia textarea:focus{outline:2px solid var(--rojo);outline-offset:1px}
+.resumen-ia>div{display:flex;gap:8px;flex-wrap:wrap}
+#resultado-resumen{font-size:14px;line-height:1.5;overflow-wrap:anywhere}
+#resultado-resumen:empty{display:none}

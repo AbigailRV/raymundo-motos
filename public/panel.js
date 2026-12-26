@@ -366,6 +366,36 @@ function variante(c={}){
     else {div.generar(lista.firstElementChild);nombre.focus()}
   }
 }
+function prepararResumen(){
+  const entrada=el('resumen-moto'),mensaje=el('resultado-resumen'),deshacer=el('deshacer-resumen');
+  const leer=()=>[...el('detalles').children].map(f=>[...f.querySelectorAll('input')].map(i=>i.value));
+  const mostrar=filas=>{el('detalles').replaceChildren();filas.forEach(detalle)};
+  let anterior;
+  el('extraer-resumen').onclick=()=>{
+    if(!entrada.value.trim()){mensaje.textContent='Pega la descripción de la moto para empezar.';entrada.focus();return}
+    const {filas,pendientes}=extraerFicha(entrada.value,marcas);
+    if(!filas.length){mensaje.textContent='No reconocí características. Prueba con datos como «motor de 150 cc, frenos de disco».';return}
+    const actual=leer(),nuevas=actual.map(f=>f.slice()).filter(([k,v])=>k.trim()||v.trim());
+    let cambios=0;
+    for(const [nombre,valor] of filas){
+      const fila=nuevas.find(([k])=>normal(k)===normal(nombre));
+      if(fila&&normal(fila[1])===normal(valor))continue;
+      if(fila)fila[1]=valor;
+      else nuevas.push([nombre,valor]);
+      cambios++;
+    }
+    if(nuevas.length>100){mensaje.textContent='La ficha admite hasta 100 características. Acorta el resumen.';return}
+    if(cambios){
+      anterior=actual;mostrar(nuevas);deshacer.hidden=false;
+    }
+    mensaje.textContent=(cambios?'Campos completados o actualizados ('+cambios+'). Revisa los valores antes de guardar.':'Los datos reconocidos ya están en la ficha.')+
+      (pendientes.length?' Revisa estos fragmentos sin asignar → '+pendientes.join(' · '):'');
+  };
+  deshacer.onclick=()=>{mostrar(anterior);deshacer.hidden=true;mensaje.textContent='Se restauraron los campos anteriores.'};
+  el('detalles').addEventListener('input',()=>deshacer.hidden=true);
+  el('detalles').addEventListener('click',e=>{if(e.target.closest('button'))deshacer.hidden=true});
+  el('mas').onclick=()=>{deshacer.hidden=true;detalle()};
+}
 function detalle([k='',v='']=[]){
   const div=document.createElement('div');div.className='detalle';
   div.innerHTML=`<input placeholder="Ej. Motor" aria-label="Característica" value="${esc(k)}" required maxlength="120"><input placeholder="Ej. 150 cc" aria-label="Valor" value="${esc(v)}" required maxlength="600"><button type="button">Quitar</button>`;
@@ -382,7 +412,15 @@ function editar(m,p,rapido=false){
     <label class="linea"><input type="checkbox" id="visible" ${p?.oculto?'':'checked'}> Mostrar en la tienda</label><br>
     <h3>Colores y fotos</h3><small>Elige un tono para cambiar el color de cada foto. Los colores nuevos usan la foto principal hasta que subas otra. Revisa las vistas previas antes de guardar.</small>
     <div id="variantes"></div><button type="button" id="otro">＋ Agregar color</button>
-    <details><summary>Especificaciones técnicas</summary><div id="detalles"></div><button type="button" id="mas">＋ Agregar característica</button></details>`,
+    <details open><summary>Especificaciones técnicas</summary>
+    <div class="resumen-ia">
+      <label for="resumen-moto">Resumen de la moto</label>
+      <textarea id="resumen-moto" rows="4" maxlength="6000" placeholder="Ej. Motor de 1500 W, batería de 72 V y 28 Ah, autonomía de 65 km y frenos de disco."></textarea>
+      <small>Pega la descripción del proveedor. Se actualizarán los campos que coincidan y se conservarán los demás.</small>
+      <div><button type="button" class="principal" id="extraer-resumen">Completar con IA</button>
+      <button type="button" id="deshacer-resumen" hidden>Deshacer</button></div>
+      <p id="resultado-resumen" role="status"></p>
+    </div><div id="detalles"></div><button type="button" id="mas">＋ Agregar característica</button></details>`,
     async()=>{
       const data={version,id:p?.id,precio:Number(el('monto').value)};
       if(rapido)Object.assign(data,{marca:m.id,accion:'precio'});
@@ -406,7 +444,7 @@ function editar(m,p,rapido=false){
     if(el('variantes').childElementCount>=12){el('error').textContent='Puedes añadir hasta 12 colores.';return}
     variante();
   };
-  el('mas').onclick=()=>detalle();
+  prepararResumen();
 }
 el('nuevo').onclick=()=>editar();
 
