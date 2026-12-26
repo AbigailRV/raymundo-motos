@@ -261,7 +261,7 @@ function actualizarVariantes(nuevaFoto=true){
   for(const fila of lista.children){
     if(!fila.automatica)continue;
     const tono=fila.querySelector('[type=color]');
-    if(nuevaFoto||fila===lista.firstElementChild||!tono.validity.valid||
+    if((nuevaFoto&&!fila.fuente.hasAttribute('src'))||fila===lista.firstElementChild||!tono.validity.valid||
        tono.value===lista.firstElementChild.querySelector('[type=color]').value)fila.generar(lista.firstElementChild);
   }
 }
@@ -270,7 +270,9 @@ function variante(c={}){
   const div=document.createElement('div');div.className='variante';
   div.automatica=!c.img||!!c.automatica;
   div.fuente=document.createElement('img');
-  if(c.original||c.img)div.fuente.src=c.original||c.img;
+  // Las variantes creadas sin foto propia comparten la fuente principal.
+  if(c.original)div.fuente.src=c.original;
+  else if(c.img&&(principal||!c.automatica))div.fuente.src=c.img;
   div.innerHTML=`<div><img alt="Vista previa" ${c.img?'src="'+esc(c.img)+'"':'hidden'}>
     <label class="subir"><span>${principal?'Foto principal':'Subir foto'}</span><input type="file" accept="image/jpeg,image/png,image/webp" ${principal&&!c.img?'required':''}></label></div>
     <label>Color<input maxlength="60" placeholder="Ej. Rojo" value="${esc(c.nombre===''?'Original':c.nombre??'')}" required></label>
@@ -283,14 +285,15 @@ function variante(c={}){
   opcion.style.gridColumn='1/-1';
   opcion.innerHTML='<input type="checkbox"> Usar la foto original sin cambiar el color';
   div.append(opcion);
-  opcion.hidden=!principal;
+  opcion.hidden=!principal&&!div.fuente.hasAttribute('src');
   const sinCambios=opcion.querySelector('input');
   sinCambios.checked=c.manual===true;
   sinCambios.onchange=()=>cambiar();
   let revision=0;
   div.generar=async base=>{
     const turno=++revision;
-    const original=base.fuente,desde=base.querySelector('[type=color]').value;
+    const original=div.fuente.hasAttribute('src')?div.fuente:base.fuente;
+    const desde=base.querySelector('[type=color]').value;
     img.hidden=true;img.removeAttribute('src');
     const aviso=texto=>{estado.textContent=texto;tono.setCustomValidity(texto)};
     if(!original.hasAttribute('src'))return aviso('Primero sube la foto principal.');
@@ -307,14 +310,12 @@ function variante(c={}){
     }
   };
   function cambiar(nuevaFoto=false){
-    if(div===lista.firstElementChild){
-      div.automatica=!sinCambios.checked;
-      if(!div.automatica){
-        div.cancelar();
-        if(div.fuente.hasAttribute('src')){img.src=div.fuente.src;img.hidden=false}
-      }
-      actualizarVariantes(nuevaFoto);
+    div.automatica=!sinCambios.checked;
+    if(!div.automatica){
+      div.cancelar();
+      if(div.fuente.hasAttribute('src')){img.src=div.fuente.getAttribute('src');img.hidden=false}
     }
+    if(div===lista.firstElementChild)actualizarVariantes(nuevaFoto);
     else if(div.automatica)div.generar(lista.firstElementChild);
   }
   nombre.oninput=()=>{
@@ -337,6 +338,8 @@ function variante(c={}){
     try{
       const src=await foto(file);
       if(file!==archivo.files[0])return;
+      opcion.hidden=false;
+      if(div!==lista.firstElementChild)sinCambios.checked=true;
       revision++;div.automatica=false;tono.setCustomValidity('');estado.textContent='';
       div.fuente.src=src;img.src=src;img.hidden=false;archivo.setCustomValidity('');archivo.required=false;
       el('error').textContent='';cambiar(true);
@@ -348,7 +351,7 @@ function variante(c={}){
     div.remove();
     if(primera){
       const base=lista.firstElementChild;
-      if(base.automatica)base.fuente=div.fuente;
+      if(!base.fuente.hasAttribute('src'))base.fuente=div.fuente;
       base.cancelar();
       base.querySelector('.linea').hidden=false;
       base.querySelector('.subir span').textContent='Foto principal';
@@ -377,7 +380,7 @@ function editar(m,p,rapido=false){
     <label>Modelo<input id="modelo" required maxlength="90" value="${esc(p?.nombre||'')}"></label></div>
     <div class="par"><label>Tipo<select id="tipo"><option value="combustion">Gasolina</option><option value="electrica">Eléctrica</option></select></label>${precio}</div>
     <label class="linea"><input type="checkbox" id="visible" ${p?.oculto?'':'checked'}> Mostrar en la tienda</label><br>
-    <h3>Colores y fotos</h3><small>Sube una foto y elige el color principal. La tienda aplica ese tono y los demás colores a partir de la foto original. Revisa las vistas previas antes de guardar.</small>
+    <h3>Colores y fotos</h3><small>Elige un tono para cambiar el color de cada foto. Los colores nuevos usan la foto principal hasta que subas otra. Revisa las vistas previas antes de guardar.</small>
     <div id="variantes"></div><button type="button" id="otro">＋ Agregar color</button>
     <details><summary>Especificaciones técnicas</summary><div id="detalles"></div><button type="button" id="mas">＋ Agregar característica</button></details>`,
     async()=>{
@@ -385,9 +388,9 @@ function editar(m,p,rapido=false){
       if(rapido)Object.assign(data,{marca:m.id,accion:'precio'});
       else Object.assign(data,{
         marca:el('fabricante').value,nombre:el('modelo').value,tipo:el('tipo').value,oculto:!el('visible').checked,
-        colores:[...campos.querySelectorAll('.variante')].map((div,i)=>({
-          original:i===0&&div.automatica?div.fuente.getAttribute('src'):undefined,
-          manual:i===0&&div.querySelector('[type=checkbox]').checked,
+        colores:[...campos.querySelectorAll('.variante')].map(div=>({
+          original:div.automatica?div.fuente.getAttribute('src')||undefined:undefined,
+          manual:div.querySelector('[type=checkbox]').checked,
           automatica:div.automatica,img:div.querySelector('img').getAttribute('src'),nombre:div.querySelector('input:not([type])').value,hex:div.querySelector('[type=color]').value})),
         specs:[...campos.querySelectorAll('.detalle')].map(div=>[...div.querySelectorAll('input')].map(i=>i.value))
       });
