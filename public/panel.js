@@ -22,6 +22,7 @@ async function api(ruta,data={}){
   if(!r.headers.get('content-type')?.includes('application/json')) throw Error('Abre el panel desde el servidor de la tienda.');
   const json=await r.json();
   if(!r.ok) throw Error(json.error);
+  if(ruta==='buscar-moto')return json;
   if(json.marcas){
     marcas=json.marcas;banners=json.banners;version=json.version;
     const filtro=el('marca').value;
@@ -121,7 +122,7 @@ el('clave').onclick=()=>abrir('Cambiar contraseña',`
     if(el('nueva').value!==el('repetida').value)throw Error('Las contraseñas no coinciden.');
     await api('clave',{clave:el('nueva').value});acceso(false);avisar('Contraseña actualizada. Vuelve a ingresar.');
   });
-async function foto(file,max=1200){
+async function foto(file,max=1200,verificarFondo=false){
   if(!file||file.size>20000000)throw Error('Elige una foto de menos de 20 MB.');
   const imagen=await createImageBitmap(file);
   const escala=Math.min(1,max/Math.max(imagen.width,imagen.height));
@@ -130,6 +131,11 @@ async function foto(file,max=1200){
   const ctx=lienzo.getContext('2d');
   ctx.fillStyle='white';ctx.fillRect(0,0,lienzo.width,lienzo.height);
   ctx.drawImage(imagen,0,0,lienzo.width,lienzo.height);imagen.close();
+  if(verificarFondo){
+    const w=lienzo.width,h=lienzo.height;
+    const puntos=[[0,0],[w-1,0],[0,h-1],[w-1,h-1]];
+    if(puntos.some(([x,y])=>ctx.getImageData(x,y,1,1).data.slice(0,3).some(n=>n<242)))return '';
+  }
   return lienzo.toDataURL('image/jpeg',.88);
 }
 const tonos={rojo:'#d7141a',negro:'#141414',blanco:'#ffffff',azul:'#1455ba',verde:'#128043',amarillo:'#ffcc00',gris:'#888888',plata:'#c0c0c0',naranja:'#ff7514',rosado:'#f6a8bc',rosa:'#f6a8bc',morado:'#8138ab',celeste:'#65c9ed',turquesa:'#1bbeb8',vinotinto:'#78142d',guinda:'#841b39',beige:'#e7d5b9',marron:'#834c32',dorado:'#daae45',violeta:'#8b43df',fucsia:'#db147e',lila:'#b28ddd','azul marino':'#132459','verde militar':'#596342'};
@@ -402,11 +408,89 @@ function detalle([k='',v='']=[]){
   div.lastChild.onclick=()=>div.remove();
   el('detalles').append(div);
 }
+function iniciarBusqueda(){
+  const entrada=el('buscar-moto'),boton=el('buscar-web'),resultados=el('coincidencias'),info=el('aviso-web');
+  const vigente=()=>entrada.isConnected&&modal.open;
+  let turno=0;
+  function invalidar(){turno++;resultados.replaceChildren();info.textContent='';boton.disabled=false}
+  entrada.oninput=invalidar;
+  entrada.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();boton.click()}};
+  boton.onclick=async()=>{
+    invalidar();
+    const consulta=entrada.value.trim(),id=turno;
+    if(consulta.length<2){info.textContent='Escribe la marca y el modelo.';entrada.focus();return}
+    boton.disabled=true;info.textContent='Buscando en los catálogos…';
+    try{
+      const {opciones,parcial}=await api('buscar-moto',{consulta});
+      if(!vigente()||id!==turno)return;
+      info.textContent=(parcial?'Una fuente no respondió. ':'')+(opciones.length?'Elige la versión que vendes.':'No hay coincidencias. Prueba con menos palabras o completa la ficha abajo.');
+      for(const item of opciones){
+        const elegir=document.createElement('button');
+        elegir.type='button';
+        elegir.textContent=(item.aproximada?'Similar · ':'')+item.marca.toUpperCase()+' '+item.modelo+' · '+item.fuente;
+        elegir.onclick=async()=>{
+          const actual=++turno;
+          info.textContent='Consultando ficha y foto…';
+          resultados.querySelector('.vista-web')?.remove();
+          try{
+            const ficha=await api('buscar-moto',{consulta,url:item.url});
+            if(!vigente()||turno!==actual)return;
+            let src='';
+            if(ficha.foto)try{
+              const blob=await (await fetch(ficha.foto)).blob();
+              src=await foto(blob,1200,true);
+            }catch{}
+            if(!vigente()||turno!==actual)return;
+            const marca=marcas.find(m=>normal(m.nombre).replace(/[^a-z0-9]/g,'')===item.marca.replaceAll(' ',''));
+            const vista=document.createElement('div');vista.className='vista-web';
+            vista.innerHTML=`<strong>${esc(item.marca.toUpperCase()+' '+item.modelo)}</strong>
+              <span>${ficha.specs.length} características · ${esc(ficha.tipo==='electrica'?'Eléctrica':ficha.tipo?'Gasolina':'Confirma el tipo')}</span>
+              <strong>${ficha.precio?'Precio de referencia · '+esc(ficha.precio):'Sin precio de referencia'}</strong>
+              <a target="_blank" rel="noopener noreferrer" href="${esc(item.url)}">Ver ficha en ${esc(item.fuente)} ↗</a>
+              <small>${src?'Comprueba el color y que puedas usar esta foto antes de publicar.':'Sin foto de fondo blanco disponible. Sube una propia.'}</small>
+              <button type="button" class="principal">Usar esta ficha</button>`;
+            if(src){
+              const imagen=new Image();imagen.src=src;imagen.alt=ficha.nombre;
+              vista.prepend(imagen);
+            }
+            info.textContent=marca?'Revisa la versión. Tú decides el precio de venta.':'Esta marca todavía no está en la tienda. Agrégala en Marcas antes de importar.';
+            const usar=vista.querySelector('button');
+            usar.disabled=!marca;
+            usar.onclick=()=>{
+              if(!vigente()||actual!==turno)return;
+              const filas=el('variantes');
+              if((el('modelo').value||el('detalles').children.length||filas.querySelector('img[src]')||filas.children.length>1||filas.querySelector('input:not([type])').value)&&
+                !confirm('¿Reemplazar el modelo, las fotos y las características del formulario? Se conservará el precio que escribiste.'))return;
+              el('fabricante').value=marca.id;
+              el('modelo').value=ficha.nombre;
+              el('tipo').value=ficha.tipo;
+              el('tipo').required=true;
+              el('detalles').replaceChildren();
+              ficha.specs.forEach(detalle);
+              el('deshacer-resumen').hidden=true;el('resultado-resumen').textContent='';el('resumen-moto').value='';
+              filas.replaceChildren();
+              const nombre=ficha.color||'';
+              const hex=ficha.hex||tonos[normal(nombre).split(/[ /]/)[0]];
+              variante({img:src||undefined,nombre,hex:hex||'#808080',manual:!!src});
+              resultados.replaceChildren(vista);usar.remove();
+              info.textContent='Ficha cargada. Revisa los datos y escribe tu precio antes de guardar.';
+              el('monto').focus();
+            };
+            resultados.prepend(vista);info.scrollIntoView({block:'nearest'});
+          }catch(e){if(vigente()&&turno===actual)info.textContent=e.message}
+        };
+        resultados.append(elegir);
+      }
+    }catch(e){if(vigente()&&turno===id)info.textContent=e.message}
+    finally{if(vigente()&&turno===id)boton.disabled=false}
+  };
+}
 function editar(m,p,rapido=false){
   const precio=`<label>Precio en soles (S/)<input id="monto" type="number" inputmode="numeric" min="1" max="9999999" required value="${p?.precio??''}"></label>`;
   abrir(rapido?'Cambiar precio':p?'Editar producto':'Agregar producto',rapido?
     `<p>${esc(m.nombre)} · ${esc(p.nombre)}</p><br>${precio}`:
-    `<div class="par"><label>Marca<select required id="fabricante" ${p?'disabled':''}><option value="">Elegir marca</option>${opciones()}</select></label>
+    `${p?'':'<section class="resumen-ia buscador-moto"><label for="buscar-moto">Buscar moto en internet</label><div class="consulta"><input type="search" id="buscar-moto" maxlength="90" placeholder="Ej. Hero Hunk 125R"><button type="button" id="buscar-web" class="principal">Buscar</button></div><small>Somos Moto y Oveja Negra Motors · El precio de referencia no se guarda.</small><p id="aviso-web" role="status"></p><div id="coincidencias"></div></section>'}
+    <div class="par"><label>Marca<select required id="fabricante" ${p?'disabled':''}><option value="">Elegir marca</option>${opciones()}</select></label>
     <label>Modelo<input id="modelo" required maxlength="90" value="${esc(p?.nombre||'')}"></label></div>
     <div class="par"><label>Tipo<select id="tipo"><option value="combustion">Gasolina</option><option value="electrica">Eléctrica</option></select></label>${precio}</div>
     <label class="linea"><input type="checkbox" id="visible" ${p?.oculto?'':'checked'}> Mostrar en la tienda</label><br>
@@ -445,6 +529,7 @@ function editar(m,p,rapido=false){
     variante();
   };
   prepararResumen();
+  if(!p)iniciarBusqueda();
 }
 el('nuevo').onclick=()=>editar();
 

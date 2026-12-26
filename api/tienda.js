@@ -1,3 +1,4 @@
+import {consultarMoto} from '../lib/buscador.mjs';
 import { get, put, BlobPreconditionFailedError } from '@vercel/blob';
 import { randomBytes, scryptSync, timingSafeEqual, createHash } from 'node:crypto';
 import { modificar } from '../lib/catalogo.mjs';
@@ -51,6 +52,7 @@ export default async function handler(req,res){
       await guardar();
       res.setHeader('Set-Cookie',cookie+'='+token+'; Path=/; Secure; HttpOnly; SameSite=Strict; Max-Age=28800');
     }else if(!sesiones[session])return error('Inicia sesión.',401);
+    else if(op==='buscar-moto')return responder(await consultarMoto(data));
     else if(op==='salir'||op==='clave'){
       if(op==='clave'){
         const clave=typeof data.clave==='string'?data.clave.trim():'';
