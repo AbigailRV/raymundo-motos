@@ -1,0 +1,34 @@
+.rm-consulta,#rm-chat{position:fixed;right:20px;z-index:31;box-shadow:0 8px 30px #0002}
+.rm-consulta{right:86px;bottom:24px;display:flex;align-items:center;gap:8px;border-radius:30px;padding:0 18px;height:48px;font-weight:700;background:var(--rojo);color:white}
+.rm-consulta:hover,#rm-chat form button:hover{background:var(--rojo-osc)}
+#rm-chat[hidden]{display:none}
+#rm-chat{bottom:88px;width:min(384px,calc(100% - 32px));height:min(555px,calc(100vh - 105px));height:min(555px,calc(100dvh - 105px));display:flex;flex-direction:column;background:white;border-radius:18px;overflow:hidden;font-size:15px;line-height:1.45;border:1px solid var(--linea)}
+#rm-chat .rm-top,#rm-chat form,#rm-chat .rm-asesor{display:flex;align-items:center;gap:10px;padding:12px 16px}
+#rm-chat .rm-top{color:white;background:#000}
+#rm-chat .rm-top img{border-radius:9px}
+#rm-chat .rm-top strong,#rm-chat .rm-top small{display:block}
+#rm-chat .rm-top small{color:#ddd}
+#rm-chat .rm-top button,#rm-chat form button{display:grid;place-items:center;margin-left:auto;width:42px;height:42px;border-radius:50%;color:white;flex:none}
+#rm-chat .rm-top button:hover{background:#333}
+.rm-mensajes{flex:1;overflow-y:auto;overscroll-behavior:contain;padding:16px;background:var(--niebla);overflow-wrap:anywhere}
+#rm-chat p{margin:0}
+#rm-chat .rm-cliente,#rm-chat .rm-respuesta{width:fit-content;max-width:92%;background:white;border-radius:14px 14px 14px 3px;margin:0 0 12px;padding:12px 14px}
+#rm-chat .rm-cliente{margin-left:auto;background:#252525;color:#fff;border-radius:14px 14px 3px 14px}
+#rm-chat .rm-respuesta img{width:100%;height:112px;object-fit:contain}
+#rm-chat .rm-respuesta a{display:block;color:var(--rojo);font-weight:700;margin:8px 0}
+.rm-preguntas{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+#rm-chat .rm-preguntas button,#rm-chat .rm-respuesta button{border:1px solid var(--linea);font-size:14px;color:var(--rojo-osc);background:white;font-weight:600;border-radius:16px;min-height:38px;padding:7px 12px;text-align:left}
+#rm-chat .rm-respuesta button{width:100%;margin:4px 0;border-radius:8px}
+#rm-chat .rm-preguntas button:hover,#rm-chat .rm-respuesta button:hover{border-color:var(--rojo)}
+#rm-chat input{width:100%;min-width:0;border:1px solid #ccc;padding:10px 12px;border-radius:10px;font-size:16px}
+#rm-chat form button{background:var(--rojo)}
+#rm-chat .rm-asesor{color:#126b3d;font-size:14px;font-weight:700;justify-content:center;border-top:1px solid var(--linea)}
+@media(max-width:520px),(max-height:550px){
+  #rm-chat{inset:auto 8px 8px auto;width:min(384px,calc(100% - 16px));height:min(555px,calc(100dvh - 16px));z-index:45}
+  .rm-consulta[aria-expanded=true],body:has(#rm-chat:not([hidden])) .flotante-whatsapp{visibility:hidden}
+  #rm-chat .rm-top,#rm-chat form,#rm-chat .rm-asesor{padding:8px 12px}
+}
+button.rm-consulta,#rm-chat button{border:0}
+#rm-chat .rm-top button{background:transparent}
+#rm-chat .rm-top button:hover{background:#333}
+#rm-chat .rm-top,#rm-chat form,#rm-chat .rm-asesor{flex-shrink:0}

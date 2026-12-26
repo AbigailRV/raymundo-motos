@@ -58,7 +58,7 @@ export default async function handler(req,res){
         if(!(edad>=-60000&&edad<dia-60000))continue;
         if(!humano&&(m.type!=='text'||!m.text?.body?.trim()))continue;
         tienda??=(await leer('raymundo/tienda.json'))?.valor;
-        if(!tienda?.whatsappActivo)return fin(200);
+        if(!tienda||process.env.WA_ENABLED!=='true')return fin(200);
         const texto=await reservar(firma(secreto,m.id),firma(secreto,contacto),m.text?.body?.slice(0,1500),tienda.marcas,humano);
         if(!texto)continue;
         const r=await fetch('https://graph.facebook.com/'+version+'/'+telefono+'/messages',{

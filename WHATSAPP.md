@@ -1,13 +1,13 @@
 # WhatsApp de Raymundo Motos
 
-En /admin → WhatsApp se pueden probar consultas sin enviar mensajes. El asistente usa ejemplos de atención en español y el catálogo visible. El interruptor de respuestas reales permanece apagado hasta que un administrador lo activa.
+En la portada, el botón Asistente abre el chat web. Usa el catálogo público en el navegador sin enviar consultas al servidor. El enlace a WhatsApp abre un mensaje para que el cliente lo revise y lo envíe. La automatización dentro de WhatsApp es independiente y está desactivada por defecto.
 
 ## Conexión con Meta
 
 1. Comprueba con el titular si ya está conectado a la plataforma. Para mantener la aplicación del celular, usa el [alta compatible con coexistencia](https://developers.facebook.com/documentation/business-messaging/whatsapp/embedded-signup/onboarding-business-app-users) cuando Meta la ofrezca. Detén el proceso si solicita eliminar o desconectar la cuenta. Esta implementación requiere acceso directo a los eventos y a la API de Meta. Un proveedor con API propia puede requerir adaptación.
 2. Configura en Vercel, solo en el entorno Production, las variables de servidor indicadas abajo. No compartas claves por chat ni las guardes en el repositorio. Vuelve a desplegar después de cambiarlas.
 3. En la aplicación de Meta configura la URL https://raymundo-motos.vercel.app/api/whatsapp con el valor de WA_VERIFY_TOKEN. Suscribe la aplicación a la cuenta de WhatsApp Business y al campo messages. Para detectar respuestas manuales desde el celular, suscribe también smb_message_echoes si está disponible.
-4. Confirma que el identificador corresponde a la tienda y que el titular quiere activar el servicio. Prueba primero el panel. Activa las respuestas y verifica desde un número de prueba autorizado. Si hay respuestas duplicadas revisa los saludos y mensajes de ausencia de la aplicación. Puedes pausar el asistente en cualquier momento.
+4. Confirma que el identificador corresponde a la tienda y que el titular quiere activar el servicio. Configura WA_ENABLED en true únicamente cuando esté listo y vuelve a desplegar. Activa las respuestas y verifica desde un número de prueba autorizado. Si hay respuestas duplicadas revisa los saludos y mensajes de ausencia de la aplicación. Para pausar las respuestas por WhatsApp, elimina WA_ENABLED y vuelve a desplegar.
 
 | Variable | Valor |
 | --- | --- |

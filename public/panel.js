@@ -12,7 +12,7 @@ function avisar(m){
 function acceso(activo){
   login.hidden=activo;
   for(const id of ['clave','salir','lista']) el(id).hidden=!activo;
-  if(!activo){reiniciarWa();modal.close();login.reset();marcas=[];el('filas').replaceChildren()}
+  if(!activo){modal.close();login.reset();marcas=[];el('filas').replaceChildren()}
 }
 async function api(ruta,data={}){
   const body=JSON.stringify(data);
@@ -22,8 +22,7 @@ async function api(ruta,data={}){
   if(!r.headers.get('content-type')?.includes('application/json')) throw Error('Abre el panel desde el servidor de la tienda.');
   const json=await r.json();
   if(!r.ok) throw Error(json.error);
-  if(json.whatsapp)estadoWa(json.whatsapp);
-  if(ruta==='buscar-moto'||ruta==='wa-prueba'||ruta==='wa-control')return json;
+  if(ruta==='buscar-moto')return json;
   if(json.marcas){
     marcas=json.marcas;banners=json.banners;version=json.version;
     const filtro=el('marca').value;
@@ -686,47 +685,4 @@ function pintarLista(destino,lista,promo){
     destino.append(fila);
   });
 }
-
-let waModelo='',waPausa=false,waActiva=false;
-function estadoWa({configurado,activo}){
-  waActiva=activo;
-  el('wa-estado').textContent=activo?'Respuestas activadas':configurado?'Respuestas en pausa':'Modo de prueba';
-  el('wa-info').textContent=configurado?'Comprueba la conexión en Meta. La prueba del panel no envía mensajes reales.':'Falta conectar WhatsApp Business con Meta. Las pruebas no envían mensajes reales.';
-  el('wa-activar').hidden=!configurado;
-  el('wa-activar').textContent=activo?'Pausar respuestas':'Activar respuestas';
-}
-el('wa-activar').onclick=async()=>{
-  if(!waActiva&&!confirm('¿Activar respuestas a mensajes reales de WhatsApp?'))return;
-  try{await api('wa-control',{activo:!waActiva})}catch(e){avisar(e.message)}
-};
-function reiniciarWa(){
-  waModelo='';waPausa=false;el('wa-chat').replaceChildren();el('wa-texto').value='';
-}
-el('wa-reiniciar').onclick=reiniciarWa;
-const chatWa=el('wa-chat');
-function lineaWa(texto,cliente=false){
-  const p=document.createElement('p');p.textContent=texto;
-  if(cliente)p.className='wa-cliente';
-  chatWa.append(p);chatWa.scrollTop=chatWa.scrollHeight;
-}
-el('wa-form').onsubmit=async e=>{
-  e.preventDefault();
-  const input=el('wa-texto'),texto=input.value.trim();
-  if(!texto||input.disabled)return;
-  if(waPausa){avisar('Reinicia la prueba para simular otra conversación.');return}
-  input.disabled=true;
-  lineaWa(texto,true);
-  const ultima=chatWa.lastChild;
-  try{
-    const r=await api('wa-prueba',{texto,modelo:waModelo});
-    if(!ultima.isConnected)return;
-    waModelo=r.modelo;waPausa=!!r.pausa;lineaWa(r.texto);input.value='';
-  }catch(err){avisar(err.message)}
-  finally{input.disabled=false;input.focus()}
-};
-for(const b of document.querySelectorAll('.wa-ejemplos button'))b.onclick=()=>{
-  if(el('wa-texto').disabled)return;
-  el('wa-texto').value=b.textContent;el('wa-form').requestSubmit();
-};
-
 api('catalogo').catch(e=>{acceso(false);if(e.message!=='Inicia sesión.')avisar(e.message)});
