@@ -78,7 +78,7 @@ if (!hallado) {
         <div class="marca-ficha"><a class="tile-marca" href="marca.html?marca=${marca.id}"><img src="${marca.logo}" alt="Ver más motos ${escapar(marca.nombre)}" width="150" height="35"></a>
           <span>${producto.tipo === 'electrica' ? 'Eléctrica' : 'A combustión'}</span>
         </div>
-        <h1>${escapar(producto.nombre)}</h1>
+        <div class="titulo-con-etiqueta"><h1>${escapar(producto.nombre)}</h1>${insigniaProducto(producto.etiqueta)}</div>
         <p class="ficha-precio">${soles(producto.precio)}</p>
         ${resumen ? `<dl class="claves">${resumen}</dl>` : ''}
         <fieldset class="elegir-color">

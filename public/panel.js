@@ -80,14 +80,16 @@ function listar(){
   for(const m of marcas){
     if(el('marca').value&&m.id!==el('marca').value)continue;
     for(const p of m.productos){
-      if(!palabras.every(q=>normal(m.nombre+' '+p.nombre).includes(q)))continue;
+      if(!palabras.every(q=>normal(m.nombre+' '+p.nombre+' '+(p.etiqueta?.texto||'')).includes(q)))continue;
       if(el('estado').value&&el('estado').value!==((p.oculto||m.oculto)?'oculto':'visible'))continue;
       const fila=document.createElement('div');fila.className='fila';
       fila.innerHTML=`<img src="${esc(p.colores[0].img)}" alt="" loading="lazy">
-        <div><strong>${esc(p.nombre)}</strong><small>${esc(m.nombre)} · ${p.tipo==='electrica'?'Eléctrica':'Gasolina'}</small></div>
+        <div><strong>${esc(p.nombre)}</strong><small>${esc(m.nombre)} · ${p.tipo==='electrica'?'Eléctrica':'Gasolina'}</small>
+          <button class="editar-etiqueta" aria-label="Editar etiqueta de ${esc(p.nombre)}">${insigniaProducto(p.etiqueta)||'＋ Etiqueta'}</button></div>
         <span class="estado ${p.oculto||m.oculto?'oculto':''}">${m.oculto?'Marca oculta':p.oculto?'Oculto':'Visible'}</span>
         <button class="precio" aria-label="Cambiar precio de ${esc(p.nombre)}" title="Cambiar precio">S/ ${p.precio.toLocaleString('en-US')}<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 21l1-5L17 3l4 4L8 20zM14 6l4 4"/></svg></button>
         <button>Editar</button>`;
+      fila.querySelector('.editar-etiqueta').onclick=()=>cambiarEtiqueta(m,p);
       fila.querySelector('.precio').onclick=()=>editar(m,p,true);
       fila.lastElementChild.onclick=()=>editar(m,p);
       const editarBtn=fila.lastElementChild;
@@ -549,6 +551,50 @@ function iniciarBusqueda(){
     finally{if(vigente()&&turno===id)boton.disabled=false}
   };
 }
+const sugerenciasEtiqueta=['Nueva','Promoción','Últimas unidades','Más vendida','Nuevo ingreso','Oferta limitada','Exclusiva','Destacada'];
+const paletaEtiqueta=[
+  ['Rojo','#d7141a'],['Amarillo','#ffcd18'],['Naranja','#ff7714'],['Fucsia','#c90065'],
+  ['Violeta','#7532d9'],['Azul','#1455ce'],['Verde','#05784b'],['Negro','#111111']
+];
+function editorEtiqueta(){
+  return '<section class="editor-etiqueta" aria-label="Etiqueta del producto">'+
+    '<div class="cabecera-etiqueta"><h3>Etiqueta del producto</h3><button type="button" id="quitar-etiqueta">Quitar</button></div>'+
+    '<div class="sugerencias-etiqueta">'+sugerenciasEtiqueta.map(s=>'<button type="button" aria-pressed="false">'+s+'</button>').join('')+'</div>'+
+    '<label>Texto de la etiqueta<input id="texto-etiqueta" maxlength="28" placeholder="Elige una sugerencia o escribe tu texto"></label>'+
+    '<div class="paleta-etiqueta">'+paletaEtiqueta.map(([nombre,color])=>'<button type="button" data-fondo="'+color+'" style="--fondo:'+color+'" title="'+nombre+'" aria-label="'+nombre+'" aria-pressed="false"></button>').join('')+
+    '<label>Otro color<input type="color" id="color-etiqueta"></label></div>'+
+    '<div class="previa-etiqueta">Vista previa <output id="vista-etiqueta"></output></div></section>';
+}
+function leerEtiqueta(){
+  const texto=el('texto-etiqueta').value.trim();
+  return texto?{texto,color:el('color-etiqueta').value}:null;
+}
+function prepararEtiqueta(etiqueta){
+  const texto=el('texto-etiqueta'),color=el('color-etiqueta'),quitar=el('quitar-etiqueta');
+  texto.value=etiqueta?.texto||'';
+  color.value=etiqueta?.color||paletaEtiqueta[0][1];
+  const sugerencias=campos.querySelectorAll('.sugerencias-etiqueta button');
+  const tonos=campos.querySelectorAll('[data-fondo]');
+  function mostrar(){
+    const actual=leerEtiqueta();
+    el('vista-etiqueta').innerHTML=insigniaProducto(actual)||'Sin etiqueta';
+    quitar.hidden=!actual;
+    for(const btn of sugerencias)btn.setAttribute('aria-pressed',btn.textContent===actual?.texto);
+    for(const btn of tonos)btn.setAttribute('aria-pressed',btn.dataset.fondo===color.value);
+  }
+  for(const btn of sugerencias)btn.onclick=()=>{texto.value=btn.textContent;mostrar()};
+  for(const btn of tonos)btn.onclick=()=>{color.value=btn.dataset.fondo;mostrar()};
+  quitar.onclick=()=>{texto.value='';mostrar();texto.focus()};
+  texto.oninput=color.oninput=mostrar;
+  mostrar();
+}
+function cambiarEtiqueta(m,p){
+  abrir(m.nombre+' · '+p.nombre,editorEtiqueta(),async()=>{
+    await api('guardar',{version,marca:m.id,id:p.id,accion:'etiqueta',etiqueta:leerEtiqueta()});
+    avisar('Etiqueta actualizada.');
+  });
+  prepararEtiqueta(p.etiqueta);
+}
 function editar(m,p,rapido=false){
   const precio=`<label>Precio en soles (S/)<input id="monto" type="number" inputmode="numeric" min="1" max="9999999" required value="${p?.precio??''}"></label>`;
   abrir(rapido?'Cambiar precio':p?'Editar producto':'Agregar producto',rapido?
@@ -558,6 +604,7 @@ function editar(m,p,rapido=false){
     <label>Modelo<input id="modelo" required maxlength="90" value="${esc(p?.nombre||'')}"></label></div>
     <div class="par"><label>Tipo<select id="tipo"><option value="combustion">Gasolina</option><option value="electrica">Eléctrica</option></select></label>${precio}</div>
     <label class="linea"><input type="checkbox" id="visible" ${p?.oculto?'':'checked'}> Mostrar en la tienda</label><br>
+    ${editorEtiqueta()}
     <h3>Colores y fotos</h3><small>Elige un tono para cambiar el color de cada foto. Los colores nuevos usan la foto principal hasta que subas otra. Revisa las vistas previas antes de guardar.</small>
     <div id="variantes"></div><button type="button" id="otro">＋ Agregar color</button>
     <details open><summary>Especificaciones técnicas</summary>
@@ -573,7 +620,7 @@ function editar(m,p,rapido=false){
       const data={version,id:p?.id,precio:Number(el('monto').value)};
       if(rapido)Object.assign(data,{marca:m.id,accion:'precio'});
       else Object.assign(data,{
-        marca:el('fabricante').value,nombre:el('modelo').value,tipo:el('tipo').value,oculto:!el('visible').checked,
+        etiqueta:leerEtiqueta(),marca:el('fabricante').value,nombre:el('modelo').value,tipo:el('tipo').value,oculto:!el('visible').checked,
         colores:[...campos.querySelectorAll('.variante')].map(div=>({
           original:div.automatica?div.fuente.getAttribute('src')||undefined:undefined,
           manual:div.querySelector('[type=checkbox]').checked,
@@ -584,6 +631,7 @@ function editar(m,p,rapido=false){
       await api('guardar',data);avisar('Cambios guardados en la tienda.');
     });
   if(rapido){el('monto').select();return}
+  prepararEtiqueta(p?.etiqueta);
   el('fabricante').value=m?.id||el('marca').value;
   el('tipo').value=p?.tipo||'combustion';
   (p?.colores||[{}]).forEach(variante);

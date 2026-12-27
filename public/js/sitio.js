@@ -77,7 +77,7 @@ function tarjetaProducto({ marca, producto }) {
     <div class="modelo-datos"><span>${escapar(marca.nombre)}</span><span>${producto.tipo === 'electrica' ? 'Eléctrica' : 'Combustión'}</span></div>
     <div class="tarjeta-foto"><img src="${foto.img}" alt="${modelo} · ${nombre}" loading="lazy" width="300" height="300"></div>
     <div class="tarjeta-cuerpo">
-      <h3 class="tarjeta-nombre">${modelo}</h3>
+      <div class="titulo-con-etiqueta"><h3 class="tarjeta-nombre">${modelo}</h3>${insigniaProducto(producto.etiqueta)}</div>
       <div class="modelo-precio"><span class="precio">${soles(producto.precio)}</span>
         <a href="${enlace}" aria-label="Ver ficha de ${modelo}">Ver ficha ${icono('derecha')}</a>
       </div>

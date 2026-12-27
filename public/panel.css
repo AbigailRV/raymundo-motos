@@ -186,3 +186,17 @@ select{padding:8px}
 .colores-web figure{margin:0;display:grid;justify-items:center;align-content:center;text-align:center;border:1px solid #e0e3e7;border-radius:8px;padding:6px;overflow-wrap:anywhere}
 .colores-web figcaption{font-weight:600;font-size:14px}
 .colores-web small{font-size:12px}
+.fila .editar-etiqueta{display:block;max-width:100%;border:0;min-height:32px;padding:4px 0;font-size:14px;color:var(--rojo);text-align:left}
+.editar-etiqueta:hover{text-decoration:underline}
+.editor-etiqueta{display:grid;gap:14px;margin:4px 0 20px;padding:16px;border:1px solid var(--linea);border-radius:12px;min-width:0}
+.cabecera-etiqueta,.sugerencias-etiqueta,.paleta-etiqueta,.previa-etiqueta{display:flex;flex-wrap:wrap;align-items:center;gap:7px}
+.cabecera-etiqueta,.previa-etiqueta{justify-content:space-between;min-height:32px}
+#quitar-etiqueta{border:0;min-height:32px;padding:3px;color:var(--rojo);font-size:14px}
+.sugerencias-etiqueta button{min-height:34px;font-size:14px;border-radius:20px;padding:6px 12px}
+.sugerencias-etiqueta button[aria-pressed=true]{background:var(--tinta);color:white;border-color:var(--tinta)}
+.paleta-etiqueta button{border-radius:50%;background:var(--fondo);border:3px solid white;width:34px;min-height:34px;padding:0}
+.paleta-etiqueta button[aria-pressed=true]{box-shadow:0 0 0 2px var(--tinta)}
+.paleta-etiqueta label{display:flex;align-items:center;gap:8px;font-size:14px;margin-left:auto}
+#color-etiqueta{width:46px;min-height:36px;height:36px;cursor:pointer}
+.previa-etiqueta{border-top:1px solid var(--linea);padding-top:12px;font-size:14px;color:var(--suave)}
+#vista-etiqueta{max-width:100%}
