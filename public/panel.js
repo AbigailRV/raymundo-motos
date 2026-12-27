@@ -457,7 +457,7 @@ function iniciarBusqueda(){
     try{
       const {opciones,parcial}=await api('buscar-moto',{consulta});
       if(!vigente()||id!==turno)return;
-      info.textContent=(parcial?'Una fuente no respondió. ':'')+(opciones.length?'Elige la versión que vendes.':'No hay coincidencias. Prueba con menos palabras o completa la ficha abajo.');
+      info.textContent=(parcial?'No se pudo consultar alguna fuente. ':'')+(opciones.length?'Elige la versión que vendes.':'No hay coincidencias. Prueba con menos palabras o completa la ficha abajo.');
       for(const item of opciones){
         const elegir=document.createElement('button');
         elegir.type='button';
@@ -478,7 +478,7 @@ function iniciarBusqueda(){
             const marca=marcas.find(m=>normal(m.nombre).replace(/[^a-z0-9]/g,'')===item.marca.replaceAll(' ',''));
             const vista=document.createElement('div');vista.className='vista-web';
             vista.innerHTML=`<strong>${esc(item.marca.toUpperCase()+' '+item.modelo)}</strong>
-              <span>${ficha.specs.length} características · ${esc(ficha.tipo==='electrica'?'Eléctrica':ficha.tipo?'Gasolina':'Confirma el tipo')}</span>
+              <span>${ficha.specs.length?ficha.specs.length+' características':'Completa las especificaciones a mano'} · ${esc(ficha.tipo==='electrica'?'Eléctrica':ficha.tipo?'Gasolina':'Confirma el tipo')}</span>
               <strong>${ficha.precio?'Precio de referencia · '+esc(ficha.precio):'Sin precio de referencia'}</strong>
               <a target="_blank" rel="noopener noreferrer" href="${esc(item.url)}">Ver ficha en ${esc(item.fuente)} ↗</a>
               <small>${src?'Comprueba el color y que puedas usar esta foto antes de publicar.':'Sin foto de fondo blanco disponible. Sube una propia.'}</small>
@@ -523,7 +523,7 @@ function editar(m,p,rapido=false){
   const precio=`<label>Precio en soles (S/)<input id="monto" type="number" inputmode="numeric" min="1" max="9999999" required value="${p?.precio??''}"></label>`;
   abrir(rapido?'Cambiar precio':p?'Editar producto':'Agregar producto',rapido?
     `<p>${esc(m.nombre)} · ${esc(p.nombre)}</p><br>${precio}`:
-    `${p?'':'<section class="resumen-ia buscador-moto"><label for="buscar-moto">Buscar moto en internet</label><div class="consulta"><input type="search" id="buscar-moto" maxlength="90" placeholder="Ej. Hero Hunk 125R"><button type="button" id="buscar-web" class="principal">Buscar</button></div><small>Somos Moto y Oveja Negra Motors · El precio de referencia no se guarda.</small><p id="aviso-web" role="status"></p><div id="coincidencias"></div></section>'}
+    `${p?'':'<section class="resumen-ia buscador-moto"><label for="buscar-moto">Buscar moto en internet</label><div class="consulta"><input type="search" id="buscar-moto" maxlength="90" placeholder="Ej. Davest X7"><button type="button" id="buscar-web" class="principal">Buscar</button></div><small>Motos Davest, Somos Moto y Oveja Negra Motors · El precio de referencia no se guarda.</small><p id="aviso-web" role="status"></p><div id="coincidencias"></div></section>'}
     <div class="par"><label>Marca<select required id="fabricante" ${p?'disabled':''}><option value="">Elegir marca</option>${opciones()}</select></label>
     <label>Modelo<input id="modelo" required maxlength="90" value="${esc(p?.nombre||'')}"></label></div>
     <div class="par"><label>Tipo<select id="tipo"><option value="combustion">Gasolina</option><option value="electrica">Eléctrica</option></select></label>${precio}</div>
