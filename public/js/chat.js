@@ -12,11 +12,11 @@ chat.hidden=true;
 chat.setAttribute('aria-labelledby','rm-titulo');
 chat.innerHTML=`
   <div class="rm-top"><img src="img/favicon.png" width="38" height="38" alt="">
-    <div><strong id="rm-titulo">Raymundo Motos</strong><small>Asistente virtual</small></div>
+    <div><strong id="rm-titulo">Raymundo Motos</strong><small>Asistente con IA</small></div>
     <button type="button" aria-label="Cerrar asistente">${icono('cerrar')}</button>
   </div>
   <div class="rm-mensajes" role="log" aria-label="Conversación con el asistente">
-    <p class="rm-respuesta">¡Hola! ¿Qué moto buscas? Dime el modelo o cuánto quieres gastar y te muestro opciones.</p>
+    <p class="rm-respuesta">¡Hola! ¿Qué moto buscas? Cuéntame cómo la usarás y tu presupuesto. Uso IA para orientarte. Evita compartir datos personales.</p>
     <div class="rm-preguntas">
       <button type="button">Ver motos eléctricas</button>
       <button type="button">Motos hasta S/ 4,000</button>
@@ -68,7 +68,10 @@ async function preguntar(texto){
   log.append(pregunta);
   const r=responderMoto(texto,MARCAS,modelo);
   const abierta=/^(¡Hola!|No encontré ese modelo)/.test(r.texto)||/recomiend|conviene|aconsej|qué opinas|para trabajar|para viajar|principiante|subidas|pendientes/i.test(texto);
-  if(globalThis.LanguageModel&&abierta&&!r.pausa&&!r.texto.includes('presupuesto.')){
+  const online=location.protocol==='https:'&&typeof window.fetch==='function';
+  const directa=/^(¡?hola[.! ]*|gracias[.! ]*|sí|si|precio|colores|ver motos eléctricas|motos hasta S. 4,000|ubicación y horarios)$/i.test(texto)
+    ||r.texto.includes('más que tu presupuesto')||(!abierta&&r.modelo&&r.texto.includes('producto.html')&&texto.split(' ').length<=4);
+  if(!r.pausa&&!directa&&(online||globalThis.LanguageModel&&abierta)){
     const espera=document.createElement('p');
     espera.className='rm-respuesta';
     espera.textContent='Consultando…';
@@ -78,10 +81,18 @@ async function preguntar(texto){
     const controles=chat.querySelectorAll('form button,.rm-mensajes button');
     controles.forEach(b=>b.disabled=true);
     try{
-      const respuestaIA=await orientar(texto,r.texto);
-      if(respuestaIA)r.texto=respuestaIA;
+      if(online){
+        const res=await fetch('/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},
+          body:JSON.stringify({texto,modelo,historial}),signal:AbortSignal.timeout(17000)});
+        if(!res.ok)throw new Error('IA no disponible');
+        const datos=await res.json();
+        if(datos.texto){r.texto=datos.texto;r.modelo=datos.modelo}
+      }else{
+        const respuestaIA=await orientar(texto,r.texto);
+        if(respuestaIA)r.texto=respuestaIA;
+      }
     }catch{
-      // El modelo integrado puede no estar disponible en este dispositivo.
+      if(abierta&&r.texto.startsWith('¡Hola!'))r.texto='La IA no está disponible en este momento. Puedo buscar por modelo, marca o presupuesto.';
     }finally{
       espera.remove();
       controles.forEach(b=>b.disabled=false);
