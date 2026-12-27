@@ -464,7 +464,7 @@ function iniciarBusqueda(){
         elegir.textContent=(item.aproximada?'Similar · ':'')+item.marca.toUpperCase()+' '+item.modelo+' · '+item.fuente;
         elegir.onclick=async()=>{
           const actual=++turno;
-          info.textContent='Consultando ficha y foto…';
+          info.textContent='Leyendo especificaciones técnicas y foto…';
           resultados.querySelector('.vista-web')?.remove();
           try{
             const ficha=await api('buscar-moto',{consulta,url:item.url});
@@ -483,6 +483,12 @@ function iniciarBusqueda(){
               <a target="_blank" rel="noopener noreferrer" href="${esc(item.url)}">Ver ficha en ${esc(item.fuente)} ↗</a>
               <small>${src?'Comprueba el color y que puedas usar esta foto antes de publicar.':'Sin foto de fondo blanco disponible. Sube una propia.'}</small>
               <button type="button" class="principal">Usar esta ficha</button>`;
+            if(ficha.pdf){
+              const pdf=document.createElement('a');
+              pdf.href=ficha.pdf;pdf.target='_blank';pdf.rel='noopener noreferrer';
+              pdf.textContent='Ver ficha técnica en PDF ↗';
+              vista.querySelector('a').after(pdf);
+            }
             if(src){
               const imagen=new Image();imagen.src=src;imagen.alt=ficha.nombre;
               vista.prepend(imagen);
@@ -501,7 +507,11 @@ function iniciarBusqueda(){
               el('tipo').required=true;
               el('detalles').replaceChildren();
               ficha.specs.forEach(detalle);
-              el('deshacer-resumen').hidden=true;el('resultado-resumen').textContent='';el('resumen-moto').value='';
+              el('deshacer-resumen').hidden=true;el('resumen-moto').value='';
+              el('detalles').closest('details').open=true;
+              const origen=ficha.leidoPDF?'la ficha técnica de Davest':item.fuente;
+              el('resultado-resumen').textContent=(ficha.pdf&&!ficha.leidoPDF?'No se pudo leer el PDF. ':'')+
+                (ficha.specs.length?'Se completaron '+ficha.specs.length+' características de '+origen+'. Revisa los valores antes de guardar.':'La ficha no tiene especificaciones legibles. Puedes pegar un resumen arriba.');
               filas.replaceChildren();
               const nombre=ficha.color||'';
               const hex=ficha.hex||tonos[normal(nombre).split(/[ /]/)[0]];

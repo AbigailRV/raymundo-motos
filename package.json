@@ -1,6 +1,7 @@
 {
   "dependencies": {
-    "@vercel/blob": "^3.0.1"
+    "@vercel/blob": "^3.0.1",
+    "unpdf": "^3.1.0"
   },
   "type": "module",
   "name": "raymundo-motos",
