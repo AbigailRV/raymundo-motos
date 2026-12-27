@@ -1911,12 +1911,6 @@ main {
 .banner-puntos { max-width:85%; overflow-x:auto; }
 .banner-puntos button { flex-shrink:0 }
 
-.titulo-con-etiqueta {
-  display:flex;
-  align-items:center;
-  flex-wrap:wrap;
-  gap:6px 10px;
-}
 .etiqueta-producto {
   display:inline-block;
   max-width:100%;
@@ -1930,4 +1924,3 @@ main {
   overflow-wrap:anywhere;
   text-transform:uppercase;
 }
-.ficha-info .etiqueta-producto {font-size:.86rem}

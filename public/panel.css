@@ -200,3 +200,10 @@ select{padding:8px}
 #color-etiqueta{width:46px;min-height:36px;height:36px;cursor:pointer}
 .previa-etiqueta{border-top:1px solid var(--linea);padding-top:12px;font-size:14px;color:var(--suave)}
 #vista-etiqueta{max-width:100%}
+#precios-promocion{background:var(--niebla);padding:14px;border-radius:10px}
+#precios-promocion .par{margin:0 0 10px}
+#descuento-promocion{display:block;color:var(--tinta);font-weight:700;font-size:14px}
+#descuento-promocion.invalido{color:var(--rojo)}
+.fila .precio del{display:block;font-size:13px;color:var(--suave);font-weight:500}
+.fila .precio span{display:inline-block;vertical-align:middle}
+@media(max-width:460px){#precios-promocion .par{grid-template-columns:1fr}}

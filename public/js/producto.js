@@ -68,6 +68,7 @@ if (!hallado) {
     <div class="ficha">
       <div>
         <div class="galeria-principal">
+          ${cintaProducto(producto.etiqueta)}
           <button type="button" id="ampliar" aria-label="Ampliar foto">
             <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6M6 10h8M10 6v8"/></svg>
           </button>
@@ -78,8 +79,8 @@ if (!hallado) {
         <div class="marca-ficha"><a class="tile-marca" href="marca.html?marca=${marca.id}"><img src="${marca.logo}" alt="Ver más motos ${escapar(marca.nombre)}" width="150" height="35"></a>
           <span>${producto.tipo === 'electrica' ? 'Eléctrica' : 'A combustión'}</span>
         </div>
-        <div class="titulo-con-etiqueta"><h1>${escapar(producto.nombre)}</h1>${insigniaProducto(producto.etiqueta)}</div>
-        <p class="ficha-precio">${soles(producto.precio)}</p>
+        <h1>${escapar(producto.nombre)}</h1>
+        <p class="ficha-precio">${precioProducto(producto)}</p>
         ${resumen ? `<dl class="claves">${resumen}</dl>` : ''}
         <fieldset class="elegir-color">
           <legend>Color: <span id="nombre-color">${escapar(capital(color.nombre))}</span></legend>

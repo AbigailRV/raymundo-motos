@@ -30,3 +30,42 @@ test('productos sin etiqueta y rechazo de etiquetas inválidas',()=>{
     assert.throws(()=>guardar(inicial,{...datos,etiqueta:valor}),{status:400});
   }
 });
+test('la oferta es el precio vigente y al quitar la etiqueta vuelve el anterior',()=>{
+  let estado=guardar(inicial,datos);
+  const id=estado.marcas[0].productos[0].id;
+  estado=guardar(estado,{id,accion:'etiqueta',etiqueta,precioAnterior:2400,precio:1800});
+  const promo=estado.marcas[0].productos[0];
+  assert.equal(promo.precio,1800);
+  assert.equal(promo.precioAnterior,2400);
+  assert.throws(()=>guardar(estado,{id,accion:'precio',precio:2500}),{status:400});
+  estado=guardar(estado,{id,accion:'etiqueta',etiqueta:null});
+  const normal=estado.marcas[0].productos[0];
+  assert.equal(normal.precio,2400);
+  assert.equal(normal.precioAnterior,undefined);
+  assert.equal(normal.etiqueta,undefined);
+});
+test('permite crear y editar promociones y rechaza descuentos inválidos',()=>{
+  const estado=guardar(inicial,{...datos,etiqueta,precioAnterior:3000});
+  const producto=estado.marcas[0].productos[0];
+  assert.equal(producto.precioAnterior,3000);
+  const editar=guardar(estado,{...producto,precio:2000,precioAnterior:2500});
+  assert.equal(editar.marcas[0].productos[0].precio,2000);
+  assert.equal(editar.marcas[0].productos[0].precioAnterior,2500);
+  for(const precioAnterior of [0,2300,2400,3000.5,10000000,'3000']){
+    assert.throws(()=>guardar(inicial,{...datos,etiqueta,precioAnterior}),{status:400});
+  }
+  assert.throws(()=>guardar(inicial,{...datos,precioAnterior:3000}),{status:400});
+});
+
+test('el carrito usa la oferta actual aunque se añadiera antes de la promoción',async()=>{
+  const {readFileSync}=await import('node:fs');
+  const {runInNewContext}=await import('node:vm');
+  const carrito=[{marca:'a',id:'ejemplo',precio:1500,color:{hex:'#ff0000'},cantidad:2}];
+  const contexto={MARCAS:[{id:'a',productos:[{...datos,id:'ejemplo',precio:1200,precioAnterior:1500,etiqueta}]}],
+    localStorage:{getItem:()=>JSON.stringify(carrito)},document:{addEventListener(){}}};
+  runInNewContext(readFileSync('public/js/etiqueta.js','utf8'),contexto);
+  runInNewContext(readFileSync('public/js/sitio.js','utf8').split('function actualizarContador')[0],contexto);
+  assert.equal(contexto.totalCarrito(contexto.leerCarrito()),2400);
+  assert.equal(contexto.porcentajeOferta(1500,1200),'20%');
+  assert.equal(contexto.porcentajeOferta(3000,2500),'16.7%');
+});

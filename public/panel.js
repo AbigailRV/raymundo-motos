@@ -87,7 +87,7 @@ function listar(){
         <div><strong>${esc(p.nombre)}</strong><small>${esc(m.nombre)} · ${p.tipo==='electrica'?'Eléctrica':'Gasolina'}</small>
           <button class="editar-etiqueta" aria-label="Editar etiqueta de ${esc(p.nombre)}">${insigniaProducto(p.etiqueta)||'＋ Etiqueta'}</button></div>
         <span class="estado ${p.oculto||m.oculto?'oculto':''}">${m.oculto?'Marca oculta':p.oculto?'Oculto':'Visible'}</span>
-        <button class="precio" aria-label="Cambiar precio de ${esc(p.nombre)}" title="Cambiar precio">S/ ${p.precio.toLocaleString('en-US')}<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 21l1-5L17 3l4 4L8 20zM14 6l4 4"/></svg></button>
+        <button class="precio" aria-label="Cambiar precio de ${esc(p.nombre)}" title="Cambiar precio"><span>${p.precioAnterior?'<del>S/ '+p.precioAnterior.toLocaleString('en-US')+'</del>':''}S/ ${p.precio.toLocaleString('en-US')}</span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 21l1-5L17 3l4 4L8 20zM14 6l4 4"/></svg></button>
         <button>Editar</button>`;
       fila.querySelector('.editar-etiqueta').onclick=()=>cambiarEtiqueta(m,p);
       fila.querySelector('.precio').onclick=()=>editar(m,p,true);
@@ -540,7 +540,7 @@ function iniciarBusqueda(){
               if(!colores.length)variante();
               resultados.replaceChildren(vista);usar.remove();
               info.textContent='Ficha cargada. Revisa los datos y escribe tu precio antes de guardar.';
-              el('monto').focus();
+              (el('monto').disabled?el('oferta'):el('monto')).focus();
             };
             resultados.prepend(vista);info.scrollIntoView({block:'nearest'});
           }catch(e){if(vigente()&&turno===actual)info.textContent=e.message}
@@ -563,13 +563,36 @@ function editorEtiqueta(){
     '<label>Texto de la etiqueta<input id="texto-etiqueta" maxlength="28" placeholder="Elige una sugerencia o escribe tu texto"></label>'+
     '<div class="paleta-etiqueta">'+paletaEtiqueta.map(([nombre,color])=>'<button type="button" data-fondo="'+color+'" style="--fondo:'+color+'" title="'+nombre+'" aria-label="'+nombre+'" aria-pressed="false"></button>').join('')+
     '<label>Otro color<input type="color" id="color-etiqueta"></label></div>'+
+    '<div id="precios-promocion" hidden><div class="par">'+
+    '<label>Precio anterior (S/)<input type="number" id="anterior" inputmode="numeric" min="2" max="9999999" required></label>'+
+    '<label>Precio de oferta (S/)<input type="number" id="oferta" inputmode="numeric" min="1" max="9999998" required></label></div>'+
+    '<output id="descuento-promocion" aria-live="polite"></output></div>'+
+    '<small id="fin-promocion" hidden></small>'+
     '<div class="previa-etiqueta">Vista previa <output id="vista-etiqueta"></output></div></section>';
 }
 function leerEtiqueta(){
   const texto=el('texto-etiqueta').value.trim();
   return texto?{texto,color:el('color-etiqueta').value}:null;
 }
-function prepararEtiqueta(etiqueta){
+function preciosEtiqueta(){
+  return el('precios-promocion').hidden?{precioAnterior:null}:
+    {precioAnterior:Number(el('anterior').value),precio:Number(el('oferta').value)};
+}
+function prepararEtiqueta(p){
+  const etiqueta=p?.etiqueta;
+  const monto=el('monto'),anterior=el('anterior'),oferta=el('oferta'),grupo=el('precios-promocion');
+  anterior.value=p?.precioAnterior??p?.precio??'';
+  oferta.value=p?.precioAnterior?p.precio:'';
+  function calcular(){
+    const a=Number(anterior.value),b=Number(oferta.value);
+    const porcentaje=porcentajeOferta(a,b);
+    const error=a&&b>=a?'La oferta debe ser menor que el precio anterior.':'';
+    oferta.setCustomValidity(error);
+    const salida=el('descuento-promocion');
+    salida.textContent=error||(porcentaje?porcentaje+' de descuento · Ahorro de S/ '+(a-b).toLocaleString('en-US'):'Ingresa los dos precios para ver el descuento.');
+    salida.classList.toggle('invalido',!!error);
+  }
+  anterior.oninput=oferta.oninput=calcular;
   const texto=el('texto-etiqueta'),color=el('color-etiqueta'),quitar=el('quitar-etiqueta');
   texto.value=etiqueta?.texto||'';
   color.value=etiqueta?.color||paletaEtiqueta[0][1];
@@ -577,6 +600,17 @@ function prepararEtiqueta(etiqueta){
   const tonos=campos.querySelectorAll('[data-fondo]');
   function mostrar(){
     const actual=leerEtiqueta();
+    const promocion=normal(actual?.texto||'')==='promocion';
+    if(monto){
+      if(promocion&&grupo.hidden)anterior.value=monto.value;
+      if(!promocion&&!grupo.hidden)monto.value=anterior.value;
+      monto.disabled=monto.closest('label').hidden=promocion;
+    }
+    grupo.hidden=anterior.disabled=oferta.disabled=!promocion;
+    const fin=el('fin-promocion');
+    fin.hidden=promocion||!p?.precioAnterior;
+    if(!fin.hidden)fin.textContent=monto?'La promoción terminará y se usará el precio en soles del formulario.':'Al guardar se recuperará el precio de S/ '+p.precioAnterior.toLocaleString('en-US')+'.';
+    calcular();
     el('vista-etiqueta').innerHTML=insigniaProducto(actual)||'Sin etiqueta';
     quitar.hidden=!actual;
     for(const btn of sugerencias)btn.setAttribute('aria-pressed',btn.textContent===actual?.texto);
@@ -590,13 +624,14 @@ function prepararEtiqueta(etiqueta){
 }
 function cambiarEtiqueta(m,p){
   abrir(m.nombre+' · '+p.nombre,editorEtiqueta(),async()=>{
-    await api('guardar',{version,marca:m.id,id:p.id,accion:'etiqueta',etiqueta:leerEtiqueta()});
+    await api('guardar',{version,marca:m.id,id:p.id,accion:'etiqueta',etiqueta:leerEtiqueta(),...preciosEtiqueta()});
     avisar('Etiqueta actualizada.');
   });
-  prepararEtiqueta(p.etiqueta);
+  prepararEtiqueta(p);
 }
 function editar(m,p,rapido=false){
-  const precio=`<label>Precio en soles (S/)<input id="monto" type="number" inputmode="numeric" min="1" max="9999999" required value="${p?.precio??''}"></label>`;
+  if(rapido&&p.precioAnterior)return cambiarEtiqueta(m,p);
+  const precio=`<label>Precio en soles (S/)<input id="monto" type="number" inputmode="numeric" min="1" max="9999999" required value="${p?.precioAnterior??p?.precio??''}"></label>`;
   abrir(rapido?'Cambiar precio':p?'Editar producto':'Agregar producto',rapido?
     `<p>${esc(m.nombre)} · ${esc(p.nombre)}</p><br>${precio}`:
     `${p?'':'<section class="resumen-ia buscador-moto"><label for="buscar-moto">Buscar moto en internet</label><div class="consulta"><input type="search" id="buscar-moto" maxlength="90" placeholder="Ej. Davest X7"><button type="button" id="buscar-web" class="principal">Buscar</button></div><small>Motos Davest, Somos Moto y Oveja Negra Motors · El precio de referencia no se guarda.</small><p id="aviso-web" role="status"></p><div id="coincidencias"></div></section>'}
@@ -620,7 +655,7 @@ function editar(m,p,rapido=false){
       const data={version,id:p?.id,precio:Number(el('monto').value)};
       if(rapido)Object.assign(data,{marca:m.id,accion:'precio'});
       else Object.assign(data,{
-        etiqueta:leerEtiqueta(),marca:el('fabricante').value,nombre:el('modelo').value,tipo:el('tipo').value,oculto:!el('visible').checked,
+        etiqueta:leerEtiqueta(),...preciosEtiqueta(),marca:el('fabricante').value,nombre:el('modelo').value,tipo:el('tipo').value,oculto:!el('visible').checked,
         colores:[...campos.querySelectorAll('.variante')].map(div=>({
           original:div.automatica?div.fuente.getAttribute('src')||undefined:undefined,
           manual:div.querySelector('[type=checkbox]').checked,
@@ -631,7 +666,7 @@ function editar(m,p,rapido=false){
       await api('guardar',data);avisar('Cambios guardados en la tienda.');
     });
   if(rapido){el('monto').select();return}
-  prepararEtiqueta(p?.etiqueta);
+  prepararEtiqueta(p);
   el('fabricante').value=m?.id||el('marca').value;
   el('tipo').value=p?.tipo||'combustion';
   (p?.colores||[{}]).forEach(variante);

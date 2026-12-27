@@ -74,11 +74,12 @@ function tarjetaProducto({ marca, producto }) {
     return `<button type="button" data-color="${j}" title="${tono}" aria-label="${tono}" aria-pressed="${i === j}" style="--tono:${c.hex}"></button>`;
   }).join('');
   return `<article class="tarjeta modelo" data-marca="${marca.id}" data-modelo="${producto.id}">
+    ${cintaProducto(producto.etiqueta)}
     <div class="modelo-datos"><span>${escapar(marca.nombre)}</span><span>${producto.tipo === 'electrica' ? 'Eléctrica' : 'Combustión'}</span></div>
     <div class="tarjeta-foto"><img src="${foto.img}" alt="${modelo} · ${nombre}" loading="lazy" width="300" height="300"></div>
     <div class="tarjeta-cuerpo">
-      <div class="titulo-con-etiqueta"><h3 class="tarjeta-nombre">${modelo}</h3>${insigniaProducto(producto.etiqueta)}</div>
-      <div class="modelo-precio"><span class="precio">${soles(producto.precio)}</span>
+      <h3 class="tarjeta-nombre">${modelo}</h3>
+      <div class="modelo-precio"><span class="precio">${precioProducto(producto)}</span>
         <a href="${enlace}" aria-label="Ver ficha de ${modelo}">Ver ficha ${icono('derecha')}</a>
       </div>
       <div class="modelo-tonos">
