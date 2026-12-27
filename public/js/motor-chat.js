@@ -27,6 +27,24 @@ function intencion(texto){
   }
   return tipo;
 }
+function rangoPrecio(mensaje){
+  const s=mensaje.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase()
+    .replace(/\b(un|dos|tres|cuatro|cinco|seis|siete|ocho|nueve|diez) mil\b/g,(_,n)=>1000*('0 un dos tres cuatro cinco seis siete ocho nueve diez'.split(' ').indexOf(n)))
+    .replace(/\b(\d{1,2})\s*(mil|k)\b/g,(_,n)=>1000*Number(n)).replace(/\bmil\b/g,'1000');
+  const montos=[];
+  for(const m of s.matchAll(/\b(\d{1,3}[., ]\d{3}|\d{3,6})(?:[.,]00)?\b/g)){
+    const antes=s.slice(0,m.index),despues=s.slice(m.index+m[0].length);
+    if(/^\s*(cc|cm3|w|watts|kg|km|rpm|hp|v|ah|cilindros)\b/.test(despues))continue;
+    const n=Number(m[1].replace(/\D/g,''));
+    const dinero=/(?:s\/\.?|precios?(?: de| por)?|tengo|cuento con|hasta|desde|entre|soles|presupuesto(?: de)?|menos de|mas de|maximo|alrededor de|por)\s*$/.test(antes)||/^\s*(soles|lucas)\b/.test(despues);
+    if(!dinero&&n>=1990&&n<=2035&&/a[nñ]o|modelo|version/.test(antes))continue;
+    if(dinero||n>=1000||montos.length)montos.push(n);
+  }
+  if(!montos.length)return null;
+  if(montos.length>1&&/\b(entre|desde|de)\b/.test(s))return [Math.min(...montos),Math.max(...montos)];
+  if(/\b(desde|mas de|a partir de)\b/.test(s))return [montos[0]+(/mas de/.test(s)?1:0),Infinity];
+  return [0,montos[0]-(/menos de/.test(s)?1:0)];
+}
 export function responderMoto(mensaje,marcas,anterior=''){
   const t=normal(mensaje),q=compacto(t),clase=intencion(t);
   const decir=(texto,modelo='',pausa=false)=>({texto,modelo,pausa});
@@ -60,27 +78,52 @@ export function responderMoto(mensaje,marcas,anterior=''){
       return bloque===clave;
     });
   });
-  const seguimiento=/\b(color|colores|cuesta|precio|vale|cuanto|bateria|autonomia|motor|potencia|frenos|velocidad|cilindrada|foto|stock|ficha)\b/.test(t);
+  const rango=rangoPrecio(mensaje);
+  const electrica=/\belectric[ao]s?\b/.test(t);
+  const gasolina=/\b(gasolina|combustion)\b/.test(t);
+  const titulo=({m,p})=>compacto(p.nombre).startsWith(compacto(m.nombre))?p.nombre:m.nombre+' '+p.nombre;
+  const opcion=o=>'• '+titulo(o)+' · '+soles(o.p);
+  const base=candidatas.filter(({p})=>(!electrica||p.tipo==='electrica')&&(!gasolina||p.tipo==='combustion')).sort((a,b)=>a.p.precio-b.p.precio);
+  const formato=n=>'S/ '+n.toLocaleString('en-US');
+  if(!matches.length&&base.length&&(rango||/\b(mas (barat[ao]|economic[ao])s?|menor precio|desde cuanto|mas car[ao]s?)\b/.test(t))){
+    const [min,max]=rango||[0,Infinity];
+    const caras=/mas car[ao]/.test(t);
+    const filtradas=base.filter(({p})=>p.precio>=min&&p.precio<=max);
+    if(!filtradas.length){
+      const cercana=base.reduce((a,b)=>Math.max(0,min-a.p.precio,a.p.precio-max)<=Math.max(0,min-b.p.precio,b.p.precio-max)?a:b);
+      const diferencia=cercana.p.precio-max;
+      if(diferencia>0&&/\b(tengo|hasta|maximo|presupuesto|menos de)\b/.test(t))
+        return decir('No hay motos dentro de ese presupuesto. Los precios para tu búsqueda empiezan en '+formato(base[0].p.precio)+'.');
+      const descripcion=base[0].p.precio>max?
+        'La más económica cuesta '+formato(diferencia)+' más que tu presupuesto.':
+        'Esta es la opción más cercana al rango que indicaste.';
+      return decir('No tenemos motos publicadas '+(min===0?'por '+formato(max)+' o menos':'en ese rango de precios')+'. '+descripcion+'\n'+opcion(cercana)+'\n¿Quieres conocer sus características?',cercana.p.id);
+    }
+    const opciones=(caras?filtradas.reverse():filtradas).slice(0,rango?4:1);
+    const encabezado=rango?'Encontré '+filtradas.length+(filtradas.length===1?' opción':' opciones')+' dentro de tu presupuesto.':caras?'La de mayor precio es':'Esta es la más económica del catálogo.';
+    return decir([encabezado,...opciones.map(opcion),'¿Cuál te interesa?'].join('\n'),opciones[0].p.id);
+  }
+  if(matches.length>1&&/\b(compara|comparar|diferencia|diferencias|vs|mejor|entre|o|y)\b/.test(t)){
+    const orden=matches.sort((a,b)=>a.p.precio-b.p.precio).slice(0,3);
+    const diferencia=orden[1].p.precio-orden[0].p.precio;
+    return decir(orden.map(o=>[opcion(o),...o.p.specs.filter(([k])=>/^(autonomia|velocidad maxima|potencia|cilindrada|bateria)$/.test(normal(k))).slice(0,3).map(([k,v])=>k+': '+v)].join('\n')).join('\n\n')+'\n'+(diferencia?titulo(orden[0])+' cuesta '+formato(diferencia)+' menos que '+titulo(orden[1])+'.':'Las dos primeras tienen el mismo precio.'),orden[0].p.id);
+  }
+  const seguimiento=/\b(si|esa|ese|caracteristicas|detalles|cuentame|color|colores|cuesta|precio|vale|cuanto|bateria|autonomia|motor|potencia|frenos|velocidad|cilindrada|foto|stock|ficha)\b/.test(t);
   const previa=!marca&&seguimiento&&!/\d/.test(t)&&lista.find(({p})=>p.id===anterior);
   const elegida=matches.length===1?matches[0]:!matches.length&&previa;
-  const titulo=({m,p})=>compacto(p.nombre).startsWith(compacto(m.nombre))?p.nombre:m.nombre+' '+p.nombre;
   if(elegida){
     const {p,m}=elegida;
     const tonos=p.colores.map(c=>c.nombre).filter(Boolean);
     const detalles=p.specs.filter(([k,v])=>v&&normal(k).split(' ').some(palabra=>palabra.length>=5&&t.includes(palabra)&&!['marca','modelo'].includes(palabra))).slice(0,3);
+    if(!detalles.length&&/\b(si|esa|ese|caracteristicas|detalles|cuentame)\b/.test(t))detalles.push(...p.specs.filter(([k])=>!['Marca','Modelo'].includes(k)).slice(0,4));
     return decir(['*'+titulo(elegida)+'* · '+soles(p),tonos.length?'Colores del catálogo: '+tonos.join(', '):'',
       ...detalles.map(([k,v])=>k+': '+v),web+'/producto.html?marca='+encodeURIComponent(m.id)+'&id='+encodeURIComponent(p.id),
       'Para confirmar stock y entrega escribe *asesor*.'].filter(Boolean).join('\n'),p.id);
   }
-  const electrica=/\belectric[ao]s?\b/.test(t);
-  const gasolina=/\b(gasolina|combustion)\b/.test(t);
   if(!matches.length&&/\b(stock|disponible|disponibilidad)\b/.test(t))return decir('¿Qué modelo buscas? Para confirmar el stock de tienda escribe *asesor*.');
-  const tope=mensaje.toLowerCase().match(/(?:hasta|presupuesto(?: de)?|menos de|máximo|maximo|s\/)\s*(?:s\/\.?\s*)?(\d{1,3}[,.]\d{3}|\d{3,6})\b/);
-  const presupuesto=tope||mensaje.toLowerCase().match(/(\d{1,3}[,.]\d{3}|\d{3,6})\s*soles\b/);
-  const limite=presupuesto?Number(presupuesto[1].replace(/[.,]/g,'')):null;
-  if(!matches.length&&/\d/.test(t)&&!limite&&!/\bb52\b/.test(t))return decir('No encontré ese modelo exacto. ¿Me indicas la marca y el nombre tal como aparecen en el catálogo?\n'+catalogo);
-  if(marca||matches.length||electrica||gasolina||limite||clase==='catalogo'||/\b(catalogo|modelos|precios|economicas|baratas)\b/.test(t)){
-    const opciones=(matches.length?matches:candidatas).filter(({p})=>(!electrica||p.tipo==='electrica')&&(!gasolina||p.tipo==='combustion')&&(!limite||p.precio<=limite)).sort((a,b)=>a.p.precio-b.p.precio).slice(0,4);
+  if(!matches.length&&/\d/.test(t)&&!rango&&!/\bb52\b/.test(t))return decir('No encontré ese modelo exacto. ¿Me indicas la marca y el nombre tal como aparecen en el catálogo?\n'+catalogo);
+  if(marca||matches.length||electrica||gasolina||rango||clase==='catalogo'||/\b(catalogo|modelos|precios|economicas|baratas)\b/.test(t)){
+    const opciones=(matches.length?matches:candidatas).filter(({p})=>(!electrica||p.tipo==='electrica')&&(!gasolina||p.tipo==='combustion')).sort((a,b)=>a.p.precio-b.p.precio).slice(0,4);
     if(!opciones.length)return decir('No encontré modelos publicados con esas condiciones. Puedes probar otro presupuesto o escribir *asesor*.');
     return decir(['Estas son algunas opciones del catálogo:',...opciones.map(o=>'• '+titulo(o)+' · '+soles(o.p)),catalogo+(marca?'?marca='+encodeURIComponent(marca.id):electrica?'?tipo=electrica':''),'Escribe el modelo para ver su ficha o *asesor* para confirmar disponibilidad.'].join('\n'));
   }
