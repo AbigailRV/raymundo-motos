@@ -11,6 +11,7 @@ function avisar(m){
 }
 function acceso(activo){
   login.hidden=activo;
+  el('confirmacion-clave').hidden=true;
   for(const id of ['clave','salir','lista']) el(id).hidden=!activo;
   if(!activo){modal.close();login.reset();marcas=[];el('filas').replaceChildren()}
 }
@@ -22,6 +23,10 @@ async function api(ruta,data={}){
   if(!r.headers.get('content-type')?.includes('application/json')) throw Error('Abre el panel desde el servidor de la tienda.');
   const json=await r.json();
   if(!r.ok) throw Error(json.error);
+  if(ruta==='clave'){
+    if(json.actualizada!==true)throw Error('No se pudo confirmar el cambio. Recarga el panel e inicia sesión.');
+    return;
+  }
   if(ruta==='buscar-moto'||ruta==='diseno'||ruta==='logos')return json;
   if(json.marcas){
     marcas=json.marcas;banners=json.banners;version=json.version;
@@ -111,17 +116,46 @@ function abrir(titulo,html,guardar){
 el('cerrar').onclick=el('cancelar').onclick=()=>modal.close();
 editor.onsubmit=async e=>{
   e.preventDefault();
+  if(el('guardar').disabled)return;
   el('guardar').disabled=true;
   try{await accion();modal.close()}
   catch(err){if(modal.open)el('error').textContent=err.message;else avisar(err.message)}
   finally{el('guardar').disabled=false}
 };
-el('clave').onclick=()=>abrir('Cambiar contraseña',`
-  <label>Nueva contraseña (mínimo 12 caracteres)<input type="password" id="nueva" autocomplete="new-password" required minlength="12" maxlength="128"></label>
-  <label>Repite la contraseña<input type="password" id="repetida" autocomplete="new-password" required></label>`,async()=>{
-    if(el('nueva').value!==el('repetida').value)throw Error('Las contraseñas no coinciden.');
-    await api('clave',{clave:el('nueva').value});acceso(false);avisar('Contraseña actualizada. Vuelve a ingresar.');
+let cambiandoClave=false;
+modal.addEventListener('cancel',e=>{if(cambiandoClave)e.preventDefault()});
+modal.addEventListener('close',()=>{
+  if(!modal.open && el('nueva'))campos.replaceChildren();
+});
+el('clave').onclick=()=>{
+  abrir('Cambiar contraseña',`
+    <p>Usa entre 12 y 128 caracteres. Al guardar se cerrarán todas las sesiones y podrás ingresar con la nueva contraseña.</p>
+    <label>Nueva contraseña<input type="password" id="nueva" name="nueva" autocomplete="new-password" required minlength="12" maxlength="128"></label>
+    <label>Repite la contraseña<input type="password" id="repetida" name="repetida" autocomplete="new-password" required maxlength="128"></label>`,async()=>{
+    const clave=el('nueva').value;
+    if(clave!==clave.trim())throw Error('Quita los espacios al inicio o al final de la contraseña.');
+    if(clave.length<12||clave.length>128)throw Error('Usa entre 12 y 128 caracteres.');
+    if(clave!==el('repetida').value)throw Error('Las contraseñas no coinciden.');
+    const controles=[el('cerrar'),el('cancelar'),el('nueva'),el('repetida')];
+    cambiandoClave=true;
+    controles.forEach(c=>c.disabled=true);
+    el('error').textContent='';
+    el('guardar').textContent='Guardando…';
+    try{
+      await api('clave',{clave});
+      acceso(false);
+      const aviso=el('confirmacion-clave');
+      aviso.textContent='Contraseña actualizada. Ingresa con la nueva contraseña.';
+      aviso.hidden=false;
+      login.elements.clave.focus();
+    }finally{
+      cambiandoClave=false;
+      controles.forEach(c=>c.disabled=false);
+      el('guardar').textContent='Guardar contraseña';
+    }
   });
+  el('guardar').textContent='Guardar contraseña';
+};
 async function foto(file,max=1200,verificarFondo=false){
   if(!file||file.size>20000000)throw Error('Elige una foto de menos de 20 MB.');
   const imagen=await createImageBitmap(file);

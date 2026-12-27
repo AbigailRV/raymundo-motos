@@ -9,13 +9,14 @@
 <link rel="stylesheet" href="panel.css">
 <script defer src="js/resumen.js"></script>
 <script defer src="js/diseno.js"></script>
-<script defer src="panel.js"></script>
+<script defer src="panel.js?v=acceso2"></script>
 </head>
 <body>
 <header><div class="barra"><img src="img/logo.png" width="220" alt="Raymundo Motos"><a href="index.html" target="_blank" rel="noopener">Ver tienda ↗</a><button hidden id="clave">Cambiar contraseña</button><button hidden id="salir">Salir</button></div></header>
 <main>
 <form id="login" hidden>
 <h1>Administrar tienda</h1><p>Acceso privado de Raymundo Motos</p>
+<p id="confirmacion-clave" role="status" hidden></p>
 <label>Contraseña<input name="clave" type="password" autocomplete="current-password" required></label>
 <button class="principal">Ingresar</button>
 </form>

@@ -8,7 +8,11 @@ const db = 'raymundo/tienda.json';
 const access='private';
 const huella=token=>createHash('sha256').update(token).digest('hex');
 const cookie='__Host-raymundo';
-export default async function handler(req,res){
+export default function handler(req,res){
+  return atender(req,res,true);
+}
+
+async function atender(req,res,puedeReintentar){
   res.setHeader('Cache-Control','private, no-store');
   const op=req.query.op;
   const responder=(obj,status=200)=>res.status(status).json(obj);
@@ -64,11 +68,12 @@ export default async function handler(req,res){
         const salt=randomBytes(16).toString('hex');
         estado.acceso={salt,hash:scryptSync(clave,salt,32).toString('hex')};
         estado.sesiones={};
+        estado.intentos=[];
       }
       delete sesiones[session];
       await guardar();
       res.setHeader('Set-Cookie',cookie+'=; Path=/; Secure; HttpOnly; SameSite=Strict; Max-Age=0');
-      return responder({});
+      return responder(op==='clave'?{actualizada:true}:{});
     }else if(op==='guardar'){
       const {archivos,...actualizado}=modificar(estado,data);
       await Promise.all(archivos.map(([ruta,bytes])=>put(ruta.replace(/^.*folder=/,'img/').replace('&image=','/'),bytes,{access,contentType:'image/jpeg'})));
@@ -78,7 +83,11 @@ export default async function handler(req,res){
     const {marcas,banners,version}=estado;
     return responder({marcas,banners,version});
   }catch(e){
-    if(e instanceof BlobPreconditionFailedError)return error('Hubo otro cambio. Recarga la página.',409);
+    if(e instanceof BlobPreconditionFailedError){
+      // Releer el catálogo y volver a validar la sesión antes de reintentar.
+      if(op==='clave' && puedeReintentar)return atender(req,res,false);
+      return error('Hubo otro cambio. Recarga la página.',409);
+    }
     if([400,409].includes(e.status))return error(e.message,e.status);
     console.error('Error de tienda',e.name,e.code);
     return error('No se pudo completar la operación.',500);
