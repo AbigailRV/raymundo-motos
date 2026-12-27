@@ -11,7 +11,7 @@ chat.id='rm-chat';
 chat.hidden=true;
 chat.setAttribute('aria-labelledby','rm-titulo');
 chat.innerHTML=`
-  <div class="rm-top"><img src="img/favicon.png" width="38" height="38" alt="">
+  <div class="rm-top"><img src="img/favicon.png?v=r2" width="38" height="38" alt="">
     <div><strong id="rm-titulo">Raymundo Motos</strong><small>Asistente con IA</small></div>
     <button type="button" aria-label="Cerrar asistente">${icono('cerrar')}</button>
   </div>
