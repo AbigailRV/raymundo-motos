@@ -22,7 +22,7 @@ async function api(ruta,data={}){
   if(!r.headers.get('content-type')?.includes('application/json')) throw Error('Abre el panel desde el servidor de la tienda.');
   const json=await r.json();
   if(!r.ok) throw Error(json.error);
-  if(ruta==='buscar-moto'||ruta==='diseno')return json;
+  if(ruta==='buscar-moto'||ruta==='diseno'||ruta==='logos')return json;
   if(json.marcas){
     marcas=json.marcas;banners=json.banners;version=json.version;
     const filtro=el('marca').value;
@@ -596,7 +596,7 @@ el('crear-marca').onclick=()=>el('nueva-marca').click();
 el('crear-banner').onclick=()=>editarBanner();
 function editarBanner(b){
   abrir(b?'Editar banner':'Agregar banner',`
-    <label>Descripción de la promoción<input id="descripcion" required maxlength="130" placeholder="Ej. Nuevos modelos eléctricos" value="${esc(b?.nombre||'')}"></label>
+    <label>Descripción de la promoción (se completa al elegir un banner)<input id="descripcion" required maxlength="130" placeholder="Ej. Nuevos modelos eléctricos" value="${esc(b?.nombre||'')}"></label>
     <br><label>Subir imagen horizontal<input id="imagen-banner" type="file" accept="image/jpeg,image/png,image/webp" ${b?'':'required'}></label>
     <small>Recomendamos 1920 × 800 píxeles. La vista previa muestra el recorte de la portada.</small>
     <img id="previa-banner" alt="Vista previa del banner" ${b?'src="'+esc(b.img)+'"':'hidden'}>
@@ -626,8 +626,8 @@ function editarBanner(b){
     }
   };
   if(b)previa.dataset.original=b.img;
-  ofrecerDiseno('banner',el('descripcion'),archivo,previa,api);
-  el('descripcion').focus();
+  ofrecerDiseno('banner',el('descripcion'),archivo,previa,api,marcas);
+  el('campos').querySelector('.modos-diseno button').focus({preventScroll:true});
 }
 function pintarPortada(){
   const ordenadas=marcas.slice().sort((a,b)=>(a.orden??0)-(b.orden??0));

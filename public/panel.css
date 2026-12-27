@@ -170,3 +170,15 @@ select{padding:8px}
 .diseno img{display:block;width:100%;max-height:230px;object-fit:contain;background:white;border-radius:8px;margin-bottom:12px}
 .diseno .generar{background:#151515;color:white}
 .diseno small{line-height:1.45}
+.modos-diseno{display:flex;gap:6px;margin:4px 0 12px}
+.modos-diseno button{flex:1;padding:10px 6px;font-size:15px}
+.modos-diseno [aria-pressed=true],.buscar-logo{color:white;background:#171717;border-color:#171717}
+.modos-diseno [aria-pressed=true]:hover,.buscar-logo:hover{color:white;background:var(--rojo)}
+.opciones-logo,.opciones-banner{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.opciones-banner button,.opciones-logo button{padding:6px;width:100%;font-size:14px;overflow-wrap:anywhere}
+.opciones-logo img{height:70px;margin:0 0 6px}
+.opciones-logo a{display:block;text-align:center;font-size:13px;margin-top:5px}
+.opciones-banner button:first-child{grid-column:1/-1}
+.opciones-banner img{margin:0 0 6px;aspect-ratio:12/5}
+.seleccion-diseno:not(:empty){margin-top:16px;font-weight:650;color:#096537}
+@media(max-width:520px){.opciones-banner{grid-template-columns:1fr}.alternativas{padding:12px}}
