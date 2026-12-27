@@ -22,7 +22,7 @@ async function api(ruta,data={}){
   if(!r.headers.get('content-type')?.includes('application/json')) throw Error('Abre el panel desde el servidor de la tienda.');
   const json=await r.json();
   if(!r.ok) throw Error(json.error);
-  if(ruta==='buscar-moto')return json;
+  if(ruta==='buscar-moto'||ruta==='diseno')return json;
   if(json.marcas){
     marcas=json.marcas;banners=json.banners;version=json.version;
     const filtro=el('marca').value;
@@ -549,8 +549,8 @@ function logoTexto(nombre){
 el('nueva-marca').onclick=()=>{
   abrir('Agregar marca',`
     <label>Nombre de la marca<input id="nombre-marca" required maxlength="50" placeholder="Ej. Kawasaki"></label>
-    <br><label>Logo (opcional)<input type="file" id="archivo-logo" accept="image/jpeg,image/png,image/webp"></label>
-    <small>Si no tienes el logo, usaremos el nombre sobre fondo blanco.</small>
+    <br><label>Subir logo propio (opcional)<input type="file" id="archivo-logo" accept="image/jpeg,image/png,image/webp"></label>
+    <small>Si no eliges una imagen, usaremos el nombre sobre fondo blanco.</small>
     <img id="vista-logo" hidden alt="Vista previa del logo">
     <label class="linea"><input type="checkbox" id="en-portada" checked> Mostrar en el carrusel de inicio</label>`,async()=>{
     const nombre=el('nombre-marca').value.trim().replace(/\s+/g,' ');
@@ -580,6 +580,7 @@ el('nueva-marca').onclick=()=>{
       archivo.setCustomValidity('Elige otra imagen JPG, PNG o WebP de menos de 20 MB.');archivo.reportValidity();
     }
   };
+  ofrecerDiseno('marca',nombre,archivo,vista,api);
   nombre.focus();
 };
 
@@ -596,13 +597,13 @@ el('crear-banner').onclick=()=>editarBanner();
 function editarBanner(b){
   abrir(b?'Editar banner':'Agregar banner',`
     <label>Descripción de la promoción<input id="descripcion" required maxlength="130" placeholder="Ej. Nuevos modelos eléctricos" value="${esc(b?.nombre||'')}"></label>
-    <br><label>Imagen horizontal<input id="imagen-banner" type="file" accept="image/jpeg,image/png,image/webp" ${b?'':'required'}></label>
+    <br><label>Subir imagen horizontal<input id="imagen-banner" type="file" accept="image/jpeg,image/png,image/webp" ${b?'':'required'}></label>
     <small>Recomendamos 1920 × 800 píxeles. La vista previa muestra el recorte de la portada.</small>
     <img id="previa-banner" alt="Vista previa del banner" ${b?'src="'+esc(b.img)+'"':'hidden'}>
     <label class="linea"><input type="checkbox" id="activo-banner" ${b?.oculto?'':'checked'}> Mostrar en la portada</label>`,async()=>{
       const archivo=el('imagen-banner');
       await api('guardar',{version,accion:'banner',id:b?.id,nombre:el('descripcion').value,
-        oculto:!el('activo-banner').checked,img:archivo.files.length?el('previa-banner').src:undefined});
+        oculto:!el('activo-banner').checked,img:archivo.files.length||el('previa-banner').dataset.generada?el('previa-banner').src:undefined});
       avisar('Banner guardado.');
     });
   const archivo=el('imagen-banner'),previa=el('previa-banner');
@@ -624,6 +625,8 @@ function editarBanner(b){
       archivo.reportValidity();
     }
   };
+  if(b)previa.dataset.original=b.img;
+  ofrecerDiseno('banner',el('descripcion'),archivo,previa,api);
   el('descripcion').focus();
 }
 function pintarPortada(){

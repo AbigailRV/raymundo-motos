@@ -163,3 +163,10 @@ select{padding:8px}
 .vista-web a{color:var(--rojo);text-decoration:underline}
 #aviso-web{font-size:14px}
 @media(max-width:480px){.buscador-moto .consulta{grid-template-columns:1fr}}
+
+.diseno{display:grid;gap:12px;background:var(--niebla);padding:18px;border-radius:12px;margin-bottom:20px}
+.diseno button{justify-self:start}
+.diseno p:empty{display:none}
+.diseno img{display:block;width:100%;max-height:230px;object-fit:contain;background:white;border-radius:8px;margin-bottom:12px}
+.diseno .generar{background:#151515;color:white}
+.diseno small{line-height:1.45}
