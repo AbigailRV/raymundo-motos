@@ -156,7 +156,7 @@ el('clave').onclick=()=>{
   });
   el('guardar').textContent='Guardar contraseña';
 };
-async function foto(file,max=1200,verificarFondo=false){
+async function foto(file,max=1200){
   if(!file||file.size>20000000)throw Error('Elige una foto de menos de 20 MB.');
   const imagen=await createImageBitmap(file);
   const escala=Math.min(1,max/Math.max(imagen.width,imagen.height));
@@ -165,11 +165,6 @@ async function foto(file,max=1200,verificarFondo=false){
   const ctx=lienzo.getContext('2d');
   ctx.fillStyle='white';ctx.fillRect(0,0,lienzo.width,lienzo.height);
   ctx.drawImage(imagen,0,0,lienzo.width,lienzo.height);imagen.close();
-  if(verificarFondo){
-    const w=lienzo.width,h=lienzo.height;
-    const puntos=[[0,0],[w-1,0],[0,h-1],[w-1,h-1]];
-    if(puntos.some(([x,y])=>ctx.getImageData(x,y,1,1).data.slice(0,3).some(n=>n<242)))return '';
-  }
   return lienzo.toDataURL('image/jpeg',.88);
 }
 const tonos={rojo:'#d7141a',negro:'#141414',blanco:'#ffffff',azul:'#1455ba',verde:'#128043',amarillo:'#ffcc00',gris:'#888888',plata:'#c0c0c0',naranja:'#ff7514',rosado:'#f6a8bc',rosa:'#f6a8bc',morado:'#8138ab',celeste:'#65c9ed',turquesa:'#1bbeb8',vinotinto:'#78142d',guinda:'#841b39',beige:'#e7d5b9',marron:'#834c32',dorado:'#daae45',violeta:'#8b43df',fucsia:'#db147e',lila:'#b28ddd','azul marino':'#132459','verde militar':'#596342'};
@@ -464,24 +459,20 @@ function iniciarBusqueda(){
         elegir.textContent=(item.aproximada?'Similar · ':'')+item.marca.toUpperCase()+' '+item.modelo+' · '+item.fuente;
         elegir.onclick=async()=>{
           const actual=++turno;
-          info.textContent='Leyendo especificaciones técnicas y foto…';
+          info.textContent='Buscando especificaciones, colores y fotos…';
           resultados.querySelector('.vista-web')?.remove();
           try{
             const ficha=await api('buscar-moto',{consulta,url:item.url});
             if(!vigente()||turno!==actual)return;
-            let src='';
-            if(ficha.foto)try{
-              const blob=await (await fetch(ficha.foto)).blob();
-              src=await foto(blob,1200,true);
-            }catch{}
-            if(!vigente()||turno!==actual)return;
+            const colores=ficha.colores||[];
+            const aviso=colores.length?'Revisa las fotos y los colores antes de publicar.':'La ficha no indica colores disponibles. Completa el color y la foto.';
             const marca=marcas.find(m=>normal(m.nombre).replace(/[^a-z0-9]/g,'')===item.marca.replaceAll(' ',''));
             const vista=document.createElement('div');vista.className='vista-web';
             vista.innerHTML=`<strong>${esc(item.marca.toUpperCase()+' '+item.modelo)}</strong>
               <span>${ficha.specs.length?ficha.specs.length+' características':'Completa las especificaciones a mano'} · ${esc(ficha.tipo==='electrica'?'Eléctrica':ficha.tipo?'Gasolina':'Confirma el tipo')}</span>
               <strong>${ficha.precio?'Precio de referencia · '+esc(ficha.precio):'Sin precio de referencia'}</strong>
               <a target="_blank" rel="noopener noreferrer" href="${esc(item.url)}">Ver ficha en ${esc(item.fuente)} ↗</a>
-              <small>${src?'Comprueba el color y que puedas usar esta foto antes de publicar.':'Sin foto de fondo blanco disponible. Sube una propia.'}</small>
+              <small>${aviso}</small>
               <button type="button" class="principal">Usar esta ficha</button>`;
             if(ficha.pdf){
               const pdf=document.createElement('a');
@@ -489,10 +480,26 @@ function iniciarBusqueda(){
               pdf.textContent='Ver ficha técnica en PDF ↗';
               vista.querySelector('a').after(pdf);
             }
-            if(src){
-              const imagen=new Image();imagen.src=src;imagen.alt=ficha.nombre;
-              vista.prepend(imagen);
+            const galeria=document.createElement('div');
+            galeria.className='colores-web';
+            for(const c of colores){
+              const figura=document.createElement('figure');
+              if(c.foto){
+                const img=new Image();img.src=c.foto;img.alt=c.nombre||ficha.nombre;
+                figura.append(img);
+              }
+              const titulo=document.createElement('figcaption');
+              titulo.textContent=c.nombre||'Confirma el color';
+              figura.append(titulo);
+              if(c.estimada||!c.foto){
+                const nota=document.createElement('small');
+                nota.textContent=c.estimada?'Verifica el color':colores.some(x=>x.foto)?'Se intentará simular':'Falta foto';
+                figura.append(nota);
+              }
+              galeria.append(figura);
             }
+            if(colores.length)vista.querySelector('strong').after(galeria);
+            if(ficha.omitidos)vista.querySelector(':scope > small').textContent='Solo se importan 12 colores por producto. Revisa las variantes.';
             info.textContent=marca?'Revisa la versión. Tú decides el precio de venta.':'Esta marca todavía no está en la tienda. Agrégala en Marcas antes de importar.';
             const usar=vista.querySelector('button');
             usar.disabled=!marca;
@@ -513,9 +520,22 @@ function iniciarBusqueda(){
               el('resultado-resumen').textContent=(ficha.pdf&&!ficha.leidoPDF?'No se pudo leer el PDF. ':'')+
                 (ficha.specs.length?'Se completaron '+ficha.specs.length+' características de '+origen+'. Revisa los valores antes de guardar.':'La ficha no tiene especificaciones legibles. Puedes pegar un resumen arriba.');
               filas.replaceChildren();
-              const nombre=ficha.color||'';
-              const hex=ficha.hex||tonos[normal(nombre).split(/[ /]/)[0]];
-              variante({img:src||undefined,nombre,hex:hex||'#808080',manual:!!src});
+              const usados=new Set();
+              // Una variante sin foto usa el simulador de la primera foto disponible.
+              for(const c of colores.slice().sort((a,b)=>Number(!!b.foto)-Number(!!a.foto))){
+                const nombre=c.nombre||'';
+                const tono=normal(nombre);
+                let hex=c.hex?.toLowerCase()||tonos[tono]||tonos[tono.split(/[ /]/)[0]]||'#808080';
+                if(usados.has(hex)){
+                  const secundario=tono.split(/ con |\//)[1];
+                  if(tonos[secundario]&&!usados.has(tonos[secundario]))hex=tonos[secundario];
+                  else while(usados.has(hex))hex='#'+((parseInt(hex.slice(1),16)+1)%16777216).toString(16).padStart(6,'0');
+                }
+                usados.add(hex);
+                variante({img:c.foto,nombre,hex,manual:!!c.foto});
+                if(c.estimada)filas.lastElementChild.querySelector('small').textContent='Foto de la galería · Verifica que coincida con el color.';
+              }
+              if(!colores.length)variante();
               resultados.replaceChildren(vista);usar.remove();
               info.textContent='Ficha cargada. Revisa los datos y escribe tu precio antes de guardar.';
               el('monto').focus();

@@ -182,3 +182,7 @@ select{padding:8px}
 .opciones-banner img{margin:0 0 6px;aspect-ratio:12/5}
 .seleccion-diseno:not(:empty){margin-top:16px;font-weight:650;color:#096537}
 @media(max-width:520px){.opciones-banner{grid-template-columns:1fr}.alternativas{padding:12px}}
+.colores-web{display:grid;grid-template-columns:repeat(auto-fit,minmax(112px,1fr));gap:10px;margin:6px 0}
+.colores-web figure{margin:0;display:grid;justify-items:center;align-content:center;text-align:center;border:1px solid #e0e3e7;border-radius:8px;padding:6px;overflow-wrap:anywhere}
+.colores-web figcaption{font-weight:600;font-size:14px}
+.colores-web small{font-size:12px}
