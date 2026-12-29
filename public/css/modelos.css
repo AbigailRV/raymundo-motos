@@ -77,7 +77,7 @@
 }
 
 /* Reservar una cabecera para la cinta, sin superponerla a la imagen. */
-.modelo { --lado:clamp(114px,65cqw,144px); }
+.modelo { --lado:clamp(104px,65cqw,144px); }
 .modelo:has(.cinta-producto) .modelo-datos {
   min-height:var(--lado);
   padding:calc(var(--lado) * .34) calc(var(--lado) * .72) 10px 14px;
@@ -123,7 +123,10 @@
 .ficha-precio .precio-previo {font-size:1.1rem}
 @container (max-width:220px) {
   .modelo:has(.cinta-producto) .modelo-datos {
-    padding:calc(var(--lado) * .7) calc(var(--lado) * .36) 6px 10px;
+    /* Subir los datos según el ancho libre a la izquierda de la diagonal. */
+    --inicio:max(12px, calc(var(--lado) + 98px - 100cqw));
+    padding:var(--inicio) max(10px, calc(var(--lado) - var(--inicio) + 6px)) 4px 10px;
+    justify-content:flex-start;
   }
   .modelo:has(.cinta-producto) .modelo-datos span {font-size:.76rem}
   .precio-previo {font-size:.8rem}
