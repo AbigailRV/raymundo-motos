@@ -245,3 +245,12 @@ select{padding:8px}
 .variante .elegir-principal{grid-column:1/-1;justify-self:start;font-size:14px;white-space:normal}
 .variante:first-child .elegir-principal{display:none}
 .web-encontrada{overflow-wrap:anywhere;color:var(--rojo)}
+#coincidencias>*{min-width:0;overflow-wrap:anywhere}
+#coincidencias .resultado-oficial{border-left:3px solid var(--rojo)}
+.resultado-oficial span{display:inline-block;background:#ffeded;color:#a30c11;font-size:12px;font-weight:700;border-radius:5px;padding:3px 7px;margin-right:8px}
+#coincidencias .enlace-fuente{color:var(--rojo);font-size:14px;padding:4px 12px;text-decoration:underline}
+.datos-ficha summary{cursor:pointer;font-weight:600;padding:6px 0}
+.datos-ficha dl{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);margin:0;font-size:14px}
+.datos-ficha dt,.datos-ficha dd{padding:6px 4px;border-top:1px solid #e0e3e7;margin:0}
+.datos-ficha dt{font-weight:600}
+.origen-oficial{color:#a30c11;font-weight:700;font-size:13px}

@@ -636,32 +636,50 @@ function iniciarBusqueda(){
     invalidar();
     const consulta=entrada.value.trim(),id=turno;
     if(consulta.length<2){info.textContent='Escribe la marca y el modelo.';entrada.focus();return}
-    boton.disabled=true;info.textContent='Buscando en los catálogos…';
+    boton.disabled=true;info.textContent='Buscando en la web oficial y otros catálogos…';
     try{
-      const {opciones,parcial}=await api('buscar-moto',{consulta});
+      const compacta=s=>normal(s).replace(/[^a-z0-9]/g,'');
+      const indicada=marcas.filter(m=>compacta(consulta).replace(/^motos/,'').startsWith(compacta(m.nombre))).sort((a,b)=>b.nombre.length-a.nombre.length)[0];
+      const datos={consulta,marca:indicada?.nombre||''};
+      const {opciones,parcial}=await api('buscar-moto',datos);
       if(!vigente()||id!==turno)return;
       info.textContent=(parcial?'No se pudo consultar alguna fuente. ':'')+(opciones.length?'Elige la versión que vendes.':'No hay coincidencias. Prueba con menos palabras o completa la ficha abajo.');
       for(const item of opciones){
         const elegir=document.createElement('button');
         elegir.type='button';
-        elegir.textContent=(item.aproximada?'Similar · ':'')+item.marca.toUpperCase()+' '+item.modelo+' · '+item.fuente;
-        elegir.onclick=async()=>{
+        if(item.oficial){
+          elegir.className='resultado-oficial';
+          const sello=document.createElement('span');
+          sello.textContent='Web oficial';
+          elegir.append(sello);
+        }
+        elegir.append((item.aproximada?'Similar · ':'')+item.marca.toUpperCase()+' '+item.modelo+' · '+item.fuente);
+        elegir.onclick=async(evento)=>{
           const actual=++turno;
+          boton.disabled=false;
           info.textContent='Buscando especificaciones, colores y fotos…';
+          resultados.querySelector('.enlace-fuente')?.remove();
           resultados.querySelector('.vista-web')?.remove();
           try{
-            const ficha=await api('buscar-moto',{consulta,url:item.url});
+            const ficha=await api('buscar-moto',{...datos,url:item.url});
             if(!vigente()||turno!==actual)return;
             const colores=ficha.colores||[];
             const aviso=colores.length?'Revisa las fotos y los colores antes de publicar.':'La ficha no indica colores disponibles. Completa el color y la foto.';
             const marca=marcas.find(m=>normal(m.nombre).replace(/[^a-z0-9]/g,'')===item.marca.replaceAll(' ',''));
             const vista=document.createElement('div');vista.className='vista-web';
-            vista.innerHTML=`<strong>${esc(item.marca.toUpperCase()+' '+item.modelo)}</strong>
+            vista.innerHTML=`${item.oficial?'<span class="origen-oficial">Web oficial · '+esc(item.fuente)+'</span>':''}<strong>${esc(item.marca.toUpperCase()+' '+item.modelo)}</strong>
               <span>${ficha.specs.length?ficha.specs.length+' características':'Completa las especificaciones a mano'} · ${esc(ficha.tipo==='electrica'?'Eléctrica':ficha.tipo?'Gasolina':'Confirma el tipo')}</span>
               <strong>${ficha.precio?'Precio de referencia · '+esc(ficha.precio):'Sin precio de referencia'}</strong>
               <a target="_blank" rel="noopener noreferrer" href="${esc(item.url)}">Ver ficha en ${esc(item.fuente)} ↗</a>
               <small>${aviso}</small>
               <button type="button" class="principal">Usar esta ficha</button>`;
+            if(ficha.specs.length){
+              const detalle=document.createElement('details');
+              detalle.className='datos-ficha';
+              detalle.innerHTML='<summary>Ver especificaciones técnicas</summary><dl>'+
+                ficha.specs.map(([k,v])=>'<dt>'+esc(k)+'</dt><dd>'+esc(v)+'</dd>').join('')+'</dl>';
+              vista.querySelector('a').after(detalle);
+            }
             if(ficha.pdf){
               const pdf=document.createElement('a');
               pdf.href=ficha.pdf;pdf.target='_blank';pdf.rel='noopener noreferrer';
@@ -775,10 +793,32 @@ function iniciarBusqueda(){
               info.textContent=mensajeFondo||'Ficha cargada. Revisa los colores y escribe tu precio antes de guardar.';
               (el('monto').disabled?el('oferta'):el('monto')).focus();
             };
-            resultados.prepend(vista);info.scrollIntoView({block:'nearest'});
-          }catch(e){if(vigente()&&turno===actual)info.textContent=e.message}
+            resultados.prepend(vista);resultados.scrollTop=0;info.scrollIntoView({block:'nearest'});
+          }catch(e){
+            if(!vigente()||turno!==actual)return;
+            info.textContent=e.message;
+            const enlace=document.createElement('a');
+            enlace.className='enlace-fuente';enlace.href=item.url;enlace.target='_blank';enlace.rel='noopener noreferrer';
+            enlace.textContent='Ver modelo en '+item.fuente+' ↗';elegir.after(enlace);
+            if(!evento&&item.oficial){
+              const alternativa=opciones.findIndex(o=>!o.oficial&&compacta(o.marca)===compacta(item.marca)&&
+                compacta(o.modelo).replace(/20\d\d$/,'')===compacta(item.modelo).replace(/20\d\d$/,''));
+              if(alternativa<0)return;
+              const otro=resultados.querySelectorAll(':scope > button')[alternativa];
+              await otro.onclick();
+              const previa=resultados.querySelector('.vista-web');
+              if(!vigente()||turno!==actual+1||!previa)return;
+              const nota=document.createElement('small');
+              nota.textContent='La ficha oficial no se pudo importar. Estos datos provienen de '+opciones[alternativa].fuente+'.';
+              previa.prepend(nota,enlace);
+            }
+          }
         };
         resultados.append(elegir);
+      }
+      const primera=opciones[0];
+      if(primera?.oficial&&!primera.aproximada&&compacta(consulta)!==compacta(primera.marca)){
+        await resultados.firstElementChild.onclick();
       }
     }catch(e){if(vigente()&&turno===id)info.textContent=e.message}
     finally{if(vigente()&&turno===id)boton.disabled=false}
@@ -884,7 +924,7 @@ function editar(m,p,rapido=false){
   const precio=`<label>Precio en soles (S/)<input id="monto" type="number" inputmode="numeric" min="1" max="9999999" required value="${p?.precioAnterior??p?.precio??''}"></label>`;
   abrir(rapido?'Cambiar precio':p?'Editar producto':'Agregar producto',rapido?
     `<p>${esc(m.nombre)} · ${esc(p.nombre)}</p><br>${precio}`:
-    `${p?'':'<section class="resumen-ia buscador-moto"><label for="buscar-moto">Buscar moto en internet</label><div class="consulta"><input type="search" id="buscar-moto" maxlength="90" placeholder="Ej. Davest X7"><button type="button" id="buscar-web" class="principal">Buscar</button></div><small>Motos Davest, Somos Moto y Oveja Negra Motors · El precio de referencia no se guarda.</small><p id="aviso-web" role="status"></p><div id="coincidencias"></div></section>'}
+    `${p?'':'<section class="resumen-ia buscador-moto"><label for="buscar-moto">Buscar moto en internet</label><div class="consulta"><input type="search" id="buscar-moto" maxlength="90" placeholder="Ej. Davest X7"><button type="button" id="buscar-web" class="principal">Buscar</button></div><small>Escribe la marca y el modelo. Primero verás las fichas oficiales disponibles y luego las de otros catálogos. El precio de referencia no se guarda.</small><p id="aviso-web" role="status"></p><div id="coincidencias"></div></section>'}
     <div class="par"><label>Marca<select required id="fabricante" ${p?'disabled':''}><option value="">Elegir marca</option>${opciones()}</select></label>
     <label>Modelo<input id="modelo" required maxlength="90" value="${esc(p?.nombre||'')}"></label></div>
     <div class="par"><label>Tipo<select id="tipo"><option value="combustion">Gasolina</option><option value="electrica">Eléctrica</option></select></label>${precio}</div>
