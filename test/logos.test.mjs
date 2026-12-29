@@ -53,3 +53,21 @@ test('una web indicada no puede apuntar a una IP local y se conservan alternativ
   const {logos}=await buscarLogos('Davest','https://127.0.0.1');
   assert.deepEqual(logos.map(l=>l.fuente),['/img/marcas/davest.webp']);
 });
+
+test('descubre la web de una marca nueva y descarta homónimos y enlaces obsoletos',async()=>{
+  const {descubrirWeb}=await import('../lib/logo-oficial.mjs');
+  const consultar=async url=>{
+    assert.equal(url.hostname,'www.wikidata.org');
+    if(url.searchParams.get('action')==='wbsearchentities')return Response.json({search:[
+      {id:'Q1',label:'Ejemplo',description:'football team'},
+      {id:'Q2',label:'Ejemplo Racing',description:'motorcycle manufacturer'},
+      {id:'Q3',label:'Ejemplo',description:'Italian motorcycle manufacturer'}
+    ]});
+    assert.equal(url.searchParams.get('entity'),'Q3');
+    return Response.json({claims:{P856:[
+      {rank:'deprecated',mainsnak:{datavalue:{value:'https://antigua.example'}}},
+      {mainsnak:{datavalue:{value:'http://ejemplo.example'}}}
+    ]}});
+  };
+  assert.equal(await descubrirWeb('ejemplo',undefined,consultar),'https://ejemplo.example/');
+});

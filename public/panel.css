@@ -236,3 +236,12 @@ select{padding:8px}
   .variante>div{grid-column:1/-1;grid-row:auto}
   .variante>button{grid-column:1/-1}
 }
+.seleccion-principal{border:0;padding:0;margin:6px 0;min-width:0}
+.seleccion-principal legend{font-weight:700;padding:0;margin-bottom:8px}
+.seleccion-principal label{display:flex;align-items:center;gap:8px;cursor:pointer}
+.seleccion-principal input[type=radio]{width:18px;min-height:18px;margin:0;accent-color:var(--rojo)}
+.colores-web figure:has(:checked){border-color:var(--rojo);box-shadow:inset 0 0 0 1px var(--rojo)}
+.colores-web label{flex-direction:column;width:100%;margin:0 0 6px}
+.variante .elegir-principal{grid-column:1/-1;justify-self:start;font-size:14px;white-space:normal}
+.variante:first-child .elegir-principal{display:none}
+.web-encontrada{overflow-wrap:anywhere;color:var(--rojo)}

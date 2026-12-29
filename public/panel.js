@@ -356,14 +356,14 @@ async function recortarFondo(img){
   return lienzo.toDataURL('image/jpeg',.92);
 }
 
-function ordenarFotosFicha(colores,claras){
+function ordenarFotosFicha(colores,claras,elegida){
   let indice=0;
-  const orden=colores.map(c=>({...c,clara:c.foto?claras[indice++]:false}))
+  const orden=colores.map(c=>({...c,elegida:c===elegida,clara:c.foto?claras[indice++]:false}))
     .sort((a,b)=>Number(!!b.foto)-Number(!!a.foto));
-  const principal=orden.findIndex(c=>c.clara);
+  const principal=orden.findIndex(c=>elegida?c.elegida:c.clara);
   if(principal>0)orden.unshift(...orden.splice(principal,1));
   for(const c of orden.slice(1)){
-    c.compartida=!c.foto||(orden[0].clara&&!c.clara)||c.foto===orden[0].foto;
+    c.compartida=!!elegida||!c.foto||(orden[0].clara&&!c.clara)||c.foto===orden[0].foto;
   }
   return orden;
 }
@@ -559,6 +559,29 @@ function variante(c={}){
       actualizarVariantes();
     }
   };
+  const promover=document.createElement('button');
+  promover.type='button';promover.className='elegir-principal';
+  promover.textContent='Usar como principal para todos los colores';
+  promover.onclick=()=>{
+    const base=lista.firstElementChild;
+    if(base===div)return;
+    if(lista.querySelector('.fondo-foto:disabled'))return avisar('Espera a que termine el procesamiento de las fotos.');
+    if(!div.fuente.hasAttribute('src')){
+      if(!base.fuente.hasAttribute('src'))return avisar('Primero sube una foto.');
+      div.fuente.src=base.fuente.getAttribute('src');
+    }
+    div.compartida=false;
+    lista.prepend(div);
+    base.querySelector('.subir span').textContent='Subir foto';
+    base.querySelector('[type=file]').required=false;
+    div.querySelector('.subir span').textContent='Foto principal';
+    archivo.required=false;
+    opcion.hidden=false;recorte.hidden=false;
+    if(div.automatica)div.generar(div);
+    compartirPrincipal();
+    div.scrollIntoView({block:'nearest'});
+  };
+  div.append(promover);
   div.cancelar=()=>{revision++;tono.setCustomValidity('');estado.textContent=''};
   lista.append(div);
   if(div.automatica&&(!principal||c.img)){
@@ -647,11 +670,20 @@ function iniciarBusqueda(){
             }
             const galeria=document.createElement('div');
             galeria.className='colores-web';
+            const seleccion=document.createElement('fieldset');
+            seleccion.className='seleccion-principal';
+            seleccion.innerHTML='<legend>Foto principal</legend><label><input type="radio" name="foto-base" value="auto" checked> Automática</label><small>O elige una foto para generar todos los colores con la misma vista.</small>';
+            seleccion.append(galeria);
             for(const c of colores){
               const figura=document.createElement('figure');
               if(c.foto){
                 const img=new Image();img.src=c.foto;img.alt=c.nombre||ficha.nombre;
-                figura.append(img);
+                const elegirFoto=document.createElement('label');
+                const radio=document.createElement('input');
+                radio.type='radio';radio.name='foto-base';radio.value=String(colores.indexOf(c));
+                radio.setAttribute('aria-label','Foto principal · '+(c.nombre||'Foto '+(colores.indexOf(c)+1)));
+                elegirFoto.append(img,radio);
+                figura.append(elegirFoto);
               }
               const titulo=document.createElement('figcaption');
               titulo.textContent=c.nombre||'Confirma el color';
@@ -663,7 +695,7 @@ function iniciarBusqueda(){
               }
               galeria.append(figura);
             }
-            if(colores.length)vista.querySelector('strong').after(galeria);
+            if(colores.length)vista.querySelector('strong').after(galeria.querySelector('img')?seleccion:galeria);
             if(ficha.omitidos)vista.querySelector(':scope > small').textContent='Solo se importan 12 colores por producto. Revisa las variantes.';
             info.textContent=marca?'Revisa la versión. Tú decides el precio de venta.':'Esta marca todavía no está en la tienda. Agrégala en Marcas antes de importar.';
             const usar=vista.querySelector('button');
@@ -674,6 +706,8 @@ function iniciarBusqueda(){
               const filas=el('variantes');
               if((el('modelo').value||el('detalles').children.length||filas.querySelector('img[src]')||filas.children.length>1||filas.querySelector('input:not([type])').value)&&
                 !confirm('¿Reemplazar el modelo, las fotos y las características del formulario? Se conservará el precio que escribiste.'))return;
+              const elegida=colores[seleccion.querySelector(':checked')?.value];
+              seleccion.disabled=true;
               usar.disabled=true;
               vista.querySelector('.sin-recorte')?.remove();
               const fotos=[...galeria.querySelectorAll('img')];
@@ -681,7 +715,7 @@ function iniciarBusqueda(){
                 try{await img.decode();return fondoClaro(img)}catch{return false}
               }));
               if(!vigente()||actual!==turno)return;
-              const orden=ordenarFotosFicha(colores,claras);
+              const orden=ordenarFotosFicha(colores,claras,elegida);
               let mensajeFondo='';
               if(orden[0]?.foto&&!orden[0].clara&&!conservarOriginales){
                 info.textContent='Quitando el fondo con IA… La primera vez puede tardar unos segundos.';
@@ -694,7 +728,7 @@ function iniciarBusqueda(){
                 }catch{
                   if(!vigente()||actual!==turno)return;
                   info.textContent='No se pudo quitar el fondo. Puedes reintentar con la misma ficha.';
-                  usar.disabled=false;
+                  seleccion.disabled=false;usar.disabled=false;
                   usar.textContent='Reintentar con IA';
                   if(!vista.querySelector('.sin-recorte')){
                     const alternativa=document.createElement('button');
@@ -737,7 +771,7 @@ function iniciarBusqueda(){
                 if(c.estimada)filas.lastElementChild.querySelector('small').textContent='Foto de la galería · Verifica que coincida con el color.';
               }
               if(!colores.length)variante();
-              resultados.replaceChildren(vista);usar.remove();
+              resultados.replaceChildren(vista);usar.remove();seleccion.remove();
               info.textContent=mensajeFondo||'Ficha cargada. Revisa los colores y escribe tu precio antes de guardar.';
               (el('monto').disabled?el('oferta'):el('monto')).focus();
             };
