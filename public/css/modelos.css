@@ -80,10 +80,11 @@
 .modelo { --lado:clamp(104px,65cqw,144px); }
 .modelo:has(.cinta-producto) .modelo-datos {
   min-height:var(--lado);
-  padding:calc(var(--lado) * .34) calc(var(--lado) * .72) 10px 14px;
+  --inicio:max(14px, calc(var(--lado) + 110px - 100cqw));
+  padding:var(--inicio) calc(var(--lado) - var(--inicio) + 6px) 4px 14px;
   flex-direction:column;
   align-items:flex-start;
-  justify-content:flex-end;
+  justify-content:flex-start;
   gap:2px;
   overflow-wrap:anywhere;
 }
@@ -125,8 +126,7 @@
   .modelo:has(.cinta-producto) .modelo-datos {
     /* Subir los datos según el ancho libre a la izquierda de la diagonal. */
     --inicio:max(12px, calc(var(--lado) + 98px - 100cqw));
-    padding:var(--inicio) max(10px, calc(var(--lado) - var(--inicio) + 6px)) 4px 10px;
-    justify-content:flex-start;
+    padding-left:10px;
   }
   .modelo:has(.cinta-producto) .modelo-datos span {font-size:.76rem}
   .precio-previo {font-size:.8rem}
