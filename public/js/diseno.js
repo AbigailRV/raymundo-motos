@@ -107,7 +107,7 @@ function ofrecerDiseno(nombre,archivo,vista,solicitar,marcas=[]){
 
 function buscarMarcaEnRed(panel,nombre,solicitar,elegir){
   panel.innerHTML=`<button type="button" class="buscar-logo">Buscar logo original</button>
-    <small>Busca en Wikimedia Commons. Revisa la marca, la versión y las condiciones de uso en la fuente antes de elegir.</small>
+    <small>Busca en la tienda, Somos Moto, Wikimedia Commons y Wikipedia. Revisa la marca, la versión y las condiciones de uso en la fuente antes de elegir.</small>
     <p role="status"></p><div class="opciones-logo"></div>`;
   const buscar=panel.querySelector('button'),estado=panel.querySelector('p'),lista=panel.querySelector('div');
   let turno=0;
