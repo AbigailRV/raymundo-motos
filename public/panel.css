@@ -207,3 +207,8 @@ select{padding:8px}
 .fila .precio del{display:block;font-size:13px;color:var(--suave);font-weight:500}
 .fila .precio span{display:inline-block;vertical-align:middle}
 @media(max-width:460px){#precios-promocion .par{grid-template-columns:1fr}}
+.estilo-etiqueta{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;align-items:start}
+.estilo-etiqueta .linea{gap:6px;margin-top:6px}
+#alerta-contraste{color:#aa3616}
+#vista-etiqueta:has(.cinta-producto){display:block;position:relative;width:152px;aspect-ratio:1;background:white;border:1px solid var(--linea);border-radius:14px}
+@media(max-width:440px){.estilo-etiqueta{grid-template-columns:1fr}}

@@ -76,44 +76,28 @@
   .tono-actual { font-size: .8rem; }
 }
 
-/* La cinta se recorta en la esquina y deja libres el enlace y el zoom. */
-.cinta-producto {
-  --lado:116px;
-  position:absolute;
-  top:0;
-  right:0;
-  width:var(--lado);
-  height:var(--lado);
-  overflow:hidden;
-  border-top-right-radius:13px;
-  pointer-events:none;
-  z-index:1;
-}
-.cinta-producto .etiqueta-producto {
-  position:absolute;
-  left:59%;
-  top:41%;
-  transform:translate(-50%,-50%) rotate(45deg);
-  width:180%;
-  max-width:none;
-  padding:7px 48%;
-  border-radius:0;
-  text-align:center;
-  font-size:calc(var(--lado) * .099);
-  line-height:1.12;
-  font-weight:850;
-  text-wrap:balance;
-  box-shadow:0 3px 8px #0002,inset 0 0 0 1px #0001;
-}
-.cinta-larga .etiqueta-producto {font-size:calc(var(--lado) * .086);padding-block:5px}
+/* Reservar una cabecera para la cinta, sin superponerla a la imagen. */
+.modelo { --lado:clamp(114px,65cqw,144px); }
 .modelo:has(.cinta-producto) .modelo-datos {
-  padding-right:92px;
+  min-height:var(--lado);
+  padding:calc(var(--lado) * .34) calc(var(--lado) * .72) 10px 14px;
   flex-direction:column;
   align-items:flex-start;
-  gap:0;
+  justify-content:flex-end;
+  gap:2px;
   overflow-wrap:anywhere;
 }
-.galeria-principal .cinta-producto {--lado:clamp(138px,14vw,180px)}
+.modelo-datos span {max-width:100%}
+.galeria-principal:has(.cinta-producto) {
+  --lado:clamp(162px,18vw,208px);
+  padding-top:var(--lado);
+  aspect-ratio:auto;
+}
+.galeria-principal:has(.cinta-producto) img {
+  display:block;
+  height:auto;
+  aspect-ratio:1.4;
+}
 .galeria-principal:has(.cinta-producto) #ampliar {right:auto;left:14px}
 .precio-previo {
   display:flex;
@@ -138,8 +122,9 @@
 .precio-oferta {color:var(--rojo);font-weight:800}
 .ficha-precio .precio-previo {font-size:1.1rem}
 @container (max-width:220px) {
-  .cinta-producto {--lado:98px}
-  .modelo:has(.cinta-producto) .modelo-datos {padding-right:66px;min-height:66px}
-  .modelo:has(.cinta-producto) .modelo-datos span {font-size:.71rem}
+  .modelo:has(.cinta-producto) .modelo-datos {
+    padding:calc(var(--lado) * .7) calc(var(--lado) * .36) 6px 10px;
+  }
+  .modelo:has(.cinta-producto) .modelo-datos span {font-size:.76rem}
   .precio-previo {font-size:.8rem}
 }

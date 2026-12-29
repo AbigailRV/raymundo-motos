@@ -69,3 +69,16 @@ test('el carrito usa la oferta actual aunque se añadiera antes de la promoción
   assert.equal(contexto.porcentajeOferta(1500,1200),'20%');
   assert.equal(contexto.porcentajeOferta(3000,2500),'16.7%');
 });
+
+test('conserva la fuente y el color del texto y permite volver al contraste automático',()=>{
+  const estilo={...etiqueta,fuente:'deportiva',colorTexto:'#152945'};
+  const estado=guardar(inicial,{...datos,etiqueta:estilo});
+  const producto=estado.marcas[0].productos[0];
+  assert.deepEqual(producto.etiqueta,estilo);
+  const cambio={id:producto.id,accion:'etiqueta',etiqueta:{...etiqueta,fuente:'mono'}};
+  const actualizado=guardar(estado,cambio);
+  assert.deepEqual(actualizado.marcas[0].productos[0].etiqueta,cambio.etiqueta);
+  for(const valor of [{fuente:'cualquiera'},{colorTexto:'#000;display:none'}]){
+    assert.throws(()=>guardar(estado,{...cambio,etiqueta:{...etiqueta,...valor}}),{status:400});
+  }
+});

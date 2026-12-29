@@ -563,6 +563,12 @@ function editorEtiqueta(){
     '<label>Texto de la etiqueta<input id="texto-etiqueta" maxlength="28" placeholder="Elige una sugerencia o escribe tu texto"></label>'+
     '<div class="paleta-etiqueta">'+paletaEtiqueta.map(([nombre,color])=>'<button type="button" data-fondo="'+color+'" style="--fondo:'+color+'" title="'+nombre+'" aria-label="'+nombre+'" aria-pressed="false"></button>').join('')+
     '<label>Otro color<input type="color" id="color-etiqueta"></label></div>'+
+    '<div class="estilo-etiqueta"><label>Tipografía<select id="fuente-etiqueta">'+
+    '<option value="archivo">Archivo</option><option value="deportiva">Deportiva</option>'+
+    '<option value="clasica">Clásica</option><option value="mono">Monoespaciada</option></select></label>'+
+    '<div><label>Color del texto<input type="color" id="tinta-etiqueta"></label>'+
+    '<label class="linea"><input type="checkbox" id="contraste-auto"> Automático</label></div></div>'+
+    '<small id="alerta-contraste" role="status" hidden>El texto tiene poco contraste. Prueba otro color o activa Automático.</small>'+
     '<div id="precios-promocion" hidden><div class="par">'+
     '<label>Precio anterior (S/)<input type="number" id="anterior" inputmode="numeric" min="2" max="9999999" required></label>'+
     '<label>Precio de oferta (S/)<input type="number" id="oferta" inputmode="numeric" min="1" max="9999998" required></label></div>'+
@@ -572,7 +578,10 @@ function editorEtiqueta(){
 }
 function leerEtiqueta(){
   const texto=el('texto-etiqueta').value.trim();
-  return texto?{texto,color:el('color-etiqueta').value}:null;
+  if(!texto)return null;
+  const etiqueta={texto,color:el('color-etiqueta').value,fuente:el('fuente-etiqueta').value};
+  if(!el('contraste-auto').checked)etiqueta.colorTexto=el('tinta-etiqueta').value;
+  return etiqueta;
 }
 function preciosEtiqueta(){
   return el('precios-promocion').hidden?{precioAnterior:null}:
@@ -594,6 +603,10 @@ function prepararEtiqueta(p){
   }
   anterior.oninput=oferta.oninput=calcular;
   const texto=el('texto-etiqueta'),color=el('color-etiqueta'),quitar=el('quitar-etiqueta');
+  const fuente=el('fuente-etiqueta'),tinta=el('tinta-etiqueta'),auto=el('contraste-auto');
+  fuente.value=etiqueta?.fuente||'archivo';
+  auto.checked=!etiqueta?.colorTexto;
+  tinta.value=etiqueta?.colorTexto||'#ffffff';
   texto.value=etiqueta?.texto||'';
   color.value=etiqueta?.color||paletaEtiqueta[0][1];
   const sugerencias=campos.querySelectorAll('.sugerencias-etiqueta button');
@@ -611,7 +624,10 @@ function prepararEtiqueta(p){
     fin.hidden=promocion||!p?.precioAnterior;
     if(!fin.hidden)fin.textContent=monto?'La promoción terminará y se usará el precio en soles del formulario.':'Al guardar se recuperará el precio de S/ '+p.precioAnterior.toLocaleString('en-US')+'.';
     calcular();
-    el('vista-etiqueta').innerHTML=insigniaProducto(actual)||'Sin etiqueta';
+    if(auto.checked)tinta.value=colorAutomatico(color.value);
+    const a=luminanciaEtiqueta(color.value),b=luminanciaEtiqueta(tinta.value);
+    el('alerta-contraste').hidden=!actual||(Math.max(a,b)+.05)/(Math.min(a,b)+.05)>=4.5;
+    el('vista-etiqueta').innerHTML=cintaProducto(actual)||'Sin etiqueta';
     quitar.hidden=!actual;
     for(const btn of sugerencias)btn.setAttribute('aria-pressed',btn.textContent===actual?.texto);
     for(const btn of tonos)btn.setAttribute('aria-pressed',btn.dataset.fondo===color.value);
@@ -619,7 +635,8 @@ function prepararEtiqueta(p){
   for(const btn of sugerencias)btn.onclick=()=>{texto.value=btn.textContent;mostrar()};
   for(const btn of tonos)btn.onclick=()=>{color.value=btn.dataset.fondo;mostrar()};
   quitar.onclick=()=>{texto.value='';mostrar();texto.focus()};
-  texto.oninput=color.oninput=mostrar;
+  tinta.oninput=()=>{auto.checked=false;mostrar()};
+  fuente.onchange=auto.onchange=texto.oninput=color.oninput=mostrar;
   mostrar();
 }
 function cambiarEtiqueta(m,p){
