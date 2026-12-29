@@ -371,6 +371,27 @@ async function revisarFondos(lista){
     if(fila.isConnected)await fila.revisarFondo();
   }
 }
+function recordarFotos(lista){
+  [...lista.children].forEach((fila,orden)=>{
+    if(fila.respaldo)return;
+    const img=fila.querySelector('img').getAttribute('src');
+    fila.respaldo={orden,img:img||fila.fuente.getAttribute('src')||undefined};
+  });
+}
+function restaurarFotos(lista){
+  const colores=[...lista.children].map(fila=>({
+    orden:fila.respaldo?.orden??Infinity,
+    img:fila.respaldo?.img||fila.fuente.getAttribute('src')||undefined,
+    nombre:fila.querySelector('input:not([type])').value,
+    hex:fila.querySelector('[type=color]').value
+  })).sort((a,b)=>a.orden-b.orden);
+  const primera=colores.findIndex(c=>c.img);
+  if(primera>0)colores.unshift(...colores.splice(primera,1));
+  lista.replaceChildren();
+  for(const c of colores)variante({...c,manual:!!c.img});
+  lista.querySelector('.elegir-principal input')?.focus();
+  avisar('Se restauraron las fotos disponibles de cada color.');
+}
 function compartirPrincipal(){
   const [base,...filas]=el('variantes').children;
   if(!base.fuente.hasAttribute('src')){
@@ -379,12 +400,13 @@ function compartirPrincipal(){
   }
   base.querySelector('.elegir-principal input').checked=true;
   for(const fila of filas){
-    if(!fila.compartida)fila.conservarFuente=fila.querySelector('[type=checkbox]').checked;
+    fila.querySelector('.elegir-principal input').checked=false;
+    if(!fila.compartida)fila.conservarFuente=fila.querySelector('.linea input').checked;
     fila.compartida=true;
     const recorte=fila.querySelector('.fondo-foto');
     if(recorte)recorte.hidden=true;
     fila.automatica=true;
-    fila.querySelector('[type=checkbox]').checked=false;
+    fila.querySelector('.linea input').checked=false;
     fila.generar(base);
   }
 }
@@ -402,9 +424,14 @@ function variante(c={}){
   const div=document.createElement('div');div.className='variante';
   div.compartida=!principal&&(c.compartida||(!c.original&&(c.automatica||!c.img)));
   div.automatica=!!div.compartida||!c.img||!!c.automatica;
+  div.respaldo=c.respaldo;
   div.fuente=document.createElement('img');
   // Las variantes creadas sin foto propia comparten la fuente principal.
   if(c.original)div.fuente.src=c.original;
+  else if(div.compartida&&c.respaldo?.img){
+    div.fuente.src=c.respaldo.img;
+    div.conservarFuente=true;
+  }
   else if(c.img&&(principal||!c.automatica))div.fuente.src=c.img;
   div.innerHTML=`<div><img alt="Vista previa" ${c.img?'src="'+esc(c.img)+'"':'hidden'}>
     <label class="subir"><span>${principal?'Foto principal':'Subir foto'}</span><input type="file" accept="image/jpeg,image/png,image/webp" ${principal&&!c.img?'required':''}></label></div>
@@ -445,7 +472,7 @@ function variante(c={}){
   function cambiar(nuevaFoto=false){
     div.automatica=!sinCambios.checked;
     if(!div.automatica){
-      if(div.compartida)lista.firstElementChild.querySelector('.elegir-principal input').checked=false;
+      if(div.compartida&&div.respaldo)div.respaldo.img=div.fuente.getAttribute('src');
       div.compartida=false;div.cancelar();recorte.hidden=false;
       if(div.fuente.hasAttribute('src')){img.src=div.fuente.getAttribute('src');img.hidden=false}
     }
@@ -472,6 +499,7 @@ function variante(c={}){
   div.append(recorte);
   let carga=0,anterior;
   function aplicarFoto(src,nueva){
+    if(nueva&&div===lista.firstElementChild&&lista.children.length>1)recordarFotos(lista);
     revision++;
     div.fuente.src=src;
     img.src=src;img.hidden=false;
@@ -480,7 +508,7 @@ function variante(c={}){
     if(nueva){
       div.compartida=false;
       sinCambios.checked=div!==lista.firstElementChild;
-      if(sinCambios.checked)lista.firstElementChild.querySelector('.elegir-principal input').checked=false;
+      if(sinCambios.checked&&div.respaldo)div.respaldo.img=src;
       cambiar();
       if(div===lista.firstElementChild)compartirPrincipal();
     }else if(div===lista.firstElementChild)actualizarVariantes();
@@ -563,9 +591,9 @@ function variante(c={}){
   };
   const promover=document.createElement('label');
   promover.className='elegir-principal';
-  promover.innerHTML='<input type="radio" name="foto-original"> Usar esta foto como original';
-  const radio=promover.querySelector('input');
-  radio.onclick=evento=>{
+  promover.innerHTML='<input type="checkbox" name="foto-original"> Usar esta foto como original';
+  const marcar=promover.querySelector('input');
+  marcar.onclick=evento=>{
     if(lista.querySelector('.fondo-foto:disabled')){
       evento.preventDefault();avisar('Espera a que termine el procesamiento de las fotos.');return;
     }
@@ -574,7 +602,9 @@ function variante(c={}){
       evento.preventDefault();avisar('Primero sube una foto.');return;
     }
   };
-  radio.onchange=()=>{
+  marcar.onchange=()=>{
+    if(!marcar.checked){restaurarFotos(lista);return}
+    recordarFotos(lista);
     const base=lista.firstElementChild;
     if(base===div){compartirPrincipal();return}
     if(!div.fuente.hasAttribute('src')){
@@ -899,7 +929,7 @@ function editar(m,p,rapido=false){
     <div class="par"><label>Tipo<select id="tipo"><option value="combustion">Gasolina</option><option value="electrica">Eléctrica</option></select></label>${precio}</div>
     <label class="linea"><input type="checkbox" id="visible" ${p?.oculto?'':'checked'}> Mostrar en la tienda</label><br>
     ${editorEtiqueta()}
-    <h3>Colores y fotos</h3><small>Cada color conserva su foto. Si prefieres la misma vista para todos, marca una foto como original. La IA quita el fondo automáticamente.</small>
+    <h3>Colores y fotos</h3><small>Cada color conserva su foto. Si prefieres la misma vista para todos, marca una foto como original. Desmárcala para recuperar las fotos de cada color. La IA quita el fondo automáticamente.</small>
     <div id="variantes"></div><button type="button" id="otro">＋ Agregar color</button>
     <details open><summary>Especificaciones técnicas</summary>
     <div class="resumen-ia">
@@ -917,7 +947,8 @@ function editar(m,p,rapido=false){
         etiqueta:leerEtiqueta(),...preciosEtiqueta(),marca:el('fabricante').value,nombre:el('modelo').value,tipo:el('tipo').value,oculto:!el('visible').checked,
         colores:[...campos.querySelectorAll('.variante')].map(div=>({
           original:div.automatica&&!div.compartida?div.fuente.getAttribute('src')||undefined:undefined,
-          manual:div.querySelector('[type=checkbox]').checked,
+          manual:div.querySelector('.linea input').checked,
+          respaldo:div.respaldo&&{...div.respaldo,img:div.respaldo.img&&div.respaldo.img===div.querySelector('img').getAttribute('src')?true:div.respaldo.img},
           automatica:div.automatica,img:div.querySelector('img').getAttribute('src'),nombre:div.querySelector('input:not([type])').value,hex:div.querySelector('[type=color]').value})),
         specs:[...campos.querySelectorAll('.detalle')].map(div=>[...div.querySelectorAll('input')].map(i=>i.value))
       });
@@ -931,7 +962,7 @@ function editar(m,p,rapido=false){
   (p?.colores||[{}]).forEach(variante);
   if(p){
     const lista=el('variantes');
-    if(lista.children.length>1&&[...lista.children].slice(1).every(f=>f.compartida)){
+    if(lista.children.length>1&&[...lista.children].some(f=>f.respaldo)){
       lista.querySelector('.elegir-principal input').checked=true;
     }
     revisarFondos(lista);

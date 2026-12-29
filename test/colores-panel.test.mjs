@@ -54,3 +54,25 @@ test('un recorte sin objeto permite reintentar y libera el worker',async()=>{
   await assert.rejects(recortarFondo({decode(){}}),/Recorte dudoso/);
   assert.equal(terminado,true);
 });
+
+test('restaura fotos y orden tras cambiar de original y volver a guardar',async()=>{
+  const {modificar}=await import('../lib/catalogo.mjs');
+  const estado={version:'1',banners:[],marcas:[{id:'davest',productos:[]}]};
+  const jpg=n=>'data:image/jpeg;base64,'+Buffer.from([255,216,255,n]).toString('base64');
+  const datos={marca:'davest',nombre:'E-CARGO 3',tipo:'electrica',precio:7470,specs:[]};
+  const guardado=modificar(estado,{...datos,version:'1',colores:[
+    {nombre:'Rojo',hex:'#ff0000',manual:true,img:jpg(1),respaldo:{orden:1,img:true}},
+    {nombre:'Negro',hex:'#111111',automatica:true,img:jpg(2),respaldo:{orden:0,img:jpg(3)}}
+  ]});
+  const p=guardado.marcas[0].productos[0];
+  assert.equal(guardado.archivos.length,3);
+  assert.equal(p.colores[0].respaldo.img,p.colores[0].img);
+  const colores=p.colores.slice().sort((a,b)=>a.respaldo.orden-b.respaldo.orden)
+    .map(c=>({nombre:c.nombre,hex:c.hex,img:c.respaldo.img,manual:true}));
+  const salida=modificar(guardado,{...datos,id:p.id,version:guardado.version,colores});
+  assert.equal(salida.archivos.length,0);
+  const restauradas=salida.marcas[0].productos[0].colores;
+  assert.equal(restauradas[0].nombre,'Negro');
+  assert.equal(restauradas[0].img,p.colores[1].respaldo.img);
+  assert.ok(restauradas.every(c=>!c.respaldo&&!c.automatica));
+});
