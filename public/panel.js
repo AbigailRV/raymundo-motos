@@ -911,27 +911,16 @@ function editar(m,p,rapido=false){
 el('nuevo').onclick=()=>editar();
 
 
-function logoTexto(nombre){
-  const canvas=document.createElement('canvas');
-  canvas.width=800;canvas.height=320;
-  const ctx=canvas.getContext('2d');
-  ctx.fillStyle='#fff';ctx.fillRect(0,0,800,320);
-  ctx.fillStyle='#17191c';ctx.textAlign='center';ctx.textBaseline='middle';
-  ctx.font='bold 160px sans-serif';
-  const ancho=ctx.measureText(nombre).width;
-  if(ancho>740)ctx.font='bold '+(160*740/ancho)+'px sans-serif';
-  ctx.fillText(nombre,400,160);
-  return canvas.toDataURL('image/jpeg',.92);
-}
 el('nueva-marca').onclick=()=>{
   abrir('Agregar marca',`
     <label>Nombre de la marca<input id="nombre-marca" required maxlength="50" placeholder="Ej. Kawasaki"></label>
-    <br><label>Subir logo propio (opcional)<input type="file" id="archivo-logo" accept="image/jpeg,image/png,image/webp"></label>
-    <small>Si no eliges una imagen, usaremos el nombre sobre fondo blanco.</small>
+    <br><label>Subir logo original<input type="file" id="archivo-logo" accept="image/jpeg,image/png,image/webp"></label>
+    <small>Elige un logo de la búsqueda o sube un archivo JPG, PNG o WebP.</small>
     <img id="vista-logo" hidden alt="Vista previa del logo">
     <label class="linea"><input type="checkbox" id="en-portada" checked> Mostrar en el carrusel de inicio</label>`,async()=>{
     const nombre=el('nombre-marca').value.trim().replace(/\s+/g,' ');
     const logo=el('vista-logo').getAttribute('src');
+    if(!logo)throw Error('Selecciona un logo de la búsqueda o sube el archivo original.');
     await api('guardar',{version,accion:'marca',nombre,logo,carrusel:el('en-portada').checked});
     el('marca').value=marcas.find(m=>m.nombre===nombre).id;
     el('estado').value=el('buscar').value='';
@@ -940,24 +929,34 @@ el('nueva-marca').onclick=()=>{
     avisar('Marca guardada. Ya puedes agregar su primer producto.');
   });
   const archivo=el('archivo-logo'),vista=el('vista-logo'),nombre=el('nombre-marca');
-  nombre.oninput=()=>{
-    if(archivo.files.length)return;
-    vista.hidden=!nombre.value.trim();
-    vista.src=logoTexto(nombre.value.trim());
-  };
+  const panel=document.createElement('section');
+  panel.className='diseno alternativas';
+  archivo.closest('label').before(panel);
+  function limpiarLogo(){
+    vista.hidden=true;vista.removeAttribute('src');
+  }
+  nombre.oninput=()=>{if(!archivo.files.length)limpiarLogo()};
   archivo.onchange=async()=>{
     const file=archivo.files[0];
-    if(!file){archivo.setCustomValidity('');nombre.oninput();return}
+    limpiarLogo();
+    archivo.setCustomValidity('');
+    if(!file)return;
     archivo.setCustomValidity('Espera a que se cargue el logo.');
     try{
       const src=await foto(file);
       if(file!==archivo.files[0])return;
       vista.src=src;vista.hidden=false;archivo.setCustomValidity('');
     }catch{
+      if(file!==archivo.files[0])return;
       archivo.setCustomValidity('Elige otra imagen JPG, PNG o WebP de menos de 20 MB.');archivo.reportValidity();
     }
   };
-  ofrecerDiseno('marca',nombre,archivo,vista,api);
+  buscarMarcaEnRed(panel,nombre,api,src=>{
+    archivo.value='';archivo.setCustomValidity('');
+    vista.src=src;vista.hidden=false;
+    panel.querySelector('p').textContent='Logo seleccionado. Revisa la vista previa antes de guardar.';
+    vista.scrollIntoView?.({block:'nearest'});
+  });
   nombre.focus();
 };
 
@@ -1003,7 +1002,7 @@ function editarBanner(b){
     }
   };
   if(b)previa.dataset.original=b.img;
-  ofrecerDiseno('banner',el('descripcion'),archivo,previa,api,marcas);
+  ofrecerDiseno(el('descripcion'),archivo,previa,api,marcas);
   el('campos').querySelector('.modos-diseno button').focus({preventScroll:true});
 }
 function pintarPortada(){
