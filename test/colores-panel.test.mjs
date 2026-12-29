@@ -40,3 +40,15 @@ test('pinta la carrocería oscura y conserva el fondo blanco aunque haya una fra
   assert.ok(data[5050*4+2]>data[5050*4]+60);
   assert.deepEqual([...data.slice(0,4)],[255,255,255,255]);
 });
+
+test('un recorte sin objeto permite reintentar y libera el worker',async()=>{
+  let terminado=false;
+  class Worker {
+    postMessage(){this.onmessage({data:new Float32Array(320*320)})}
+    terminate(){terminado=true}
+  }
+  const ctx={drawImage(){},getImageData:()=>({data:new Uint8ClampedArray(320*320*4)})};
+  const {recortarFondo}=panel({Worker,setTimeout,clearTimeout,document:{createElement:()=>({getContext:()=>ctx})}});
+  await assert.rejects(recortarFondo({decode(){}}),/Recorte dudoso/);
+  assert.equal(terminado,true);
+});

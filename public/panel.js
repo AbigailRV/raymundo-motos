@@ -314,6 +314,48 @@ function fondoClaro(img){
   }
   return blancos>=228;
 }
+async function recortarFondo(img){
+  await img.decode();
+  const mini=document.createElement('canvas');
+  mini.width=mini.height=320;
+  const ctx=mini.getContext('2d');
+  ctx.drawImage(img,0,0,320,320);
+  const pixels=ctx.getImageData(0,0,320,320);
+  const worker=new Worker('/ia/recorte.mjs',{type:'module'});
+  let reloj,mascara;
+  try{
+    mascara=await new Promise((resolve,reject)=>{
+      reloj=setTimeout(reject,60000);
+      worker.onmessage=e=>resolve(e.data);
+      worker.onerror=reject;
+      worker.postMessage(pixels.data);
+    });
+  }finally{
+    clearTimeout(reloj);
+    worker.terminate();
+  }
+  if(mascara?.length!==320*320)throw Error('No se obtuvo el recorte.');
+  // Suavizar solo la transición. El color y el detalle salen de la foto original.
+  let visibles=0;
+  for(let i=0;i<mascara.length;i++){
+    const t=Math.max(0,Math.min(1,(mascara[i]-.25)/.48));
+    pixels.data[4*i+3]=255*t*t*(3-2*t);
+    if(t>.5)visibles++;
+  }
+  if(visibles<mascara.length*.025||visibles>mascara.length*.96)throw Error('Recorte dudoso.');
+  ctx.putImageData(pixels,0,0);
+  const lienzo=document.createElement('canvas');
+  lienzo.width=img.naturalWidth;lienzo.height=img.naturalHeight;
+  const fondo=lienzo.getContext('2d');
+  fondo.drawImage(img,0,0);
+  fondo.globalCompositeOperation='destination-in';
+  fondo.drawImage(mini,0,0,lienzo.width,lienzo.height);
+  fondo.globalCompositeOperation='destination-over';
+  fondo.fillStyle='#fff';
+  fondo.fillRect(0,0,lienzo.width,lienzo.height);
+  return lienzo.toDataURL('image/jpeg',.92);
+}
+
 function ordenarFotosFicha(colores,claras){
   let indice=0;
   const orden=colores.map(c=>({...c,clara:c.foto?claras[indice++]:false}))
@@ -563,18 +605,46 @@ function iniciarBusqueda(){
             info.textContent=marca?'Revisa la versión. Tú decides el precio de venta.':'Esta marca todavía no está en la tienda. Agrégala en Marcas antes de importar.';
             const usar=vista.querySelector('button');
             usar.disabled=!marca;
-            usar.onclick=async()=>{
+            usar.onclick=async(evento)=>{
+              const conservarOriginales=evento?.currentTarget?.classList.contains('sin-recorte');
               if(!vigente()||actual!==turno)return;
               const filas=el('variantes');
               if((el('modelo').value||el('detalles').children.length||filas.querySelector('img[src]')||filas.children.length>1||filas.querySelector('input:not([type])').value)&&
                 !confirm('¿Reemplazar el modelo, las fotos y las características del formulario? Se conservará el precio que escribiste.'))return;
               usar.disabled=true;
+              vista.querySelector('.sin-recorte')?.remove();
               const fotos=[...galeria.querySelectorAll('img')];
               const claras=await Promise.all(fotos.map(async img=>{
                 try{await img.decode();return fondoClaro(img)}catch{return false}
               }));
               if(!vigente()||actual!==turno)return;
               const orden=ordenarFotosFicha(colores,claras);
+              let mensajeFondo='';
+              if(orden[0]?.foto&&!orden[0].clara&&!conservarOriginales){
+                info.textContent='Quitando el fondo con IA… La primera vez puede tardar unos segundos.';
+                usar.textContent='Preparando foto…';
+                try{
+                  const principal=fotos.find(img=>img.getAttribute('src')===orden[0].foto);
+                  orden[0].foto=await recortarFondo(principal);
+                  for(const color of orden.slice(1))color.compartida=true;
+                  mensajeFondo='Fondo blanco generado con IA. Revisa el recorte y los colores antes de guardar.';
+                }catch{
+                  if(!vigente()||actual!==turno)return;
+                  info.textContent='No se pudo quitar el fondo. Puedes reintentar con la misma ficha.';
+                  usar.disabled=false;
+                  usar.textContent='Reintentar con IA';
+                  if(!vista.querySelector('.sin-recorte')){
+                    const alternativa=document.createElement('button');
+                    alternativa.type='button';
+                    alternativa.className='sin-recorte';
+                    alternativa.textContent='Usar ficha sin recorte';
+                    alternativa.onclick=usar.onclick;
+                    vista.append(alternativa);
+                  }
+                  return;
+                }
+                if(!vigente()||actual!==turno)return;
+              }
               el('fabricante').value=marca.id;
               el('modelo').value=ficha.nombre;
               el('tipo').value=ficha.tipo;
@@ -605,8 +675,7 @@ function iniciarBusqueda(){
               }
               if(!colores.length)variante();
               resultados.replaceChildren(vista);usar.remove();
-              const sinFondoClaro=orden.some(c=>c.foto)&&!orden[0].clara;
-              info.textContent=sinFondoClaro?'La ficha no tiene una foto con fondo blanco. Sube una como principal para aplicarla a todos los colores.':'Ficha cargada. Revisa los colores y escribe tu precio antes de guardar.';
+              info.textContent=mensajeFondo||'Ficha cargada. Revisa los colores y escribe tu precio antes de guardar.';
               (el('monto').disabled?el('oferta'):el('monto')).focus();
             };
             resultados.prepend(vista);info.scrollIntoView({block:'nearest'});
@@ -724,7 +793,7 @@ function editar(m,p,rapido=false){
     <div class="par"><label>Tipo<select id="tipo"><option value="combustion">Gasolina</option><option value="electrica">Eléctrica</option></select></label>${precio}</div>
     <label class="linea"><input type="checkbox" id="visible" ${p?.oculto?'':'checked'}> Mostrar en la tienda</label><br>
     ${editorEtiqueta()}
-    <h3>Colores y fotos</h3><small>Al reemplazar la foto principal, se generarán los demás colores a partir de ella. Usa una foto con fondo blanco y revisa las simulaciones antes de guardar.</small>
+    <h3>Colores y fotos</h3><small>Al reemplazar la foto principal, se generarán los demás colores a partir de ella. Si la ficha no incluye fotos con fondo blanco, la IA recortará la principal. Revisa las simulaciones antes de guardar.</small>
     <div id="variantes"></div><button type="button" id="compartir-foto">Usar la foto principal para todos los colores</button> <button type="button" id="otro">＋ Agregar color</button>
     <details open><summary>Especificaciones técnicas</summary>
     <div class="resumen-ia">
