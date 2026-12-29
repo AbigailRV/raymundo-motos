@@ -92,14 +92,7 @@
 }
 .modelo-datos span {max-width:100%}
 .galeria-principal:has(.cinta-producto) {
-  --lado:clamp(162px,18vw,208px);
-  padding-top:var(--lado);
-  aspect-ratio:auto;
-}
-.galeria-principal:has(.cinta-producto) img {
-  display:block;
-  height:auto;
-  aspect-ratio:1.4;
+  --lado:min(36vw, clamp(162px,18vw,208px));
 }
 .galeria-principal:has(.cinta-producto) #ampliar {right:auto;left:14px}
 .precio-previo {
