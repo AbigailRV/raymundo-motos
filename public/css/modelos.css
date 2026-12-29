@@ -76,16 +76,12 @@
   .tono-actual { font-size: .8rem; }
 }
 
-/* La diagonal es de 45°. Cada píxel que sube la foto se reserva en el lateral. */
-.modelo {
-  --lado:clamp(104px,65cqw,144px);
-  --subida:clamp(10px, calc(12cqw - 10px), 26px);
-}
-.modelo:has(.cinta-producto) .tarjeta-foto {
-  padding-inline:var(--subida);
-}
+.modelo { --lado:clamp(104px,65cqw,144px); }
 .modelo:has(.cinta-producto) .modelo-datos {
-  min-height:calc(var(--lado) - var(--subida));
+  /* En una diagonal de 45°, el fondo libre se mide sumando ambas distancias.
+     Usar la escala de object-fit: contain sin reducir el tamaño de la foto. */
+  --libre:min((100cqw - 20px) * var(--libre-x, 0), (100cqw / 1.22 - 15px) * var(--libre-y, 0));
+  min-height:calc(var(--lado) - 7px - var(--libre));
   --inicio:max(14px, calc(var(--lado) + 110px - 100cqw));
   padding:var(--inicio) calc(var(--lado) - var(--inicio) + 6px) 4px 14px;
   flex-direction:column;
