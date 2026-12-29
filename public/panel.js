@@ -86,7 +86,7 @@ function listar(){
       fila.innerHTML=`<img src="${esc(p.colores[0].img)}" alt="" loading="lazy">
         <div><strong>${esc(p.nombre)}</strong><small>${esc(m.nombre)} · ${p.tipo==='electrica'?'Eléctrica':'Gasolina'}</small>
           <button class="editar-etiqueta" aria-label="Editar etiqueta de ${esc(p.nombre)}">${insigniaProducto(p.etiqueta)||'＋ Etiqueta'}</button></div>
-        <span class="estado ${p.oculto||m.oculto?'oculto':''}">${m.oculto?'Marca oculta':p.oculto?'Oculto':'Visible'}</span>
+        <span class="estado ${p.oculto||m.oculto?'estado-inactivo':''}">${m.oculto?'Marca oculta':p.oculto?'Oculto':'Visible'}</span>
         <button class="precio" aria-label="Cambiar precio de ${esc(p.nombre)}" title="Cambiar precio"><span>${p.precioAnterior?'<del>S/ '+p.precioAnterior.toLocaleString('en-US')+'</del>':''}S/ ${p.precio.toLocaleString('en-US')}</span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 21l1-5L17 3l4 4L8 20zM14 6l4 4"/></svg></button>
         <button>Editar</button>`;
       fila.querySelector('.editar-etiqueta').onclick=()=>cambiarEtiqueta(m,p);
@@ -375,6 +375,8 @@ function compartirPrincipal(){
   }
   for(const fila of filas){
     fila.compartida=true;
+    const recorte=fila.querySelector('.fondo-foto');
+    if(recorte)recorte.hidden=true;
     fila.automatica=true;
     fila.querySelector('[type=checkbox]').checked=false;
     fila.generar(base);
@@ -446,7 +448,7 @@ function variante(c={}){
   function cambiar(nuevaFoto=false){
     div.automatica=!sinCambios.checked;
     if(!div.automatica){
-      div.compartida=false;div.cancelar();
+      div.compartida=false;div.cancelar();recorte.hidden=false;
       if(div.fuente.hasAttribute('src')){img.src=div.fuente.getAttribute('src');img.hidden=false}
     }
     if(div===lista.firstElementChild)actualizarVariantes(nuevaFoto);
@@ -465,21 +467,81 @@ function variante(c={}){
     nombre.placeholder=nombre.value?'Ej. Rojo':'Nombre del color';
     cambiar();
   };
-  archivo.onchange=async()=>{
-    const file=archivo.files[0];
-    if(!file){archivo.setCustomValidity('');return}
-    archivo.setCustomValidity('Espera a que termine de cargar la foto.');
-    try{
-      const src=await foto(file);
-      if(file!==archivo.files[0])return;
-      opcion.hidden=false;
+  const recorte=document.createElement('button');
+  recorte.type='button';recorte.className='fondo-foto';
+  recorte.textContent='Quitar fondo con IA';
+  recorte.hidden=!div.fuente.hasAttribute('src')||div.compartida;
+  div.append(recorte);
+  let carga=0,anterior;
+  function aplicarFoto(src,nueva){
+    revision++;
+    div.fuente.src=src;
+    img.src=src;img.hidden=false;
+    tono.setCustomValidity('');archivo.required=false;
+    opcion.hidden=false;
+    if(nueva){
       div.compartida=false;
       sinCambios.checked=div!==lista.firstElementChild;
-      revision++;div.automatica=false;tono.setCustomValidity('');estado.textContent='';
-      div.fuente.src=src;img.src=src;img.hidden=false;archivo.setCustomValidity('');archivo.required=false;
-      el('error').textContent='';cambiar();
+      cambiar();
       if(div===lista.firstElementChild)compartirPrincipal();
-    }catch(e){archivo.setCustomValidity('Prueba otra foto JPG, PNG o WebP.');archivo.reportValidity()}
+    }else if(div===lista.firstElementChild)actualizarVariantes();
+    else if(div.automatica)div.generar(lista.firstElementChild);
+  }
+  async function prepararFoto(file,forzar=false){
+    const turno=++carga;
+    const fuente=div.fuente.getAttribute('src');
+    const vigente=()=>turno===carga&&div.isConnected&&(!div.compartida||file);
+    recorte.disabled=true;
+    archivo.setCustomValidity('Espera a que termine el procesamiento de la foto.');
+    try{
+      const src=file?await foto(file):fuente;
+      if(!vigente()||!src)return;
+      const original=new Image();
+      original.src=src;
+      await original.decode();
+      if(!vigente())return;
+      let limpia=src;
+      const necesita=forzar||!fondoClaro(original);
+      if(necesita){
+        estado.textContent='Quitando el fondo con IA…';
+        try{limpia=await recortarFondo(original)}
+        catch{
+          if(!vigente())return;
+          if(file)aplicarFoto(src,true);
+          anterior=null;recorte.hidden=false;recorte.textContent='Reintentar recorte con IA';
+          estado.textContent='No se pudo recortar. Se conserva la foto original.';
+          return;
+        }
+      }
+      if(!vigente()||(!necesita&&!file))return;
+      anterior=necesita?src:null;
+      recorte.hidden=false;
+      recorte.textContent=anterior?'Deshacer recorte':'Quitar fondo con IA';
+      estado.textContent=anterior?'Fondo blanco generado. Revisa la foto antes de guardar.':'';
+      aplicarFoto(limpia,!!file);
+    }catch{
+      if(vigente())estado.textContent='No se pudo leer la foto. Revisa el archivo.';
+    }finally{
+      if(turno===carga){
+        recorte.disabled=false;
+        archivo.setCustomValidity('');
+        if(file)archivo.value='';
+      }
+    }
+  }
+  recorte.onclick=()=>{
+    if(anterior){
+      const src=anterior;anterior=null;
+      recorte.textContent='Quitar fondo con IA';estado.textContent='';
+      aplicarFoto(src,false);
+    }else prepararFoto(null,true);
+  };
+  div.revisarFondo=()=>{
+    if(!carga&&!div.compartida&&div.fuente.hasAttribute('src'))return prepararFoto(null);
+  };
+  archivo.onchange=()=>{
+    const file=archivo.files[0];
+    if(file)return prepararFoto(file);
   };
   div.querySelector('button').onclick=()=>{
     if(lista.childElementCount===1){el('error').textContent='Conserva al menos un color con su foto.';return}
@@ -491,6 +553,7 @@ function variante(c={}){
       base.compartida=false;
       base.cancelar();
       base.querySelector('.linea').hidden=false;
+      base.querySelector('.fondo-foto').hidden=!base.fuente.hasAttribute('src');
       base.querySelector('.subir span').textContent='Foto principal';
       base.querySelector('input').required=!base.fuente.hasAttribute('src');
       actualizarVariantes();
@@ -793,7 +856,7 @@ function editar(m,p,rapido=false){
     <div class="par"><label>Tipo<select id="tipo"><option value="combustion">Gasolina</option><option value="electrica">Eléctrica</option></select></label>${precio}</div>
     <label class="linea"><input type="checkbox" id="visible" ${p?.oculto?'':'checked'}> Mostrar en la tienda</label><br>
     ${editorEtiqueta()}
-    <h3>Colores y fotos</h3><small>Al reemplazar la foto principal, se generarán los demás colores a partir de ella. Si la ficha no incluye fotos con fondo blanco, la IA recortará la principal. Revisa las simulaciones antes de guardar.</small>
+    <h3>Colores y fotos</h3><small>Al reemplazar la foto principal, se generarán los demás colores a partir de ella. La IA quita el fondo al subir una foto o editar un producto. Revisa el resultado antes de guardar.</small>
     <div id="variantes"></div><button type="button" id="compartir-foto">Usar la foto principal para todos los colores</button> <button type="button" id="otro">＋ Agregar color</button>
     <details open><summary>Especificaciones técnicas</summary>
     <div class="resumen-ia">
@@ -823,6 +886,16 @@ function editar(m,p,rapido=false){
   el('fabricante').value=m?.id||el('marca').value;
   el('tipo').value=p?.tipo||'combustion';
   (p?.colores||[{}]).forEach(variante);
+  if(p){
+    // Procesar una foto a la vez para limitar el uso de memoria en celulares.
+    const lista=el('variantes');
+    (async()=>{
+      for(const fila of [...lista.children]){
+        if(!lista.isConnected||!modal.open)break;
+        await fila.revisarFondo();
+      }
+    })();
+  }
   (p?.specs||[]).forEach(detalle);
   el('compartir-foto').onclick=()=>{
     if(el('variantes').children.length<2)return avisar('Agrega otro color para generar su foto.');

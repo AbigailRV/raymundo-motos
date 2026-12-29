@@ -27,7 +27,7 @@ label{display:grid;gap:5px;font-size:14px;font-weight:650;min-width:0}
 .filtros{grid-template-columns:2fr 1fr 1fr;margin-top:26px}
 #cuenta{margin:18px 0 10px;font-size:14px}
 #filas,#login,dialog{border:1px solid var(--linea);border-radius:14px;background:white}
-.fila{display:grid;grid-template-columns:88px 1fr 95px 165px 92px;align-items:center;gap:16px;padding:16px 22px;border-bottom:1px solid var(--linea)}
+.fila{display:grid;grid-template-columns:80px minmax(0,1fr) 116px 144px 264px;align-items:center;gap:16px;padding:16px 22px;border-bottom:1px solid var(--linea)}
 .fila:last-child{border:none}
 .fila img,.variante img{width:80px;height:72px;object-fit:contain}
 .fila strong,.fila small{display:block;overflow-wrap:anywhere}
@@ -35,7 +35,7 @@ label{display:grid;gap:5px;font-size:14px;font-weight:650;min-width:0}
 .precio svg{margin-left:8px;vertical-align:middle}
 .estado{font-size:14px;color:var(--suave)}
 .estado::before{content:"";display:inline-block;width:8px;height:8px;background:#168348;margin-right:7px;border-radius:50%}
-.oculto::before{background:#94979c}
+.estado-inactivo::before{background:#94979c}
 #login{max-width:430px;margin:7vh auto;padding:clamp(20px,4vw,36px)}
 #login h1{font-size:25px;margin-bottom:6px}
 #login label{margin:26px 0 18px}
@@ -67,9 +67,6 @@ button{font-size:14px;padding:10px}
 .filtros{grid-template-columns:1fr 1fr;gap:8px}
 #buscar{grid-column:1/-1}
 select{padding:8px}
-.fila{grid-template-columns:68px 1fr auto;gap:6px 10px;padding:14px 10px}
-.fila img{grid-row:span 2;width:66px}
-.fila button:last-child{grid-column:3;grid-row:2}
 .fila .precio{font-size:15px}
 .estado{font-size:12px}
 #editor{padding:16px}
@@ -89,7 +86,7 @@ select{padding:8px}
   .altas { width:100%; gap:8px }
   .altas button { padding-inline:5px; flex:1 }
 }
-.pestanas{display:flex;gap:24px;border-bottom:1px solid #cfd2d6;margin-bottom:26px}
+.pestanas{display:flex;flex-wrap:wrap;gap:6px clamp(10px,3vw,24px);border-bottom:1px solid #cfd2d6;margin-bottom:26px}
 .pestanas button{padding:6px 0 12px;border:0;border-bottom:3px solid transparent;border-radius:0;background:none;color:var(--suave)}
 .pestanas [aria-pressed=true]{color:var(--tinta);border-color:var(--rojo)}
 .ayuda{margin:12px 0 20px;max-width:680px}
@@ -121,7 +118,13 @@ select{padding:8px}
 .acciones-tienda{display:flex;align-items:center;gap:6px}
 .acciones-tienda button{padding:10px 12px}
 .acciones-tienda .borrar:hover{color:var(--rojo);border-color:var(--rojo)}
-.fila{grid-template-columns:80px minmax(0,1fr) 116px 144px auto}
+.fila>.acciones-tienda{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+.fila>.acciones-tienda button{padding-inline:4px}
+.fila>div{min-width:0}
+.fila .precio{display:flex;align-items:center;justify-content:space-between;gap:4px;padding-inline:0 10px;font-variant-numeric:tabular-nums}
+.fila .precio svg{flex:none;margin:0}
+.fila .estado{white-space:nowrap}
+.fila .editar-etiqueta .etiqueta-producto{max-width:100%;white-space:normal;overflow-wrap:anywhere}
 #logos .elemento{grid-template-columns:120px minmax(0,1fr) auto 130px auto}
 .control-carrusel{gap:8px;min-height:44px;cursor:pointer}
 .control-carrusel:has(:disabled){opacity:.55;cursor:default}
@@ -129,9 +132,10 @@ select{padding:8px}
 .confirmar-baja img{width:110px;height:74px;object-fit:contain}
 .confirmar-baja ~ p,.confirmar-baja ~ label{margin-top:14px}
 @media(max-width:940px){
-  .fila{grid-template-columns:68px 1fr auto;gap:6px 10px;padding:14px}
+  .fila{grid-template-columns:68px minmax(0,1fr) auto;gap:6px 10px;padding:12px}
   .fila img{grid-row:span 2;width:66px}
-  .fila .precio{grid-column:2/4;grid-row:2}
+  .fila .precio{grid-column:2/4;grid-row:2;justify-content:flex-start;gap:10px}
+  .fila .estado{align-self:start;padding-top:3px}
   #logos .elemento{grid-template-columns:1fr 1fr;gap:8px}
   .acciones-tienda{grid-column:1/-1;margin-top:6px}
   .acciones-tienda button{flex:1;padding:8px 4px}
@@ -212,3 +216,23 @@ select{padding:8px}
 #alerta-contraste{color:#aa3616}
 #vista-etiqueta:has(.cinta-producto){display:block;position:relative;width:152px;aspect-ratio:1;background:white;border:1px solid var(--linea);border-radius:14px}
 @media(max-width:440px){.estilo-etiqueta{grid-template-columns:1fr}}
+
+.variante .fondo-foto{grid-column:1/-1;justify-self:start;font-size:14px;min-height:36px;padding:6px 10px}
+@media(max-width:460px){
+  .fila .estado{grid-column:2/-1;grid-row:2;padding:0}
+  .fila .precio{grid-row:3;min-height:36px;padding:0}
+  .fila>img{grid-row:1/4;align-self:start}
+  .fila>div:first-of-type{grid-column:2/-1}
+  .fila{gap:3px 8px}
+  .variante{grid-template-columns:76px minmax(0,1fr) 40px}
+  .variante .subir{font-size:12px;overflow-wrap:anywhere}
+  #compartir-foto,#otro{width:100%;margin-bottom:8px}
+}
+@media(max-width:380px){
+  .filtros{grid-template-columns:minmax(0,1fr)}
+  #buscar{grid-column:1}
+  .altas{flex-direction:column}
+  .variante{grid-template-columns:minmax(0,1fr) 54px}
+  .variante>div{grid-column:1/-1;grid-row:auto}
+  .variante>button{grid-column:1/-1}
+}
