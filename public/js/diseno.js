@@ -107,19 +107,25 @@ function ofrecerDiseno(nombre,archivo,vista,solicitar,marcas=[]){
 
 function buscarMarcaEnRed(panel,nombre,solicitar,elegir){
   panel.innerHTML=`<button type="button" class="buscar-logo">Buscar logo original</button>
-    <small>Busca en la tienda, Somos Moto, Wikimedia Commons y Wikipedia. Revisa la marca, la versión y las condiciones de uso en la fuente antes de elegir.</small>
+    <small>Buscamos primero en las webs oficiales conocidas. Revisa la fuente antes de elegir.</small>
+    <details><summary>¿No aparece? Buscar en otra web</summary>
+      <label>Web de la marca (opcional)<input type="text" inputmode="url" maxlength="500" placeholder="https://www.marca.com" autocomplete="off"></label>
+      <small>Pega la dirección y pulsa «Buscar logo original». También buscaremos en esa página.</small>
+    </details>
     <p role="status"></p><div class="opciones-logo"></div>`;
   const buscar=panel.querySelector('button'),estado=panel.querySelector('p'),lista=panel.querySelector('div');
   let turno=0;
-  nombre.addEventListener('input',()=>{turno++;buscar.disabled=false;lista.replaceChildren();estado.textContent=''});
+  const web=panel.querySelector('input');
+  for(const campo of [nombre,web])campo.addEventListener('input',()=>{turno++;buscar.disabled=false;lista.replaceChildren();estado.textContent=''});
   buscar.onclick=async()=>{
     if(!nombre.value.trim()){nombre.focus();estado.textContent='Escribe el nombre de la marca arriba.';return}
     const id=++turno;
     lista.replaceChildren();buscar.disabled=true;estado.textContent='Buscando logos…';
     try{
-      const {logos}=await solicitar('logos',{nombre:nombre.value.trim()});
+      const {logos}=await solicitar('logos',{nombre:nombre.value.trim(),web:web.value.trim()});
       if(id!==turno||!panel.isConnected)return;
       estado.textContent=logos.length?'Elige el logo que corresponde a la marca.':'Sin resultados. Prueba con el nombre corto de la marca o sube el archivo oficial.';
+      if(web.value.trim()&&logos.length&&!logos.some(l=>l.titulo.startsWith('Web indicada')||l.titulo.startsWith('Web oficial')))estado.textContent='No encontramos un logo en esa página. Estas son otras opciones.';
       for(const logo of logos){
         const item=document.createElement('div');
         item.innerHTML='<button type="button" disabled><img alt=""><span></span></button><a target="_blank" rel="noopener noreferrer">Ver fuente ↗</a>';

@@ -58,7 +58,7 @@ async function atender(req,res,puedeReintentar){
       await guardar();
       res.setHeader('Set-Cookie',cookie+'='+token+'; Path=/; Secure; HttpOnly; SameSite=Strict; Max-Age=28800');
     }else if(!sesiones[session])return error('Inicia sesión.',401);
-    else if(op==='logos')return responder(await buscarLogos(data.nombre));
+    else if(op==='logos')return responder(await buscarLogos(data.nombre,data.web));
     else if(op==='diseno')return responder(await generarDiseno(data,req.headers['x-vercel-oidc-token']||process.env.VERCEL_OIDC_TOKEN));
     else if(op==='buscar-moto')return responder(await consultarMoto(data));
     else if(op==='salir'||op==='clave'){

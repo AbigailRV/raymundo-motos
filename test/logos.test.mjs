@@ -33,3 +33,23 @@ test('combina resultados, descarta duplicados, fotos de autos y URLs externas',a
   const {logos}=await buscarLogos('Honda');
   assert.deepEqual(logos.map(l=>l.titulo),['HONDA · Tienda','Honda Motors logo']);
 });
+
+test('el logo oficial precede a la tienda y se descartan dominios ajenos',async t=>{
+  const solicitudes=[];
+  t.mock.method(globalThis,'fetch',async url=>{
+    solicitudes.push(String(url));
+    if(url.href==='https://motos.honda.com.pe/')return new Response('<img src="https://ajena.test/honda-logo.png"><img alt="Logo" src="https://cdn-motos-honda.b-cdn.net/honda.png">');
+    if(url.hostname==='cdn-motos-honda.b-cdn.net')return new Response('<svg xmlns="http://www.w3.org/2000/svg" width="150" height="40"><rect width="100" height="30" fill="red"/></svg>',{headers:{'Content-Type':'image/svg+xml'}});
+    throw Error();
+  });
+  const {logos}=await buscarLogos('Honda');
+  assert.deepEqual(logos.map(l=>l.fuente),['https://motos.honda.com.pe/','/img/marcas/honda.webp']);
+  assert.match(logos[0].imagen,/^data:image\/png/);
+  assert.ok(!solicitudes.some(s=>s.includes('ajena.test')));
+});
+
+test('una web indicada no puede apuntar a una IP local y se conservan alternativas',async t=>{
+  t.mock.method(globalThis,'fetch',async()=>{throw Error()});
+  const {logos}=await buscarLogos('Davest','https://127.0.0.1');
+  assert.deepEqual(logos.map(l=>l.fuente),['/img/marcas/davest.webp']);
+});
