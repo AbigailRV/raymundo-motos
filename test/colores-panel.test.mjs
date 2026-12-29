@@ -9,24 +9,26 @@ function panel(contexto={}){
   return contexto;
 }
 
-test('prioriza fondo blanco y simula fotos ausentes, duplicadas y con otro fondo',()=>{
+test('conserva las fotos propias y simula solo las ausentes o repetidas de la principal',()=>{
   const {ordenarFotosFicha}=panel();
   const entrada=[{foto:'calle'},{foto:'estudio'},{foto:'estudio'},{},{foto:'otro estudio'}];
-  const filas=ordenarFotosFicha(entrada,[false,true,true,true]);
-  assert.equal(filas[0].foto,'estudio');
-  assert.deepEqual(filas.slice(1).map(c=>c.compartida),[true,true,false,true]);
+  const filas=ordenarFotosFicha(entrada);
+  assert.equal(filas[0].foto,'calle');
+  assert.deepEqual(filas.slice(1).map(c=>c.compartida),[false,false,true,false]);
   assert.deepEqual(ordenarFotosFicha([],[]),[]);
-  assert.equal(ordenarFotosFicha([{foto:'a'},{foto:'b'}],[false,false])[1].compartida,false);
+  assert.equal(ordenarFotosFicha([{foto:'a'},{foto:'a'}])[1].compartida,true);
 });
 
 test('reemplazar la principal vuelve a generar incluso los colores importados manualmente',()=>{
-  const base={fuente:{hasAttribute:()=>true}};
+  const radio={checked:false};
+  const base={fuente:{hasAttribute:()=>true},querySelector:()=>radio};
   let cantidad=0;
   const filas=[true,false].map(checked=>{
     const caja={checked};
     return {querySelector:()=>caja,generar(origen){assert.equal(origen,base);assert.equal(caja.checked,false);cantidad++}};
   });
   panel({el:()=>({children:[base,...filas]})}).compartirPrincipal();
+  assert.equal(radio.checked,true);
   assert.equal(cantidad,2);
   assert.ok(filas.every(f=>f.compartida&&f.automatica));
 });

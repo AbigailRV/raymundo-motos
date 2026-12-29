@@ -356,16 +356,20 @@ async function recortarFondo(img){
   return lienzo.toDataURL('image/jpeg',.92);
 }
 
-function ordenarFotosFicha(colores,claras,elegida){
-  let indice=0;
-  const orden=colores.map(c=>({...c,elegida:c===elegida,clara:c.foto?claras[indice++]:false}))
-    .sort((a,b)=>Number(!!b.foto)-Number(!!a.foto));
-  const principal=orden.findIndex(c=>elegida?c.elegida:c.clara);
-  if(principal>0)orden.unshift(...orden.splice(principal,1));
-  for(const c of orden.slice(1)){
-    c.compartida=!!elegida||!c.foto||(orden[0].clara&&!c.clara)||c.foto===orden[0].foto;
-  }
+function ordenarFotosFicha(colores){
+  const orden=colores.map(c=>({...c}));
+  // Mantener la foto propia de cada color. Solo los que no tienen imagen
+  // o repiten la misma foto necesitan una simulación.
+  const primera=orden.findIndex(c=>c.foto);
+  if(primera>0)orden.unshift(...orden.splice(primera,1));
+  for(const c of orden.slice(1))c.compartida=!c.foto||c.foto===orden[0].foto;
   return orden;
+}
+async function revisarFondos(lista){
+  for(const fila of [...lista.children]){
+    if(!lista.isConnected||!modal.open)break;
+    if(fila.isConnected)await fila.revisarFondo();
+  }
 }
 function compartirPrincipal(){
   const [base,...filas]=el('variantes').children;
@@ -373,7 +377,9 @@ function compartirPrincipal(){
     el('error').textContent='Primero sube la foto principal.';
     return;
   }
+  base.querySelector('.elegir-principal input').checked=true;
   for(const fila of filas){
+    if(!fila.compartida)fila.conservarFuente=fila.querySelector('[type=checkbox]').checked;
     fila.compartida=true;
     const recorte=fila.querySelector('.fondo-foto');
     if(recorte)recorte.hidden=true;
@@ -410,7 +416,7 @@ function variante(c={}){
   const opcion=document.createElement('label');
   opcion.className='linea';
   opcion.style.gridColumn='1/-1';
-  opcion.innerHTML='<input type="checkbox"> Usar la foto original sin cambiar el color';
+  opcion.innerHTML='<input type="checkbox"> Conservar el color de esta foto';
   div.append(opcion);
   opcion.hidden=!principal&&!div.fuente.hasAttribute('src');
   const sinCambios=opcion.querySelector('input');
@@ -419,7 +425,7 @@ function variante(c={}){
   let revision=0;
   div.generar=async base=>{
     const turno=++revision;
-    let original=div.compartida?base.fuente:div.fuente;
+    const original=div.compartida?base.fuente:div.fuente;
     const desde=base.querySelector('[type=color]').value;
     img.hidden=true;img.removeAttribute('src');
     const aviso=texto=>{estado.textContent=texto;tono.setCustomValidity(texto)};
@@ -429,15 +435,6 @@ function variante(c={}){
     try{
       await original.decode();
       if(turno!==revision||!div.isConnected)return;
-      // Las fichas anteriores pueden tener una foto de galería con fondo propio.
-      if(div!==base&&!div.compartida&&!fondoClaro(original)&&base.fuente.hasAttribute('src')){
-        await base.fuente.decode();
-        if(turno!==revision||!div.isConnected)return;
-        if(fondoClaro(base.fuente)){
-          div.compartida=true;
-          original=base.fuente;
-        }
-      }
       img.src=pintarMoto(original,tono.value);
       img.hidden=false;tono.setCustomValidity('');
       estado.textContent='Color simulado · Revisa la foto antes de guardar.';
@@ -448,6 +445,7 @@ function variante(c={}){
   function cambiar(nuevaFoto=false){
     div.automatica=!sinCambios.checked;
     if(!div.automatica){
+      if(div.compartida)lista.firstElementChild.querySelector('.elegir-principal input').checked=false;
       div.compartida=false;div.cancelar();recorte.hidden=false;
       if(div.fuente.hasAttribute('src')){img.src=div.fuente.getAttribute('src');img.hidden=false}
     }
@@ -482,6 +480,7 @@ function variante(c={}){
     if(nueva){
       div.compartida=false;
       sinCambios.checked=div!==lista.firstElementChild;
+      if(sinCambios.checked)lista.firstElementChild.querySelector('.elegir-principal input').checked=false;
       cambiar();
       if(div===lista.firstElementChild)compartirPrincipal();
     }else if(div===lista.firstElementChild)actualizarVariantes();
@@ -549,7 +548,10 @@ function variante(c={}){
     div.remove();
     if(primera){
       const base=lista.firstElementChild;
-      if(base.compartida)base.fuente=div.fuente;
+      if(base.compartida){
+        base.fuente=div.fuente;
+        base.querySelector('.elegir-principal input').checked=true;
+      }
       base.compartida=false;
       base.cancelar();
       base.querySelector('.linea').hidden=false;
@@ -559,15 +561,23 @@ function variante(c={}){
       actualizarVariantes();
     }
   };
-  const promover=document.createElement('button');
-  promover.type='button';promover.className='elegir-principal';
-  promover.textContent='Usar como principal para todos los colores';
-  promover.onclick=()=>{
+  const promover=document.createElement('label');
+  promover.className='elegir-principal';
+  promover.innerHTML='<input type="radio" name="foto-original"> Usar esta foto como original';
+  const radio=promover.querySelector('input');
+  radio.onclick=evento=>{
+    if(lista.querySelector('.fondo-foto:disabled')){
+      evento.preventDefault();avisar('Espera a que termine el procesamiento de las fotos.');return;
+    }
     const base=lista.firstElementChild;
-    if(base===div)return;
-    if(lista.querySelector('.fondo-foto:disabled'))return avisar('Espera a que termine el procesamiento de las fotos.');
+    if(!div.fuente.hasAttribute('src')&&!base.fuente.hasAttribute('src')){
+      evento.preventDefault();avisar('Primero sube una foto.');return;
+    }
+  };
+  radio.onchange=()=>{
+    const base=lista.firstElementChild;
+    if(base===div){compartirPrincipal();return}
     if(!div.fuente.hasAttribute('src')){
-      if(!base.fuente.hasAttribute('src'))return avisar('Primero sube una foto.');
       div.fuente.src=base.fuente.getAttribute('src');
     }
     div.compartida=false;
@@ -577,11 +587,14 @@ function variante(c={}){
     div.querySelector('.subir span').textContent='Foto principal';
     archivo.required=false;
     opcion.hidden=false;recorte.hidden=false;
-    if(div.automatica)div.generar(div);
+    if(div.conservarFuente){
+      sinCambios.checked=true;
+      cambiar();
+    }else if(div.automatica)div.generar(div);
     compartirPrincipal();
     div.scrollIntoView({block:'nearest'});
   };
-  div.append(promover);
+  div.insertBefore(promover,opcion);
   div.cancelar=()=>{revision++;tono.setCustomValidity('');estado.textContent=''};
   lista.append(div);
   if(div.automatica&&(!principal||c.img)){
@@ -688,20 +701,11 @@ function iniciarBusqueda(){
             }
             const galeria=document.createElement('div');
             galeria.className='colores-web';
-            const seleccion=document.createElement('fieldset');
-            seleccion.className='seleccion-principal';
-            seleccion.innerHTML='<legend>Foto principal</legend><label><input type="radio" name="foto-base" value="auto" checked> Automática</label><small>O elige una foto para generar todos los colores con la misma vista.</small>';
-            seleccion.append(galeria);
             for(const c of colores){
               const figura=document.createElement('figure');
               if(c.foto){
                 const img=new Image();img.src=c.foto;img.alt=c.nombre||ficha.nombre;
-                const elegirFoto=document.createElement('label');
-                const radio=document.createElement('input');
-                radio.type='radio';radio.name='foto-base';radio.value=String(colores.indexOf(c));
-                radio.setAttribute('aria-label','Foto principal · '+(c.nombre||'Foto '+(colores.indexOf(c)+1)));
-                elegirFoto.append(img,radio);
-                figura.append(elegirFoto);
+                figura.append(img);
               }
               const titulo=document.createElement('figcaption');
               titulo.textContent=c.nombre||'Confirma el color';
@@ -713,53 +717,17 @@ function iniciarBusqueda(){
               }
               galeria.append(figura);
             }
-            if(colores.length)vista.querySelector('strong').after(galeria.querySelector('img')?seleccion:galeria);
+            if(colores.length)vista.querySelector('strong').after(galeria);
             if(ficha.omitidos)vista.querySelector(':scope > small').textContent='Solo se importan 12 colores por producto. Revisa las variantes.';
             info.textContent=marca?'Revisa la versión. Tú decides el precio de venta.':'Esta marca todavía no está en la tienda. Agrégala en Marcas antes de importar.';
             const usar=vista.querySelector('button');
             usar.disabled=!marca;
-            usar.onclick=async(evento)=>{
-              const conservarOriginales=evento?.currentTarget?.classList.contains('sin-recorte');
+            usar.onclick=()=>{
               if(!vigente()||actual!==turno)return;
               const filas=el('variantes');
               if((el('modelo').value||el('detalles').children.length||filas.querySelector('img[src]')||filas.children.length>1||filas.querySelector('input:not([type])').value)&&
                 !confirm('¿Reemplazar el modelo, las fotos y las características del formulario? Se conservará el precio que escribiste.'))return;
-              const elegida=colores[seleccion.querySelector(':checked')?.value];
-              seleccion.disabled=true;
-              usar.disabled=true;
-              vista.querySelector('.sin-recorte')?.remove();
-              const fotos=[...galeria.querySelectorAll('img')];
-              const claras=await Promise.all(fotos.map(async img=>{
-                try{await img.decode();return fondoClaro(img)}catch{return false}
-              }));
-              if(!vigente()||actual!==turno)return;
-              const orden=ordenarFotosFicha(colores,claras,elegida);
-              let mensajeFondo='';
-              if(orden[0]?.foto&&!orden[0].clara&&!conservarOriginales){
-                info.textContent='Quitando el fondo con IA… La primera vez puede tardar unos segundos.';
-                usar.textContent='Preparando foto…';
-                try{
-                  const principal=fotos.find(img=>img.getAttribute('src')===orden[0].foto);
-                  orden[0].foto=await recortarFondo(principal);
-                  for(const color of orden.slice(1))color.compartida=true;
-                  mensajeFondo='Fondo blanco generado con IA. Revisa el recorte y los colores antes de guardar.';
-                }catch{
-                  if(!vigente()||actual!==turno)return;
-                  info.textContent='No se pudo quitar el fondo. Puedes reintentar con la misma ficha.';
-                  seleccion.disabled=false;usar.disabled=false;
-                  usar.textContent='Reintentar con IA';
-                  if(!vista.querySelector('.sin-recorte')){
-                    const alternativa=document.createElement('button');
-                    alternativa.type='button';
-                    alternativa.className='sin-recorte';
-                    alternativa.textContent='Usar ficha sin recorte';
-                    alternativa.onclick=usar.onclick;
-                    vista.append(alternativa);
-                  }
-                  return;
-                }
-                if(!vigente()||actual!==turno)return;
-              }
+              const orden=ordenarFotosFicha(colores);
               el('fabricante').value=marca.id;
               el('modelo').value=ficha.nombre;
               el('tipo').value=ficha.tipo;
@@ -789,8 +757,9 @@ function iniciarBusqueda(){
                 if(c.estimada)filas.lastElementChild.querySelector('small').textContent='Foto de la galería · Verifica que coincida con el color.';
               }
               if(!colores.length)variante();
-              resultados.replaceChildren(vista);usar.remove();seleccion.remove();
-              info.textContent=mensajeFondo||'Ficha cargada. Revisa los colores y escribe tu precio antes de guardar.';
+              resultados.replaceChildren(vista);usar.remove();galeria.remove();
+              revisarFondos(filas);
+              info.textContent='Ficha cargada. Revisa los colores y escribe tu precio antes de guardar.';
               (el('monto').disabled?el('oferta'):el('monto')).focus();
             };
             resultados.prepend(vista);resultados.scrollTop=0;info.scrollIntoView({block:'nearest'});
@@ -930,8 +899,8 @@ function editar(m,p,rapido=false){
     <div class="par"><label>Tipo<select id="tipo"><option value="combustion">Gasolina</option><option value="electrica">Eléctrica</option></select></label>${precio}</div>
     <label class="linea"><input type="checkbox" id="visible" ${p?.oculto?'':'checked'}> Mostrar en la tienda</label><br>
     ${editorEtiqueta()}
-    <h3>Colores y fotos</h3><small>Al reemplazar la foto principal, se generarán los demás colores a partir de ella. La IA quita el fondo al subir una foto o editar un producto. Revisa el resultado antes de guardar.</small>
-    <div id="variantes"></div><button type="button" id="compartir-foto">Usar la foto principal para todos los colores</button> <button type="button" id="otro">＋ Agregar color</button>
+    <h3>Colores y fotos</h3><small>Cada color conserva su foto. Si prefieres la misma vista para todos, marca una foto como original. La IA quita el fondo automáticamente.</small>
+    <div id="variantes"></div><button type="button" id="otro">＋ Agregar color</button>
     <details open><summary>Especificaciones técnicas</summary>
     <div class="resumen-ia">
       <label for="resumen-moto">Resumen de la moto</label>
@@ -961,20 +930,13 @@ function editar(m,p,rapido=false){
   el('tipo').value=p?.tipo||'combustion';
   (p?.colores||[{}]).forEach(variante);
   if(p){
-    // Procesar una foto a la vez para limitar el uso de memoria en celulares.
     const lista=el('variantes');
-    (async()=>{
-      for(const fila of [...lista.children]){
-        if(!lista.isConnected||!modal.open)break;
-        await fila.revisarFondo();
-      }
-    })();
+    if(lista.children.length>1&&[...lista.children].slice(1).every(f=>f.compartida)){
+      lista.querySelector('.elegir-principal input').checked=true;
+    }
+    revisarFondos(lista);
   }
   (p?.specs||[]).forEach(detalle);
-  el('compartir-foto').onclick=()=>{
-    if(el('variantes').children.length<2)return avisar('Agrega otro color para generar su foto.');
-    compartirPrincipal();
-  };
   el('otro').onclick=()=>{
     if(el('variantes').childElementCount>=12){el('error').textContent='Puedes añadir hasta 12 colores.';return}
     variante();
