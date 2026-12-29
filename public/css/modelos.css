@@ -76,10 +76,16 @@
   .tono-actual { font-size: .8rem; }
 }
 
-/* Reservar una cabecera para la cinta, sin superponerla a la imagen. */
-.modelo { --lado:clamp(104px,65cqw,144px); }
+/* La diagonal es de 45°. Cada píxel que sube la foto se reserva en el lateral. */
+.modelo {
+  --lado:clamp(104px,65cqw,144px);
+  --subida:clamp(10px, calc(12cqw - 10px), 26px);
+}
+.modelo:has(.cinta-producto) .tarjeta-foto {
+  padding-inline:var(--subida);
+}
 .modelo:has(.cinta-producto) .modelo-datos {
-  min-height:var(--lado);
+  min-height:calc(var(--lado) - var(--subida));
   --inicio:max(14px, calc(var(--lado) + 110px - 100cqw));
   padding:var(--inicio) calc(var(--lado) - var(--inicio) + 6px) 4px 14px;
   flex-direction:column;
