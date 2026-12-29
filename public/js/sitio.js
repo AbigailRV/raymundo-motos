@@ -90,40 +90,6 @@ function tarjetaProducto({ marca, producto }) {
   </article>`;
 }
 
-// Medir una vez por carga, también al cambiar de color. Conservar la zona
-// segura completa si el navegador no permite leer la foto.
-function medirEsquinaModelo(img) {
-  const tarjeta = img.closest('.modelo:has(.cinta-producto)');
-  if (!tarjeta) return;
-  tarjeta.style.removeProperty('--libre-x');
-  tarjeta.style.removeProperty('--libre-y');
-  const lienzo = document.createElement('canvas');
-  const lado = lienzo.width = lienzo.height = 128;
-  const ctx = lienzo.getContext('2d');
-  if (!ctx) return;
-  ctx.drawImage(img, 0, 0, lado, lado);
-  let datos;
-  try {
-    datos = ctx.getImageData(0, 0, lado, lado).data;
-  } catch { return; }
-  const ancho = img.naturalWidth, alto = img.naturalHeight;
-  let libre = Math.min(ancho, alto) * .36;
-  for (let y = 0; y * alto < libre * lado; y++) {
-    for (let x = 0; x * ancho + y * alto < libre * lado; x++) {
-      const i = ((y + 1) * lado - 1 - x) * 4;
-      if (datos[i + 3] > 16 && Math.min(datos[i], datos[i + 1], datos[i + 2]) < 240) {
-        libre = (x * ancho + y * alto) / lado;
-      }
-    }
-  }
-  tarjeta.style.setProperty('--libre-x', libre / ancho);
-  tarjeta.style.setProperty('--libre-y', libre / alto);
-}
-
-document.addEventListener('load', e => {
-  if (e.target.matches?.('.modelo .tarjeta-foto img')) medirEsquinaModelo(e.target);
-}, true);
-
 document.addEventListener('click', e => {
   const boton = e.target.closest('.modelo [data-color]');
   if (!boton) return;

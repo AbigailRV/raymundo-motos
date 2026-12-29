@@ -25,9 +25,9 @@
   text-transform: uppercase;
   font-size: .8rem;
 }
-.modelo .tarjeta-foto { aspect-ratio: 1.22; padding: 5px 10px 10px; }
+.modelo .tarjeta-foto { flex: none; height: calc(100cqw / 1.22); padding: 5px 10px 10px; }
 .modelo .tarjeta-cuerpo { padding-bottom: 10px; }
-.modelo-precio { margin-top: auto; padding: 8px 0 13px; }
+.modelo-precio { padding: 8px 0 13px; }
 .modelo-precio .precio { font-size: 1.28rem; }
 .modelo-precio a {
   display: inline-flex;
@@ -40,7 +40,7 @@
 .modelo-precio a::after { content: ''; position: absolute; inset: 0; }
 .modelo-precio a:hover { text-decoration: underline; }
 .modelo-precio .icono { width: 16px; height: 16px; }
-.modelo-tonos { border-top: 1px solid var(--linea); padding-top: 9px; }
+.modelo-tonos { margin-top: auto; border-top: 1px solid var(--linea); padding-top: 9px; }
 .tono-actual { color: var(--suave); font-size: .87rem; }
 .muestras { display: flex; flex-wrap: wrap; margin-left: -6px; }
 .muestras button,.tono-unico {
@@ -77,12 +77,12 @@
 }
 
 .modelo { --lado:clamp(104px,65cqw,144px); }
-.modelo:has(.cinta-producto) .modelo-datos {
-  /* En una diagonal de 45°, el fondo libre se mide sumando ambas distancias.
-     Usar la escala de object-fit: contain sin reducir el tamaño de la foto. */
-  --libre:min((100cqw - 20px) * var(--libre-x, 0), (100cqw / 1.22 - 15px) * var(--libre-y, 0));
-  min-height:calc(var(--lado) - 7px - var(--libre));
+/* La miniatura conserva su posición con cualquier foto o color. */
+.rejilla-productos:has(.cinta-producto) .modelo-datos {
   --inicio:max(14px, calc(var(--lado) + 110px - 100cqw));
+  min-height:calc(var(--inicio) + 2.6rem + 6px);
+}
+.modelo:has(.cinta-producto) .modelo-datos {
   padding:var(--inicio) calc(var(--lado) - var(--inicio) + 6px) 4px 14px;
   flex-direction:column;
   align-items:flex-start;
@@ -125,9 +125,10 @@
 .precio-oferta {color:var(--rojo);font-weight:800}
 .ficha-precio .precio-previo {font-size:1.1rem}
 @container (max-width:220px) {
-  .modelo:has(.cinta-producto) .modelo-datos {
+  .rejilla-productos:has(.cinta-producto) .modelo-datos {
     /* Subir los datos según el ancho libre a la izquierda de la diagonal. */
     --inicio:max(12px, calc(var(--lado) + 98px - 100cqw));
+    justify-content:flex-start;
     padding-left:10px;
   }
   .modelo:has(.cinta-producto) .modelo-datos span {font-size:.76rem}
