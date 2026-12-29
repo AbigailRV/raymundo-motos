@@ -224,7 +224,10 @@ function pintarMoto(imagen,destino){
   }
   const intensidad=percentil(cromas,.8),referencia=percentil(valores,.75);
   const pastel=intensidad<65;
-  const pigmento=mejor>canvas.width*canvas.height*.004&&intensidad>=14;
+  // Una línea de adorno de color no representa la pintura de una moto oscura.
+  const oscuros=grises.subarray(0,85).reduce((a,b)=>a+b,0);
+  const carroceriaOscura=oscuros>canvas.width*canvas.height*.018&&mejor<oscuros*.85;
+  const pigmento=!carroceriaOscura&&mejor>canvas.width*canvas.height*.004&&intensidad>=14;
   let gris=120;
   if(!pigmento){
     let faltan=grises.reduce((a,b)=>a+b,0)*.70;
@@ -275,10 +278,14 @@ function pintarMoto(imagen,destino){
     }else{
       // Evitar el fondo blanco y la zona inferior de las ruedas.
       const y=i/d.length,v=(min+max)/2;
-      if(y<.15||y>.76||v<10||v>248||sat>36)continue;
+      if(y<(carroceriaOscura ? .09 : .15)||y>.76||v<10||v>248||sat>36)continue;
 
       peso=limitar((36-sat)/24)*limitar((248-v)/14)*limitar((v-10)/18)*
         limitar(2-Math.abs(v-gris)/(gris<65?44:70));
+      if(carroceriaOscura){
+        // Suavizar el límite inferior para conservar ruedas, sombras y reflejos.
+        peso*=limitar((.76-y)/.11)*limitar((v-12)/22)*limitar((144-v)/58);
+      }
       luz=limitar(v/Math.max(55,gris));
       brillo=limitar((v-Math.max(55,gris))/Math.max(1,255-gris));
     }
@@ -293,19 +300,58 @@ function pintarMoto(imagen,destino){
   ctx.putImageData(pixels,0,0);
   return canvas.toDataURL('image/jpeg',.9);
 }
+function fondoClaro(img){
+  const lienzo=document.createElement('canvas');
+  lienzo.width=lienzo.height=40;
+  const ctx=lienzo.getContext('2d');
+  ctx.drawImage(img,0,0,40,40);
+  const d=ctx.getImageData(0,0,40,40).data;
+  let blancos=0;
+  for(let y=0;y<40;y++)for(let x=0;x<40;x++){
+    if(x>=2&&x<38&&y>=2&&y<38)continue;
+    const i=(y*40+x)*4;
+    if(Math.min(d[i],d[i+1],d[i+2])>=232)blancos++;
+  }
+  return blancos>=228;
+}
+function ordenarFotosFicha(colores,claras){
+  let indice=0;
+  const orden=colores.map(c=>({...c,clara:c.foto?claras[indice++]:false}))
+    .sort((a,b)=>Number(!!b.foto)-Number(!!a.foto));
+  const principal=orden.findIndex(c=>c.clara);
+  if(principal>0)orden.unshift(...orden.splice(principal,1));
+  for(const c of orden.slice(1)){
+    c.compartida=!c.foto||(orden[0].clara&&!c.clara)||c.foto===orden[0].foto;
+  }
+  return orden;
+}
+function compartirPrincipal(){
+  const [base,...filas]=el('variantes').children;
+  if(!base.fuente.hasAttribute('src')){
+    el('error').textContent='Primero sube la foto principal.';
+    return;
+  }
+  for(const fila of filas){
+    fila.compartida=true;
+    fila.automatica=true;
+    fila.querySelector('[type=checkbox]').checked=false;
+    fila.generar(base);
+  }
+}
 function actualizarVariantes(nuevaFoto=true){
   const lista=el('variantes');
   for(const fila of lista.children){
     if(!fila.automatica)continue;
     const tono=fila.querySelector('[type=color]');
-    if((nuevaFoto&&!fila.fuente.hasAttribute('src'))||fila===lista.firstElementChild||!tono.validity.valid||
+    if((nuevaFoto&&fila.compartida)||fila===lista.firstElementChild||!tono.validity.valid||
        tono.value===lista.firstElementChild.querySelector('[type=color]').value)fila.generar(lista.firstElementChild);
   }
 }
 function variante(c={}){
   const lista=el('variantes'),principal=!lista.children.length;
   const div=document.createElement('div');div.className='variante';
-  div.automatica=!c.img||!!c.automatica;
+  div.compartida=!principal&&(c.compartida||(!c.original&&(c.automatica||!c.img)));
+  div.automatica=!!div.compartida||!c.img||!!c.automatica;
   div.fuente=document.createElement('img');
   // Las variantes creadas sin foto propia comparten la fuente principal.
   if(c.original)div.fuente.src=c.original;
@@ -329,7 +375,7 @@ function variante(c={}){
   let revision=0;
   div.generar=async base=>{
     const turno=++revision;
-    const original=div.fuente.hasAttribute('src')?div.fuente:base.fuente;
+    let original=div.compartida?base.fuente:div.fuente;
     const desde=base.querySelector('[type=color]').value;
     img.hidden=true;img.removeAttribute('src');
     const aviso=texto=>{estado.textContent=texto;tono.setCustomValidity(texto)};
@@ -339,6 +385,15 @@ function variante(c={}){
     try{
       await original.decode();
       if(turno!==revision||!div.isConnected)return;
+      // Las fichas anteriores pueden tener una foto de galería con fondo propio.
+      if(div!==base&&!div.compartida&&!fondoClaro(original)&&base.fuente.hasAttribute('src')){
+        await base.fuente.decode();
+        if(turno!==revision||!div.isConnected)return;
+        if(fondoClaro(base.fuente)){
+          div.compartida=true;
+          original=base.fuente;
+        }
+      }
       img.src=pintarMoto(original,tono.value);
       img.hidden=false;tono.setCustomValidity('');
       estado.textContent='Color simulado · Revisa la foto antes de guardar.';
@@ -349,7 +404,7 @@ function variante(c={}){
   function cambiar(nuevaFoto=false){
     div.automatica=!sinCambios.checked;
     if(!div.automatica){
-      div.cancelar();
+      div.compartida=false;div.cancelar();
       if(div.fuente.hasAttribute('src')){img.src=div.fuente.getAttribute('src');img.hidden=false}
     }
     if(div===lista.firstElementChild)actualizarVariantes(nuevaFoto);
@@ -376,10 +431,12 @@ function variante(c={}){
       const src=await foto(file);
       if(file!==archivo.files[0])return;
       opcion.hidden=false;
-      if(div!==lista.firstElementChild)sinCambios.checked=true;
+      div.compartida=false;
+      sinCambios.checked=div!==lista.firstElementChild;
       revision++;div.automatica=false;tono.setCustomValidity('');estado.textContent='';
       div.fuente.src=src;img.src=src;img.hidden=false;archivo.setCustomValidity('');archivo.required=false;
-      el('error').textContent='';cambiar(true);
+      el('error').textContent='';cambiar();
+      if(div===lista.firstElementChild)compartirPrincipal();
     }catch(e){archivo.setCustomValidity('Prueba otra foto JPG, PNG o WebP.');archivo.reportValidity()}
   };
   div.querySelector('button').onclick=()=>{
@@ -388,7 +445,8 @@ function variante(c={}){
     div.remove();
     if(primera){
       const base=lista.firstElementChild;
-      if(!base.fuente.hasAttribute('src'))base.fuente=div.fuente;
+      if(base.compartida)base.fuente=div.fuente;
+      base.compartida=false;
       base.cancelar();
       base.querySelector('.linea').hidden=false;
       base.querySelector('.subir span').textContent='Foto principal';
@@ -399,8 +457,8 @@ function variante(c={}){
   div.cancelar=()=>{revision++;tono.setCustomValidity('');estado.textContent=''};
   lista.append(div);
   if(div.automatica&&(!principal||c.img)){
-    if(c.img)estado.textContent='Color simulado';
-    else {div.generar(lista.firstElementChild);nombre.focus()}
+    if(c.img&&!c.compartida)estado.textContent='Color simulado';
+    else {div.generar(lista.firstElementChild);if(!c.nombre)nombre.focus()}
   }
 }
 function prepararResumen(){
@@ -505,11 +563,18 @@ function iniciarBusqueda(){
             info.textContent=marca?'Revisa la versión. Tú decides el precio de venta.':'Esta marca todavía no está en la tienda. Agrégala en Marcas antes de importar.';
             const usar=vista.querySelector('button');
             usar.disabled=!marca;
-            usar.onclick=()=>{
+            usar.onclick=async()=>{
               if(!vigente()||actual!==turno)return;
               const filas=el('variantes');
               if((el('modelo').value||el('detalles').children.length||filas.querySelector('img[src]')||filas.children.length>1||filas.querySelector('input:not([type])').value)&&
                 !confirm('¿Reemplazar el modelo, las fotos y las características del formulario? Se conservará el precio que escribiste.'))return;
+              usar.disabled=true;
+              const fotos=[...galeria.querySelectorAll('img')];
+              const claras=await Promise.all(fotos.map(async img=>{
+                try{await img.decode();return fondoClaro(img)}catch{return false}
+              }));
+              if(!vigente()||actual!==turno)return;
+              const orden=ordenarFotosFicha(colores,claras);
               el('fabricante').value=marca.id;
               el('modelo').value=ficha.nombre;
               el('tipo').value=ficha.tipo;
@@ -524,7 +589,7 @@ function iniciarBusqueda(){
               filas.replaceChildren();
               const usados=new Set();
               // Una variante sin foto usa el simulador de la primera foto disponible.
-              for(const c of colores.slice().sort((a,b)=>Number(!!b.foto)-Number(!!a.foto))){
+              for(const c of orden){
                 const nombre=c.nombre||'';
                 const tono=normal(nombre);
                 let hex=c.hex?.toLowerCase()||tonos[tono]||tonos[tono.split(/[ /]/)[0]]||'#808080';
@@ -534,12 +599,14 @@ function iniciarBusqueda(){
                   else while(usados.has(hex))hex='#'+((parseInt(hex.slice(1),16)+1)%16777216).toString(16).padStart(6,'0');
                 }
                 usados.add(hex);
-                variante({img:c.foto,nombre,hex,manual:!!c.foto});
+                const compartida=!!c.compartida;
+                variante({img:c.foto,nombre,hex,compartida,manual:!!c.foto&&!compartida});
                 if(c.estimada)filas.lastElementChild.querySelector('small').textContent='Foto de la galería · Verifica que coincida con el color.';
               }
               if(!colores.length)variante();
               resultados.replaceChildren(vista);usar.remove();
-              info.textContent='Ficha cargada. Revisa los datos y escribe tu precio antes de guardar.';
+              const sinFondoClaro=orden.some(c=>c.foto)&&!orden[0].clara;
+              info.textContent=sinFondoClaro?'La ficha no tiene una foto con fondo blanco. Sube una como principal para aplicarla a todos los colores.':'Ficha cargada. Revisa los colores y escribe tu precio antes de guardar.';
               (el('monto').disabled?el('oferta'):el('monto')).focus();
             };
             resultados.prepend(vista);info.scrollIntoView({block:'nearest'});
@@ -657,8 +724,8 @@ function editar(m,p,rapido=false){
     <div class="par"><label>Tipo<select id="tipo"><option value="combustion">Gasolina</option><option value="electrica">Eléctrica</option></select></label>${precio}</div>
     <label class="linea"><input type="checkbox" id="visible" ${p?.oculto?'':'checked'}> Mostrar en la tienda</label><br>
     ${editorEtiqueta()}
-    <h3>Colores y fotos</h3><small>Elige un tono para cambiar el color de cada foto. Los colores nuevos usan la foto principal hasta que subas otra. Revisa las vistas previas antes de guardar.</small>
-    <div id="variantes"></div><button type="button" id="otro">＋ Agregar color</button>
+    <h3>Colores y fotos</h3><small>Al reemplazar la foto principal, se generarán los demás colores a partir de ella. Usa una foto con fondo blanco y revisa las simulaciones antes de guardar.</small>
+    <div id="variantes"></div><button type="button" id="compartir-foto">Usar la foto principal para todos los colores</button> <button type="button" id="otro">＋ Agregar color</button>
     <details open><summary>Especificaciones técnicas</summary>
     <div class="resumen-ia">
       <label for="resumen-moto">Resumen de la moto</label>
@@ -674,7 +741,7 @@ function editar(m,p,rapido=false){
       else Object.assign(data,{
         etiqueta:leerEtiqueta(),...preciosEtiqueta(),marca:el('fabricante').value,nombre:el('modelo').value,tipo:el('tipo').value,oculto:!el('visible').checked,
         colores:[...campos.querySelectorAll('.variante')].map(div=>({
-          original:div.automatica?div.fuente.getAttribute('src')||undefined:undefined,
+          original:div.automatica&&!div.compartida?div.fuente.getAttribute('src')||undefined:undefined,
           manual:div.querySelector('[type=checkbox]').checked,
           automatica:div.automatica,img:div.querySelector('img').getAttribute('src'),nombre:div.querySelector('input:not([type])').value,hex:div.querySelector('[type=color]').value})),
         specs:[...campos.querySelectorAll('.detalle')].map(div=>[...div.querySelectorAll('input')].map(i=>i.value))
@@ -688,6 +755,10 @@ function editar(m,p,rapido=false){
   el('tipo').value=p?.tipo||'combustion';
   (p?.colores||[{}]).forEach(variante);
   (p?.specs||[]).forEach(detalle);
+  el('compartir-foto').onclick=()=>{
+    if(el('variantes').children.length<2)return avisar('Agrega otro color para generar su foto.');
+    compartirPrincipal();
+  };
   el('otro').onclick=()=>{
     if(el('variantes').childElementCount>=12){el('error').textContent='Puedes añadir hasta 12 colores.';return}
     variante();
